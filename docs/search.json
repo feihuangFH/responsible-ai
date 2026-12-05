@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Quantitative Responsible AI: Principles, Governance, and Methods",
     "section": "",
-    "text": "Fairness\n  Who is affected, and how?\n  \n    \n    \n      \n      \n    \n  \n  Explainability\n  Why did the model decide this?\n  \n    \n    \n      \n      \n    \n  \n  Privacy\n  What data may the model use?",
+    "text": "Fairness\n  Are outcomes equitable across groups?\n  \n    \n    \n      \n      \n    \n  \n  Explainability\n  Why did the model decide this?\n  \n    \n    \n      \n      \n    \n  \n  Privacy\n  What can the model reveal about individuals?",
     "crumbs": [
       "Home"
     ]
@@ -14,7 +14,7 @@
     "href": "index.html#overview",
     "title": "Quantitative Responsible AI: Principles, Governance, and Methods",
     "section": "Overview",
-    "text": "Overview\nQuantitative Responsible AI is the systematic use of quantitative methods to measure, evaluate, and manage the fairness, explainability, privacy, and risks of AI systems.\nThis open learning resource covers responsible AI for consequential automated decision systems: fairness, explainability, privacy, and how to integrate these concerns when systems are built and deployed. The principles are general. Insurance recurs as a worked case study throughout, alongside examples from hiring, lending, and healthcare. This material is used to teach ACTL4306 and ACTL6106 at UNSW Sydney.",
+    "text": "Overview\nQuantitative Responsible AI is the systematic use of quantitative methods to measure, evaluate, and manage the fairness, explainability, privacy, and risks of AI systems.\nThis open learning resource covers responsible AI for consequential automated decision systems: fairness, explainability, privacy, and how to integrate these concerns when systems are built and deployed. The principles are general. Insurance recurs as a worked case study throughout, alongside examples from hiring, lending, and healthcare. This material is used to teach ACTL4306 and ACTL6106 at UNSW Sydney.\n\n  \n    800+users\n    47countries\n  \n  Since July 2026",
     "crumbs": [
       "Home"
     ]
@@ -5778,7 +5778,7 @@
     "href": "index-ZH.html",
     "title": "量化负责任人工智能:原则、治理与方法",
     "section": "",
-    "text": "量化负责任人工智能是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。\n这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。\n\n\n\n\n\n\n注记教学使用记录\n\n\n\n本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。\n\n课程大纲:查看链接\n课程录像:YouTube 播放列表 · 哔哩哔哩",
+    "text": "量化负责任人工智能是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。\n这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。\n\n  \n    800+用户\n    47国家和地区\n  \n  自2026年7月起\n\n\n\n\n\n\n\n注记教学使用记录\n\n\n\n本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。\n\n课程大纲:查看链接\n课程录像:YouTube 播放列表 · 哔哩哔哩",
     "crumbs": [
       "首页"
     ]
@@ -5788,7 +5788,7 @@
     "href": "index-ZH.html#概述",
     "title": "量化负责任人工智能:原则、治理与方法",
     "section": "",
-    "text": "量化负责任人工智能是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。\n这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。\n\n\n\n\n\n\n注记教学使用记录\n\n\n\n本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。\n\n课程大纲:查看链接\n课程录像:YouTube 播放列表 · 哔哩哔哩",
+    "text": "量化负责任人工智能是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。\n这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。\n\n  \n    800+用户\n    47国家和地区\n  \n  自2026年7月起\n\n\n\n\n\n\n\n注记教学使用记录\n\n\n\n本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。\n\n课程大纲:查看链接\n课程录像:YouTube 播放列表 · 哔哩哔哩",
     "crumbs": [
       "首页"
     ]
@@ -5906,7 +5906,7 @@
     "href": "index-ZH.html#从这里开始",
     "title": "量化负责任人工智能:原则、治理与方法",
     "section": "从这里开始",
-    "text": "从这里开始\n\n本课程适合谁\n本课程面向构建、评估或监督人工智能驱动决策系统的量化从业者和高年级学生。课程中的框架与方法适用于多个行业。保险与精算案例作为贯穿始终的案例研究反复出现。\n预备知识要求:\n\n熟悉概率论与回归分析\n第三章和第七章需要 R 语言基础；第五章需要 Python 基础\n熟悉预测建模(如 GLM 或决策树)有帮助,但非必需\n\n\n\n学完本课程,你将能够\n\n为某一决策系统选择并论证适用的公平性准则,并解释准则之间发生冲突时的权衡取舍\n针对特定模型和受众选择合适的可解释性方法,并说明该方法能够展示什么、不能展示什么\n识别数据流程中的隐私风险,应用隐私保护技术,并评估各技术的残余披露风险\n完成一份涵盖公平性、可解释性、隐私性和治理的结构化模型风险审查\n\n\n\n如何学习本课程\n\n\n\n学习路径\n章节\n预计时长\n\n\n\n\n概念与治理路径\n第一、二、四、六、八章\n约12小时\n\n\n完整课程\n第一至八章(按顺序)\n约20小时\n\n\n\n概念与治理路径。 按第一章 → 第二章 → 第四章 → 第六章 → 第八章的顺序学习。这些章节涵盖每个支柱的原则、监管背景与治理框架,无需编程基础。\n完整课程。 按顺序学习全部八章。实践章节(第三、五、七章)使用 R 语言将各支柱应用于真实数据。第八章将所有内容整合至一个治理框架。\n各实践章节开头均有简短的环境配置说明,列出所需 R 包与预计完成时间。",
+    "text": "从这里开始\n\n本课程适合谁\n本课程面向构建、评估或监督人工智能驱动决策系统的量化从业者和高年级学生。课程中的框架与方法适用于多个行业。保险与精算案例作为贯穿始终的案例研究反复出现。\n预备知识要求:\n\n基础统计学与机器学习方法,包括回归、决策树和模型评估；如需补充背景知识,可参考 Data Science for Actuaries\n第三章和第七章需要 R 语言基础；第五章需要 Python 基础\n\n\n\n学完本课程,你将能够\n\n为某一决策系统选择并论证适用的公平性准则,并解释准则之间发生冲突时的权衡取舍\n针对特定模型和受众选择合适的可解释性方法,并说明该方法能够展示什么、不能展示什么\n识别数据流程中的隐私风险,应用隐私保护技术,并评估各技术的残余披露风险\n完成一份涵盖公平性、可解释性、隐私性和治理的结构化模型风险审查\n\n\n\n如何学习本课程\n\n\n\n学习路径\n章节\n预计时长\n\n\n\n\n概念与治理路径\n第一、二、四、六、八章\n约12小时\n\n\n完整课程\n第一至八章(按顺序)\n约20小时\n\n\n\n概念与治理路径。 按第一章 → 第二章 → 第四章 → 第六章 → 第八章的顺序学习。这些章节涵盖每个支柱的原则、监管背景与治理框架,无需编程基础。\n完整课程。 按顺序学习全部八章。实践章节(第三、五、七章)使用 R 语言将各支柱应用于真实数据。第八章将所有内容整合至一个治理框架。\n各实践章节开头均有简短的环境配置说明,列出所需 R 包与预计完成时间。",
     "crumbs": [
       "首页"
     ]
