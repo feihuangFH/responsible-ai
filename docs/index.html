@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh" xml:lang="zh"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Fei Huang, UNSW Sydney">
+<meta name="author" content="黄斐,新南威尔士大学">
 
-<title>Quantitative Responsible AI: Principles, Governance, and Methods</title>
+<title>量化负责任人工智能:原则、治理与方法</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -184,7 +184,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Quantitative Responsible AI: Principles, Governance, and Methods</h1>
+<h1 class="title">量化负责任人工智能:原则、治理与方法</h1>
 </div>
 
 
@@ -409,7 +409,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Educators interested in using this material for teaching are welcome to get in touch at <a href="mailto:feihuang@unsw.edu.au">feihuang@unsw.edu.au</a> — I am happy to discuss and can provide associated assignment and discussion questions.</p>
+<p>Educators interested in using this material for teaching are welcome to get in touch at <a href="mailto:feihuang@unsw.edu.au">feihuang@unsw.edu.au</a>. I am happy to discuss and can provide associated assignment and discussion questions.</p>
 </div>
 </div>
 </section>
@@ -434,6 +434,235 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p>This project was developed with support from AI coding assistants. All analysis, content decisions, and conclusions are the author’s own and her responsibility.</p>
 
 
+<style>
+:root {
+  --rai-fair: #2563eb;
+  --rai-xai: #b45309;
+  --rai-priv: #047857;
+  --rai-fair-soft: #eff6ff;
+  --rai-xai-soft: #fef3c7;
+  --rai-priv-soft: #d1fae5;
+  --rai-line: #cbd5e1;
+  --rai-mid: #64748b;
+  --rai-border: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme="light"]) {
+    --rai-fair: #60a5fa;
+    --rai-xai: #fbbf24;
+    --rai-priv: #34d399;
+    --rai-fair-soft: rgba(37,99,235,.18);
+    --rai-xai-soft: rgba(180,83,9,.18);
+    --rai-priv-soft: rgba(4,120,87,.18);
+    --rai-line: #475569;
+    --rai-mid: #94a3b8;
+    --rai-border: #334155;
+  }
+}
+[data-bs-theme="dark"] {
+  --rai-fair: #60a5fa;
+  --rai-xai: #fbbf24;
+  --rai-priv: #34d399;
+  --rai-fair-soft: rgba(37,99,235,.18);
+  --rai-xai-soft: rgba(180,83,9,.18);
+  --rai-priv-soft: rgba(4,120,87,.18);
+  --rai-line: #475569;
+  --rai-mid: #94a3b8;
+  --rai-border: #334155;
+}
+.rai-hero { width: 100%; display: block; overflow: visible; margin: 1.5rem 0 2.5rem; }
+</style>
+
+<svg class="rai-hero" viewbox="0 0 760 192" xmlns="http://www.w3.org/2000/svg" aria-label="负责任人工智能的三大支柱：公平性、可解释性与隐私性">
+  <line x1="177" y1="85" x2="330" y2="85" stroke="var(--rai-line)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <line x1="430" y1="85" x2="583" y2="85" stroke="var(--rai-line)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <g transform="translate(127,85)">
+    <circle r="50" fill="var(--rai-fair-soft)" stroke="var(--rai-fair)" stroke-width="1.8"></circle>
+    <g stroke="var(--rai-fair)" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <circle cx="0" cy="-18" r="2.5" fill="var(--rai-fair)" stroke="none"></circle>
+      <line x1="-20" y1="-18" x2="20" y2="-18"></line>
+      <line x1="0" y1="-15" x2="0" y2="8"></line>
+      <line x1="-14" y1="8" x2="14" y2="8"></line>
+      <line x1="-16" y1="-18" x2="-16" y2="-9"></line>
+      <line x1="16" y1="-18" x2="16" y2="-9"></line>
+      <path d="M -22,-9 Q -16,-4 -10,-9"></path>
+      <path d="M 10,-9 Q 16,-4 22,-9"></path>
+    </g>
+  </g>
+  <text x="127" y="153" text-anchor="middle" font-weight="600" font-size="15" fill="var(--rai-fair)" font-family="system-ui,sans-serif">公平性</text>
+  <text x="127" y="171" text-anchor="middle" font-size="12" fill="var(--rai-mid)" font-family="system-ui,sans-serif">各群体结果是否公平？</text>
+  <g transform="translate(380,85)">
+    <circle r="50" fill="var(--rai-xai-soft)" stroke="var(--rai-xai)" stroke-width="1.8"></circle>
+    <g stroke="var(--rai-xai)" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <circle cx="-3" cy="-5" r="13"></circle>
+      <line x1="7" y1="5" x2="17" y2="15"></line>
+    </g>
+  </g>
+  <text x="380" y="153" text-anchor="middle" font-weight="600" font-size="15" fill="var(--rai-xai)" font-family="system-ui,sans-serif">可解释性</text>
+  <text x="380" y="171" text-anchor="middle" font-size="12" fill="var(--rai-mid)" font-family="system-ui,sans-serif">模型为何如此决策？</text>
+  <g transform="translate(633,85)">
+    <circle r="50" fill="var(--rai-priv-soft)" stroke="var(--rai-priv)" stroke-width="1.8"></circle>
+    <g stroke="var(--rai-priv)" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <rect x="-13" y="-2" width="26" height="17" rx="3"></rect>
+      <path d="M -8,-2 L -8,-11 C -8,-17 8,-17 8,-11 L 8,-2"></path>
+    </g>
+  </g>
+  <text x="633" y="153" text-anchor="middle" font-weight="600" font-size="15" fill="var(--rai-priv)" font-family="system-ui,sans-serif">隐私性</text>
+  <text x="633" y="171" text-anchor="middle" font-size="12" fill="var(--rai-mid)" font-family="system-ui,sans-serif">模型能揭示哪些个人信息？</text>
+</svg>
+</section>
+<section id="概述" class="level2">
+<h2 class="anchored" data-anchor-id="概述">概述</h2>
+<p><strong>量化负责任人工智能</strong>是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。</p>
+<p>这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。本课程同时提供<a href="https://responsible-ai.feihuang.org">英文版本</a>。</p>
+<div class="mx-auto my-3 text-center" style="max-width:22rem;">
+  <div class="d-flex justify-content-center py-2" style="border:1px solid var(--bs-border-color); border-radius:0.75rem; background:var(--bs-tertiary-bg);">
+    <div class="flex-fill px-1"><div style="font-size:1.15rem; font-weight:600; line-height:1.25; white-space:nowrap; color:var(--bs-primary);">800+</div><div style="font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; color:var(--bs-secondary-color);">用户</div></div>
+    <div class="flex-fill px-1" style="border-left:1px solid var(--bs-border-color);"><div style="font-size:1.15rem; font-weight:600; line-height:1.25; white-space:nowrap; color:var(--bs-primary);">47</div><div style="font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; color:var(--bs-secondary-color);">国家和地区</div></div>
+  </div>
+  <div style="font-size:0.78rem; margin-top:0.25rem; color:var(--bs-secondary-color);">自2026年7月起</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="教学使用记录">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>教学使用记录
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。</p>
+<ul>
+<li>课程大纲:<a href="https://mp.weixin.qq.com/s/VevNHB3dvpiqyLccmQ0D-A?scene=1">查看链接</a></li>
+<li>课程录像:<a href="https://www.youtube.com/playlist?list=PLBUAWVS_o22c">YouTube 播放列表</a> · <a href="https://www.bilibili.com/video/BV1Vea462EM5/">哔哩哔哩</a></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="从这里开始" class="level2">
+<h2 class="anchored" data-anchor-id="从这里开始">从这里开始</h2>
+<section id="本课程适合谁" class="level3">
+<h3 class="anchored" data-anchor-id="本课程适合谁">本课程适合谁</h3>
+<p>本课程面向构建、评估或监督人工智能驱动决策系统的量化从业者和高年级学生。课程中的框架与方法适用于多个行业。保险与精算案例作为贯穿始终的案例研究反复出现。</p>
+<p><strong>预备知识要求:</strong></p>
+<ul>
+<li>基础统计学与机器学习方法,包括回归、决策树和模型评估；如需补充背景知识,可参考 <a href="https://datascience.feihuang.org">Data Science for Actuaries</a></li>
+<li>第三章和第七章需要 R 语言基础；第五章需要 Python 基础</li>
+</ul>
+</section>
+<section id="学完本课程你将能够" class="level3">
+<h3 class="anchored" data-anchor-id="学完本课程你将能够">学完本课程,你将能够</h3>
+<ul>
+<li>为某一决策系统选择并论证适用的公平性准则,并解释准则之间发生冲突时的权衡取舍</li>
+<li>针对特定模型和受众选择合适的可解释性方法,并说明该方法能够展示什么、不能展示什么</li>
+<li>识别数据流程中的隐私风险,应用隐私保护技术,并评估各技术的残余披露风险</li>
+<li>完成一份涵盖公平性、可解释性、隐私性和治理的结构化模型风险审查</li>
+</ul>
+</section>
+<section id="如何学习本课程" class="level3">
+<h3 class="anchored" data-anchor-id="如何学习本课程">如何学习本课程</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>学习路径</th>
+<th>章节</th>
+<th>预计时长</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>概念与治理路径</td>
+<td>第一、二、四、六、八章</td>
+<td>约12小时</td>
+</tr>
+<tr class="even">
+<td>完整课程</td>
+<td>第一至八章(按顺序)</td>
+<td>约20小时</td>
+</tr>
+</tbody>
+</table>
+<p><strong>概念与治理路径。</strong> 按第一章 → 第二章 → 第四章 → 第六章 → 第八章的顺序学习。这些章节涵盖每个支柱的原则、监管背景与治理框架,无需编程基础。</p>
+<p><strong>完整课程。</strong> 按顺序学习全部八章。实践章节(第三、五、七章)使用 R 语言将各支柱应用于真实数据。第八章将所有内容整合至一个治理框架。</p>
+<p>各实践章节开头均有简短的环境配置说明,列出所需 R 包与预计完成时间。</p>
+</section>
+</section>
+<section id="课程讲义" class="level2">
+<h2 class="anchored" data-anchor-id="课程讲义">课程讲义</h2>
+<div class="columns home-columns">
+<div class="column" style="width:100%;">
+<ul>
+<li><p><strong>第一章:导论</strong> <em>识别人工智能生命周期中公平性、可解释性与隐私性问题的出现位置,并将其与真实监管要求相联系。</em> <a href="Lectures/Ch1-Introduction/Lecture-Introduction-ZH.html">课堂笔记</a> · <a href="Lectures/Ch1-Introduction/Slides-Introduction-ZH.slides.html">幻灯片</a></p></li>
+<li><p><strong>第二章:公平性原则</strong> <em>选择适用于某一决策系统的公平性准则,并解释为何满足一项准则可能导致另一项准则无法同时成立。</em> <a href="Lectures/Ch2-Fairness-Principles/Lecture-Fairness-Principles-ZH.html">课堂笔记</a> · <a href="Lectures/Ch2-Fairness-Principles/Slides-Fairness-Principles-ZH.slides.html">幻灯片</a></p></li>
+<li><p><strong>第三章:公平性实践</strong> <em>在真实数据上拟合并比较公平定价模型,量化每种公平性约束的准确性代价。</em> <a href="Lectures/Ch3-Fairness-Practice/Lecture-Fairness-Practice-ZH.html">课堂笔记</a> · <a href="Lectures/Ch3-Fairness-Practice/Slides-Fairness-Practice-ZH.slides.html">幻灯片</a></p></li>
+<li><p><strong>第四章:可解释性原则</strong> <em>针对特定模型和受众选择合适的可解释性方法,并说明该方法的解释边界。</em> <a href="Lectures/Ch4-Explainability-Principles/Lecture-Explainability-Principles-ZH.html">课堂笔记</a> · <a href="Lectures/Ch4-Explainability-Principles/Slides-Explainability-Principles-ZH.slides.html">幻灯片</a></p></li>
+<li><p><strong>第五章:可解释性实践</strong> <em>为已拟合的模型生成全局与局部解释,并以非技术受众能够理解的方式记录其局限性。</em> <a href="Lectures/Ch5-Explainability-Practice/Lecture-Explainability-Practice-ZH.html">课堂笔记</a> · <a href="Lectures/Ch5-Explainability-Practice/Slides-Explainability-Practice-ZH.slides.html">幻灯片</a></p></li>
+<li><p><strong>第六章:隐私原则</strong> <em>识别数据流程中的隐私风险,并将其对应到相关法律义务。</em> <a href="Lectures/Ch6-Privacy-Principles/Lecture-Privacy-Principles-ZH.html">课堂笔记</a> · <a href="Lectures/Ch6-Privacy-Principles/Slides-Privacy-Principles-ZH.slides.html">幻灯片</a></p></li>
+<li><p><strong>第七章:隐私实践</strong> <em>对真实数据集分别应用 k-匿名、差分隐私和合成数据技术,并评估各技术的残余披露风险。</em> <a href="Lectures/Ch7-Privacy-Practice/Lecture-Privacy-Practice-ZH.html">课堂笔记</a> · <a href="Lectures/Ch7-Privacy-Practice/Slides-Privacy-Practice-ZH.slides.html">幻灯片</a></p></li>
+<li><p><strong>第八章:权衡取舍、整合与治理</strong> <em>完成一份涵盖公平性、可解释性、隐私性和治理的结构化模型风险审查,贯穿人工智能生命周期的各个阶段。</em> <a href="Lectures/Ch8-Tradeoffs-and-Integration/Lecture-Tradeoffs-and-Integration-ZH.html">课堂笔记</a> · <a href="Lectures/Ch8-Tradeoffs-and-Integration/Slides-Tradeoffs-and-Integration-ZH.slides.html">幻灯片</a></p></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="负责任ai之歌" class="level2">
+<h2 class="anchored" data-anchor-id="负责任ai之歌">负责任AI之歌</h2>
+<p>一首关于用心构建人工智能的歌曲(英文),由人工智能辅助创作。</p>
+<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2362637642&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/fei-huang-810835690" title="Fei Huang" target="_blank" style="color: #cccccc; text-decoration: none;">Fei Huang</a> · <a href="https://soundcloud.com/fei-huang-810835690/build-ai-with-care-the-ethical" title="Build AI with Care (The Responsible AI Song)" target="_blank" style="color: #cccccc; text-decoration: none;">Build AI with Care (The Responsible AI Song)</a></div>
+</section>
+<section id="关于作者" class="level2">
+<h2 class="anchored" data-anchor-id="关于作者">关于作者</h2>
+<div class="columns about-author">
+<div class="column" style="width:30%;">
+<p><img src="Fei_Huang.jpeg" class="about-author-photo img-fluid"></p>
+</div><div class="column" style="width:70%;">
+<section id="黄斐-博士" class="level4">
+<h4 class="anchored" data-anchor-id="黄斐-博士"><a href="https://www.unsw.edu.au/staff/fei-huang">黄斐 博士</a></h4>
+<div class="about-author-contact">
+<p>新南威尔士大学商学院风险与精算学院</p>
+<p>邮箱:<a href="mailto:feihuang@unsw.edu.au">feihuang@unsw.edu.au</a> · 网站:<a href="https://www.feihuang.org">feihuang.org</a></p>
+</div>
+<p>黄斐博士是新南威尔士大学商学院风险与精算学院的副教授。她的研究与教学聚焦于负责任人工智能、保险,以及准确、可解释且公平的数据驱动决策。</p>
+</section>
+</div>
+</div>
+</section>
+<section id="许可协议" class="level2">
+<h2 class="anchored" data-anchor-id="许可协议">许可协议</h2>
+<p>除另有说明外,本资源所创作的材料均遵循<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans">知识共享 署名-非商业性使用-禁止演绎 4.0 国际(CC BY-NC-ND 4.0)</a>许可协议。</p>
+<div class="callout callout-style-default callout-note callout-titled" title="致教育工作者">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>致教育工作者
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>欢迎有意将本课程材料用于教学的教育工作者通过邮箱 <a href="mailto:feihuang@unsw.edu.au">feihuang@unsw.edu.au</a> 与我联系。我很乐意进一步探讨,并可提供配套的作业与讨论题。</p>
+</div>
+</div>
+</section>
+<section id="引用方式" class="level2">
+<h2 class="anchored" data-anchor-id="引用方式">引用方式</h2>
+<p>黄斐(2026)。《量化负责任人工智能:原则、治理与方法》。新南威尔士大学。https://responsible-ai.feihuang.org</p>
+<p>引用本资源时,请使用以下 BibTeX 条目:</p>
+<pre><code>@misc{huang2026quantresponsibleai,
+  author    = {Huang, Fei},
+  title     = {Quantitative Responsible AI: Principles, Governance, and Methods},
+  publisher = {UNSW Sydney},
+  year      = {2026},
+  url       = {https://responsible-ai.feihuang.org}
+}</code></pre>
+</section>
+<section id="致谢" class="level2">
+<h2 class="anchored" data-anchor-id="致谢">致谢</h2>
+<p>感谢 Xi Xin 协助准备部分课程材料,同时感谢 Patrick Laub 博士,他的 Quarto 网站模板为本网站的搭建提供了支持。</p>
+</section>
+<section id="开发说明" class="level2">
+<h2 class="anchored" data-anchor-id="开发说明">开发说明</h2>
+<p>本项目的开发得到了 AI 编程助手的支持。所有分析、内容决策与结论均由作者本人负责。</p>
 </section>
 
 </main> <!-- /main -->
