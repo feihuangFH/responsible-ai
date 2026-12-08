@@ -2191,7 +2191,7 @@ ICE_i(x_j).
 <p>What would happen if one characteristic of this policy changed?</p>
 </blockquote>
 <p>To address this question, we perform a simple local what-if analysis. Starting from the selected policy, each predictor is modified individually while all remaining characteristics are held fixed. The resulting change in the predicted pure premium provides a measure of the local sensitivity of the prediction to that variable.</p>
-<p>This analysis is related to the idea of <strong>counterfactual explanations</strong>, which seek alternative feature values that would produce a substantially different prediction. However, unlike formal counterfactual methods, the present analysis does not attempt to find an optimal or realistic combination of changes. Instead, it varies one variable at a time using representative reference values, making the results easy to interpret and suitable for exploratory analysis.</p>
+<p>This analysis is related to the idea of <strong>counterfactual explanations</strong>, which seek alternative feature values that would produce a substantially different prediction. However, unlike formal counterfactual methods, the present analysis does not attempt to find an optimal or realistic combination of changes. Instead, it varies one variable at a time using representative reference values, making the results easy to interpret and suitable for exploratory analysis. For insurance pricing specifically, <span class="citation" data-cites="fernandesmachado2026actionable">Fernandes Machado and Huang (<a href="#ref-fernandesmachado2026actionable" role="doc-biblioref">2026</a>)</span> formalise what a useful counterfactual explanation requires: it should be valid (the suggested change actually lowers the premium), actionable (it involves characteristics the policyholder can control), and reliable (it is likely to reach its target even where the model is uncertain).</p>
 <p>For continuous variables, the reference value is taken as the sample median, while categorical variables are replaced by their most common category. The resulting changes in predicted premium provide a simple indication of which characteristics have the largest influence on the selected policy.</p>
 <div id="cell-local-premium-impact" class="cell" data-execution_count="22">
 <details class="code-fold">
@@ -3143,6 +3143,7 @@ PD_{jk}(x^{(i)}_{j},x^{(i)}_{k})^{2}
 <li><span class="citation" data-cites="ribeiro2016should">Ribeiro et al. (<a href="#ref-ribeiro2016should" role="doc-biblioref">2016</a>)</span> — LIME, a local surrogate-model alternative to SHAP not covered in the walkthrough.</li>
 <li><span class="citation" data-cites="rudin2019stop">Rudin (<a href="#ref-rudin2019stop" role="doc-biblioref">2019</a>)</span> — the case for preferring inherently interpretable models over post-hoc explanation of black boxes.</li>
 <li><span class="citation" data-cites="fisher2019all">Fisher et al. (<a href="#ref-fisher2019all" role="doc-biblioref">2019</a>)</span> — how a variable’s importance varies across models that predict equally well, the wider version of the stability check in this chapter.</li>
+<li><span class="citation" data-cites="fernandesmachado2026actionable">Fernandes Machado and Huang (<a href="#ref-fernandesmachado2026actionable" role="doc-biblioref">2026</a>)</span> — validity, actionability, and reliability axioms for counterfactual explanations in algorithmic insurance pricing, with conformal prediction to screen unreliable recommendations.</li>
 </ul>
 
 
@@ -3162,6 +3163,9 @@ Breiman, Leo. 2001. <span>“Random Forests.”</span> <em>Machine Learning</em>
 </div>
 <div id="ref-dutang2020package" class="csl-entry" role="listitem">
 Dutang, Christophe, and Arthur Charpentier. 2020. <span>“Package ’Casdatasets’.”</span> <em>Url: Https://Www.openml.org/Search</em> 5 (6): 8.
+</div>
+<div id="ref-fernandesmachado2026actionable" class="csl-entry" role="listitem">
+Fernandes Machado, Agathe, and Fei Huang. 2026. <em>From Explaining to Enabling: Actionable Transparency in Algorithmic Insurance Pricing</em>. <a href="https://arxiv.org/abs/2610.34459">https://arxiv.org/abs/2610.34459</a>.
 </div>
 <div id="ref-fisher2019all" class="csl-entry" role="listitem">
 Fisher, Aaron, Cynthia Rudin, and Francesca Dominici. 2019. <span>“All Models Are Wrong, but Many Are Useful: Learning a Variable’s Importance by Studying an Entire Class of Prediction Models Simultaneously.”</span> <em>Journal of Machine Learning Research</em> 20 (177): 1–81.
@@ -5272,7 +5276,7 @@ Slack, Dylan, Sophie Hilgard, Emily Jia, Sameer Singh, and Himabindu Lakkaraju. 
 <span id="cb32-1616"><a href="#cb32-1616" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-1617"><a href="#cb32-1617" aria-hidden="true" tabindex="-1"></a>To address this question, we perform a simple local what-if analysis. Starting from the selected policy, each predictor is modified individually while all remaining characteristics are held fixed. The resulting change in the predicted pure premium provides a measure of the local sensitivity of the prediction to that variable.</span>
 <span id="cb32-1618"><a href="#cb32-1618" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-1619"><a href="#cb32-1619" aria-hidden="true" tabindex="-1"></a>This analysis is related to the idea of **counterfactual explanations**, which seek alternative feature values that would produce a substantially different prediction. However, unlike formal counterfactual methods, the present analysis does not attempt to find an optimal or realistic combination of changes. Instead, it varies one variable at a time using representative reference values, making the results easy to interpret and suitable for exploratory analysis.</span>
+<span id="cb32-1619"><a href="#cb32-1619" aria-hidden="true" tabindex="-1"></a>This analysis is related to the idea of **counterfactual explanations**, which seek alternative feature values that would produce a substantially different prediction. However, unlike formal counterfactual methods, the present analysis does not attempt to find an optimal or realistic combination of changes. Instead, it varies one variable at a time using representative reference values, making the results easy to interpret and suitable for exploratory analysis. For insurance pricing specifically, @fernandesmachado2026actionable formalise what a useful counterfactual explanation requires: it should be valid (the suggested change actually lowers the premium), actionable (it involves characteristics the policyholder can control), and reliable (it is likely to reach its target even where the model is uncertain).</span>
 <span id="cb32-1620"><a href="#cb32-1620" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-1621"><a href="#cb32-1621" aria-hidden="true" tabindex="-1"></a>For continuous variables, the reference value is taken as the sample median, while categorical variables are replaced by their most common category. The resulting changes in predicted premium provide a simple indication of which characteristics have the largest influence on the selected policy.</span>
 <span id="cb32-1622"><a href="#cb32-1622" aria-hidden="true" tabindex="-1"></a></span>
@@ -5987,6 +5991,7 @@ Slack, Dylan, Sophie Hilgard, Emily Jia, Sameer Singh, and Himabindu Lakkaraju. 
 <span id="cb32-2343"><a href="#cb32-2343" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@ribeiro2016should — LIME, a local surrogate-model alternative to SHAP not covered in the walkthrough.</span>
 <span id="cb32-2344"><a href="#cb32-2344" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@rudin2019stop — the case for preferring inherently interpretable models over post-hoc explanation of black boxes.</span>
 <span id="cb32-2345"><a href="#cb32-2345" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@fisher2019all — how a variable's importance varies across models that predict equally well, the wider version of the stability check in this chapter.</span>
+<span id="cb32-2346"><a href="#cb32-2346" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@fernandesmachado2026actionable — validity, actionability, and reliability axioms for counterfactual explanations in algorithmic insurance pricing, with conformal prediction to screen unreliable recommendations.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
