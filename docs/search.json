@@ -14,7 +14,7 @@
     "href": "index.html#overview",
     "title": "Quantitative Responsible AI: Principles, Governance, and Methods",
     "section": "Overview",
-    "text": "Overview\nQuantitative Responsible AI is the systematic use of quantitative methods to measure, evaluate, and manage the fairness, explainability, privacy, and risks of AI systems.\nThis open learning resource covers responsible AI for consequential automated decision systems: fairness, explainability, privacy, and how to integrate these concerns when systems are built and deployed. The principles are general. Insurance recurs as a worked case study throughout, alongside examples from hiring, lending, and healthcare. This material is used to teach ACTL4306 and ACTL6106 at UNSW Sydney.\n\n  \n    800+users\n    47countries\n  \n  Since July 2026\n\n\n\n\n\n\n\nNoteAlso available in Chinese\n\n\n\nA Chinese-language version of this course is available on the same site. A live online cohort (August–September 2026, free admission) brought together 288 students from 152 academic majors and 124 universities across China and abroad. 中文版 →",
+    "text": "Overview\nQuantitative Responsible AI is the systematic use of quantitative methods to measure, evaluate, and manage the fairness, explainability, privacy, and risks of AI systems.\nThis open learning resource covers responsible AI for consequential automated decision systems: fairness, explainability, privacy, and how to integrate these concerns when systems are built and deployed. The principles are general. Insurance recurs as a worked case study throughout, alongside examples from hiring, lending, and healthcare. This material is used to teach ACTL4306 and ACTL6106 at UNSW Sydney.\n\n  \n    800+users\n    47countries\n  \n  Since July 2026\n\n\n\n\n\n\n\nNoteAlso available in Chinese\n\n\n\nA Chinese-language version of this course is available on the same site. It was delivered as a live online workshop at the Guanghua School of Management, Peking University (August–September 2026, free admission), bringing together 288 students from 152 academic majors and 124 universities across China and abroad. 中文版 →",
     "crumbs": [
       "Home"
     ]
@@ -5778,7 +5778,7 @@
     "href": "index-ZH.html",
     "title": "量化负责任人工智能:原则、治理与方法",
     "section": "",
-    "text": "量化负责任人工智能是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。\n这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。\n\n  \n    800+用户\n    47国家和地区\n  \n  自2026年7月起\n\n\n\n\n\n\n\n注记教学使用记录\n\n\n\n本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。\n\n课程大纲:查看链接\n课程录像:YouTube 播放列表 · 哔哩哔哩\n\n\n\n\n\n\n\n\n\n注记English version available\n\n\n\n本课程同时提供英文版本,内容与中文版完全对应。English version →",
+    "text": "公平性\n  各群体结果是否公平？\n  \n    \n    \n      \n      \n    \n  \n  可解释性\n  模型为何如此决策？\n  \n    \n    \n      \n      \n    \n  \n  隐私性\n  模型能揭示哪些个人信息？",
     "crumbs": [
       "首页"
     ]
@@ -5787,8 +5787,8 @@
     "objectID": "index-ZH.html#概述",
     "href": "index-ZH.html#概述",
     "title": "量化负责任人工智能:原则、治理与方法",
-    "section": "",
-    "text": "量化负责任人工智能是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。\n这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。\n\n  \n    800+用户\n    47国家和地区\n  \n  自2026年7月起\n\n\n\n\n\n\n\n注记教学使用记录\n\n\n\n本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。\n\n课程大纲:查看链接\n课程录像:YouTube 播放列表 · 哔哩哔哩\n\n\n\n\n\n\n\n\n\n注记English version available\n\n\n\n本课程同时提供英文版本,内容与中文版完全对应。English version →",
+    "section": "概述",
+    "text": "概述\n量化负责任人工智能是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。\n这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。本课程同时提供英文版本。\n\n  \n    800+用户\n    47国家和地区\n  \n  自2026年7月起\n\n\n\n\n\n\n\n注记教学使用记录\n\n\n\n本课程材料已用于北京大学光华管理学院 BA 工作坊的教学。\n\n课程大纲:查看链接\n课程录像:YouTube 播放列表 · 哔哩哔哩",
     "crumbs": [
       "首页"
     ]
