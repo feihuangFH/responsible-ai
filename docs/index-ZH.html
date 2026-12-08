@@ -208,10 +208,86 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </header>
 
 
+<style>
+:root {
+  --rai-fair: #2563eb;
+  --rai-xai: #b45309;
+  --rai-priv: #047857;
+  --rai-fair-soft: #eff6ff;
+  --rai-xai-soft: #fef3c7;
+  --rai-priv-soft: #d1fae5;
+  --rai-line: #cbd5e1;
+  --rai-mid: #64748b;
+  --rai-border: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme="light"]) {
+    --rai-fair: #60a5fa;
+    --rai-xai: #fbbf24;
+    --rai-priv: #34d399;
+    --rai-fair-soft: rgba(37,99,235,.18);
+    --rai-xai-soft: rgba(180,83,9,.18);
+    --rai-priv-soft: rgba(4,120,87,.18);
+    --rai-line: #475569;
+    --rai-mid: #94a3b8;
+    --rai-border: #334155;
+  }
+}
+[data-bs-theme="dark"] {
+  --rai-fair: #60a5fa;
+  --rai-xai: #fbbf24;
+  --rai-priv: #34d399;
+  --rai-fair-soft: rgba(37,99,235,.18);
+  --rai-xai-soft: rgba(180,83,9,.18);
+  --rai-priv-soft: rgba(4,120,87,.18);
+  --rai-line: #475569;
+  --rai-mid: #94a3b8;
+  --rai-border: #334155;
+}
+.rai-hero { width: 100%; display: block; overflow: visible; margin: 1.5rem 0 2.5rem; }
+</style>
+
+<svg class="rai-hero" viewbox="0 0 760 192" xmlns="http://www.w3.org/2000/svg" aria-label="负责任人工智能的三大支柱：公平性、可解释性与隐私性">
+  <line x1="177" y1="85" x2="330" y2="85" stroke="var(--rai-line)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <line x1="430" y1="85" x2="583" y2="85" stroke="var(--rai-line)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <g transform="translate(127,85)">
+    <circle r="50" fill="var(--rai-fair-soft)" stroke="var(--rai-fair)" stroke-width="1.8"></circle>
+    <g stroke="var(--rai-fair)" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <circle cx="0" cy="-18" r="2.5" fill="var(--rai-fair)" stroke="none"></circle>
+      <line x1="-20" y1="-18" x2="20" y2="-18"></line>
+      <line x1="0" y1="-15" x2="0" y2="8"></line>
+      <line x1="-14" y1="8" x2="14" y2="8"></line>
+      <line x1="-16" y1="-18" x2="-16" y2="-9"></line>
+      <line x1="16" y1="-18" x2="16" y2="-9"></line>
+      <path d="M -22,-9 Q -16,-4 -10,-9"></path>
+      <path d="M 10,-9 Q 16,-4 22,-9"></path>
+    </g>
+  </g>
+  <text x="127" y="153" text-anchor="middle" font-weight="600" font-size="15" fill="var(--rai-fair)" font-family="system-ui,sans-serif">公平性</text>
+  <text x="127" y="171" text-anchor="middle" font-size="12" fill="var(--rai-mid)" font-family="system-ui,sans-serif">各群体结果是否公平？</text>
+  <g transform="translate(380,85)">
+    <circle r="50" fill="var(--rai-xai-soft)" stroke="var(--rai-xai)" stroke-width="1.8"></circle>
+    <g stroke="var(--rai-xai)" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <circle cx="-3" cy="-5" r="13"></circle>
+      <line x1="7" y1="5" x2="17" y2="15"></line>
+    </g>
+  </g>
+  <text x="380" y="153" text-anchor="middle" font-weight="600" font-size="15" fill="var(--rai-xai)" font-family="system-ui,sans-serif">可解释性</text>
+  <text x="380" y="171" text-anchor="middle" font-size="12" fill="var(--rai-mid)" font-family="system-ui,sans-serif">模型为何如此决策？</text>
+  <g transform="translate(633,85)">
+    <circle r="50" fill="var(--rai-priv-soft)" stroke="var(--rai-priv)" stroke-width="1.8"></circle>
+    <g stroke="var(--rai-priv)" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <rect x="-13" y="-2" width="26" height="17" rx="3"></rect>
+      <path d="M -8,-2 L -8,-11 C -8,-17 8,-17 8,-11 L 8,-2"></path>
+    </g>
+  </g>
+  <text x="633" y="153" text-anchor="middle" font-weight="600" font-size="15" fill="var(--rai-priv)" font-family="system-ui,sans-serif">隐私性</text>
+  <text x="633" y="171" text-anchor="middle" font-size="12" fill="var(--rai-mid)" font-family="system-ui,sans-serif">模型能揭示哪些个人信息？</text>
+</svg>
 <section id="概述" class="level2">
 <h2 class="anchored" data-anchor-id="概述">概述</h2>
 <p><strong>量化负责任人工智能</strong>是指系统性地运用量化方法来衡量、评估和管理人工智能系统的公平性、可解释性、隐私性与风险。</p>
-<p>这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。</p>
+<p>这份学习资源涵盖具有重大影响的自动化决策系统中的负责任人工智能:公平性、可解释性、隐私,以及在系统构建与部署过程中如何整合这些考量。本课程所讲授的原则具有普适性。保险业作为贯穿全程的案例研究反复出现,同时也涉及招聘、信贷和医疗领域的实例。本课程同时提供<a href="https://responsible-ai.feihuang.org">英文版本</a>。</p>
 <div class="mx-auto my-3 text-center" style="max-width:22rem;">
   <div class="d-flex justify-content-center py-2" style="border:1px solid var(--bs-border-color); border-radius:0.75rem; background:var(--bs-tertiary-bg);">
     <div class="flex-fill px-1"><div style="font-size:1.15rem; font-weight:600; line-height:1.25; white-space:nowrap; color:var(--bs-primary);">800+</div><div style="font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; color:var(--bs-secondary-color);">用户</div></div>
@@ -234,19 +310,6 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <li>课程大纲:<a href="https://mp.weixin.qq.com/s/VevNHB3dvpiqyLccmQ0D-A?scene=1">查看链接</a></li>
 <li>课程录像:<a href="https://www.youtube.com/playlist?list=PLBUAWVS_o22c">YouTube 播放列表</a> · <a href="https://www.bilibili.com/video/BV1Vea462EM5/">哔哩哔哩</a></li>
 </ul>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="English version available">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">注记</span>English version available
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>本课程同时提供英文版本,内容与中文版完全对应。<a href="https://responsible-ai.feihuang.org">English version →</a></p>
 </div>
 </div>
 </section>
