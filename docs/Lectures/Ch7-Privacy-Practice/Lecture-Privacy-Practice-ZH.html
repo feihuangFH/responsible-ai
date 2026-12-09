@@ -1123,7 +1123,7 @@ r_k = \frac{1}{f_k}.
 </section>
 <section id="k-匿名性的效用代价" class="level3">
 <h3 class="anchored" data-anchor-id="k-匿名性的效用代价">k-匿名性的效用代价</h3>
-<p>抑制操作会降低数据的可用性。降低多少呢?下图展示了 <code>AgeGroup</code> 和 <code>BonusGroup</code> 在匿名化前后的分布——这两个变量在基于基数的重要性顺序下承受了最多的抑制。</p>
+<p>抑制操作会降低数据的可用性。降低多少呢?下图展示了 <code>AgeGroup</code> 和 <code>BonusGroup</code> 在匿名化前后的分布，这两个变量在基于基数的重要性顺序下承受了最多的抑制。</p>
 <div class="cell">
 <details class="code-fold">
 <summary>代码</summary>
@@ -1960,9 +1960,9 @@ r_k = \frac{1}{f_k}.
 <p>案例研究已产出具体数字。现在将其付诸应用。</p>
 <p><strong>情境。</strong> 保险公司正在审议三项数据共享申请:</p>
 <ul>
-<li><strong>申请A</strong> — 向再保险公司共享记录级数据集,用于构建独立定价模型。</li>
-<li><strong>申请B</strong> — 允许内部定价团队训练新模型。</li>
-<li><strong>申请C</strong> — 向外部供应商发布业务组合层面的平均赔款频率,用于基准比较。</li>
+<li><strong>申请A</strong>:向再保险公司共享记录级数据集,用于构建独立定价模型。</li>
+<li><strong>申请B</strong>:允许内部定价团队训练新模型。</li>
+<li><strong>申请C</strong>:向外部供应商发布业务组合层面的平均赔款频率,用于基准比较。</li>
 </ul>
 <p><strong>角色分配。</strong> 分成四组,每组担任一个角色,并利用案例研究结果就每项申请提出具体立场。</p>
 <table class="caption-top table">
@@ -1979,19 +1979,19 @@ r_k = \frac{1}{f_k}.
 <tbody>
 <tr class="odd">
 <td><strong>保险公司精算师</strong></td>
-<td>模型效用 — TSTR AUC、系数一致性、不同 <span class="math inline">\varepsilon</span> 下的差分隐私准确性</td>
+<td>模型效用：TSTR AUC、系数一致性、不同 <span class="math inline">\varepsilon</span> 下的差分隐私准确性</td>
 </tr>
 <tr class="even">
 <td><strong>监管机构</strong></td>
-<td>隐私保证 — 重新识别风险、NNDR 分布、<span class="math inline">\varepsilon</span> 预算</td>
+<td>隐私保证：重新识别风险、NNDR 分布、<span class="math inline">\varepsilon</span> 预算</td>
 </tr>
 <tr class="odd">
 <td><strong>再保险公司</strong></td>
-<td>数据真实性 — 合成记录是否足以支撑独立建模?</td>
+<td>数据真实性：合成记录是否足以支撑独立建模?</td>
 </tr>
 <tr class="even">
 <td><strong>客户权益代表</strong></td>
-<td>数据最小化与用途限制 — 此类使用是否已获得同意?</td>
+<td>数据最小化与用途限制：此类使用是否已获得同意?</td>
 </tr>
 </tbody>
 </table>
@@ -2006,7 +2006,7 @@ r_k = \frac{1}{f_k}.
 <ol type="1">
 <li><strong>(10分钟)</strong> 各组准备两分钟立场陈述。对每项申请表明明确态度:批准、附条件批准或拒绝。每个立场均需以数据为依据。</li>
 <li><strong>(15分钟)</strong> 各组依次陈述。每组陈述结束后,由另一组就结果提出一个具体问题。</li>
-<li><strong>(10分钟)</strong> 全班投票。就每项申请表决结果及所采用的技术(如有),并与案例研究的结论进行比较 — 哪些地方意见一致,哪些地方存在分歧?</li>
+<li><strong>(10分钟)</strong> 全班投票。就每项申请表决结果及所采用的技术(如有),并与案例研究的结论进行比较:哪些地方意见一致,哪些地方存在分歧?</li>
 </ol>
 <p><strong>讨论问题。</strong> 案例研究建议:再保险公司适用合成数据,内部团队仅需治理措施,供应商适用差分隐私。哪个角色最难接受这一结论?需要什么条件才能改变其立场?</p>
 </section>
@@ -2017,8 +2017,8 @@ r_k = \frac{1}{f_k}.
 <li><strong>重新识别风险</strong> 即便在大型的”匿名化”数据集中依然真实存在。准标识符的组合能够唯一识别出罕见群体,而同样的风险评估工作流程(识别准标识符 → 选择匹配的隐私增强技术 → 应用 → 衡量权衡取舍 → 决策)也可迁移至其他领域。</li>
 <li>通过局部抑制实现的<strong>k-匿名性</strong>降低了可识别性,但并不保护敏感取值,而且一旦 <span class="math inline">k</span> 大到足以迫使真正的抑制发生(而不只是教科书式的最小值 <span class="math inline">k = 5</span>),效用代价就会迅速上升。</li>
 <li><strong>差分隐私</strong> 提供数学上的保证,并能很好地适应大型数据集:同样的 <span class="math inline">\varepsilon</span>,对100,000条记录的汇总统计量几乎没有影响,但对一个小型子群体却可能造成明显失真,因为敏感度按 <span class="math inline">1/n</span> 缩放。拉普拉斯机制对汇总统计量而言实现起来很直接。</li>
-<li>来自 <code>synthpop</code>(CART)的<strong>合成数据</strong>在边际分布和模型系数上取得了良好的保真度,一个在其上训练的模型在留出的真实记录上(TSTR)的表现也几乎与在真实数据上训练的模型一样好,NNDR 证据也表明真实记录并未被复制。</li>
-<li>没有任何单一技术本身是充分的——需要在整个数据生命周期中采取<strong>分层管控措施</strong>。</li>
+<li>来自 <code>synthpop</code>(CART)的<strong>合成数据</strong>在边际分布和模型系数上取得了良好的保真度。在合成数据上训练的模型,在留出的真实记录上(TSTR)的表现几乎与在真实数据上训练的模型一样好,NNDR 证据表明真实记录并未被复制。</li>
+<li>没有任何单一技术本身是充分的。整个数据生命周期中需要采取<strong>分层管控措施</strong>。</li>
 </ul>
 </section>
 <section id="推荐阅读" class="level2">
@@ -2943,7 +2943,7 @@ Templ, Matthias. 2017年. <em>Statistical Disclosure Control for Microdata: Meth
 <span id="cb32-377"><a href="#cb32-377" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-378"><a href="#cb32-378" aria-hidden="true" tabindex="-1"></a><span class="fu">## k-匿名性的效用代价</span></span>
 <span id="cb32-379"><a href="#cb32-379" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-380"><a href="#cb32-380" aria-hidden="true" tabindex="-1"></a>抑制操作会降低数据的可用性。降低多少呢?下图展示了 <span class="in">`AgeGroup`</span> 和 <span class="in">`BonusGroup`</span> 在匿名化前后的分布——这两个变量在基于基数的重要性顺序下承受了最多的抑制。</span>
+<span id="cb32-380"><a href="#cb32-380" aria-hidden="true" tabindex="-1"></a>抑制操作会降低数据的可用性。降低多少呢?下图展示了 <span class="in">`AgeGroup`</span> 和 <span class="in">`BonusGroup`</span> 在匿名化前后的分布，这两个变量在基于基数的重要性顺序下承受了最多的抑制。</span>
 <span id="cb32-381"><a href="#cb32-381" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-382"><a href="#cb32-382" aria-hidden="true" tabindex="-1"></a><span class="in">```{r kanon-utility}</span></span>
 <span id="cb32-383"><a href="#cb32-383" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "k=50 匿名化前后的 AgeGroup 和 BonusGroup 分布。被抑制的记录显示为 NA。"</span></span>
@@ -3490,18 +3490,18 @@ Templ, Matthias. 2017年. <em>Statistical Disclosure Control for Microdata: Meth
 <span id="cb32-924"><a href="#cb32-924" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-925"><a href="#cb32-925" aria-hidden="true" tabindex="-1"></a>**情境。** 保险公司正在审议三项数据共享申请:</span>
 <span id="cb32-926"><a href="#cb32-926" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-927"><a href="#cb32-927" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**申请A** — 向再保险公司共享记录级数据集,用于构建独立定价模型。</span>
-<span id="cb32-928"><a href="#cb32-928" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**申请B** — 允许内部定价团队训练新模型。</span>
-<span id="cb32-929"><a href="#cb32-929" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**申请C** — 向外部供应商发布业务组合层面的平均赔款频率,用于基准比较。</span>
+<span id="cb32-927"><a href="#cb32-927" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**申请A**:向再保险公司共享记录级数据集,用于构建独立定价模型。</span>
+<span id="cb32-928"><a href="#cb32-928" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**申请B**:允许内部定价团队训练新模型。</span>
+<span id="cb32-929"><a href="#cb32-929" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**申请C**:向外部供应商发布业务组合层面的平均赔款频率,用于基准比较。</span>
 <span id="cb32-930"><a href="#cb32-930" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-931"><a href="#cb32-931" aria-hidden="true" tabindex="-1"></a>**角色分配。** 分成四组,每组担任一个角色,并利用案例研究结果就每项申请提出具体立场。</span>
 <span id="cb32-932"><a href="#cb32-932" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-933"><a href="#cb32-933" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 角色 <span class="pp">|</span> 核心关切 <span class="pp">|</span></span>
 <span id="cb32-934"><a href="#cb32-934" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb32-935"><a href="#cb32-935" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **保险公司精算师** <span class="pp">|</span> 模型效用 — TSTR AUC、系数一致性、不同 $\varepsilon$ 下的差分隐私准确性 <span class="pp">|</span></span>
-<span id="cb32-936"><a href="#cb32-936" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **监管机构** <span class="pp">|</span> 隐私保证 — 重新识别风险、NNDR 分布、$\varepsilon$ 预算 <span class="pp">|</span></span>
-<span id="cb32-937"><a href="#cb32-937" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **再保险公司** <span class="pp">|</span> 数据真实性 — 合成记录是否足以支撑独立建模? <span class="pp">|</span></span>
-<span id="cb32-938"><a href="#cb32-938" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **客户权益代表** <span class="pp">|</span> 数据最小化与用途限制 — 此类使用是否已获得同意? <span class="pp">|</span></span>
+<span id="cb32-935"><a href="#cb32-935" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **保险公司精算师** <span class="pp">|</span> 模型效用：TSTR AUC、系数一致性、不同 $\varepsilon$ 下的差分隐私准确性 <span class="pp">|</span></span>
+<span id="cb32-936"><a href="#cb32-936" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **监管机构** <span class="pp">|</span> 隐私保证：重新识别风险、NNDR 分布、$\varepsilon$ 预算 <span class="pp">|</span></span>
+<span id="cb32-937"><a href="#cb32-937" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **再保险公司** <span class="pp">|</span> 数据真实性：合成记录是否足以支撑独立建模? <span class="pp">|</span></span>
+<span id="cb32-938"><a href="#cb32-938" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **客户权益代表** <span class="pp">|</span> 数据最小化与用途限制：此类使用是否已获得同意? <span class="pp">|</span></span>
 <span id="cb32-939"><a href="#cb32-939" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-940"><a href="#cb32-940" aria-hidden="true" tabindex="-1"></a>**可用数据。** 每组的论点至少需引用以下两项结果:</span>
 <span id="cb32-941"><a href="#cb32-941" aria-hidden="true" tabindex="-1"></a></span>
@@ -3514,7 +3514,7 @@ Templ, Matthias. 2017年. <em>Statistical Disclosure Control for Microdata: Meth
 <span id="cb32-948"><a href="#cb32-948" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-949"><a href="#cb32-949" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**(10分钟)** 各组准备两分钟立场陈述。对每项申请表明明确态度:批准、附条件批准或拒绝。每个立场均需以数据为依据。</span>
 <span id="cb32-950"><a href="#cb32-950" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**(15分钟)** 各组依次陈述。每组陈述结束后,由另一组就结果提出一个具体问题。</span>
-<span id="cb32-951"><a href="#cb32-951" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**(10分钟)** 全班投票。就每项申请表决结果及所采用的技术(如有),并与案例研究的结论进行比较 — 哪些地方意见一致,哪些地方存在分歧?</span>
+<span id="cb32-951"><a href="#cb32-951" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**(10分钟)** 全班投票。就每项申请表决结果及所采用的技术(如有),并与案例研究的结论进行比较:哪些地方意见一致,哪些地方存在分歧?</span>
 <span id="cb32-952"><a href="#cb32-952" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-953"><a href="#cb32-953" aria-hidden="true" tabindex="-1"></a>**讨论问题。** 案例研究建议:再保险公司适用合成数据,内部团队仅需治理措施,供应商适用差分隐私。哪个角色最难接受这一结论?需要什么条件才能改变其立场?</span>
 <span id="cb32-954"><a href="#cb32-954" aria-hidden="true" tabindex="-1"></a></span>
@@ -3523,8 +3523,8 @@ Templ, Matthias. 2017年. <em>Statistical Disclosure Control for Microdata: Meth
 <span id="cb32-957"><a href="#cb32-957" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**重新识别风险** 即便在大型的”匿名化”数据集中依然真实存在。准标识符的组合能够唯一识别出罕见群体,而同样的风险评估工作流程(识别准标识符 → 选择匹配的隐私增强技术 → 应用 → 衡量权衡取舍 → 决策)也可迁移至其他领域。</span>
 <span id="cb32-958"><a href="#cb32-958" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>通过局部抑制实现的**k-匿名性**降低了可识别性,但并不保护敏感取值,而且一旦 $k$ 大到足以迫使真正的抑制发生(而不只是教科书式的最小值 $k = 5$),效用代价就会迅速上升。</span>
 <span id="cb32-959"><a href="#cb32-959" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**差分隐私** 提供数学上的保证,并能很好地适应大型数据集:同样的 $\varepsilon$,对100,000条记录的汇总统计量几乎没有影响,但对一个小型子群体却可能造成明显失真,因为敏感度按 $1/n$ 缩放。拉普拉斯机制对汇总统计量而言实现起来很直接。</span>
-<span id="cb32-960"><a href="#cb32-960" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>来自 <span class="in">`synthpop`</span>(CART)的**合成数据**在边际分布和模型系数上取得了良好的保真度,一个在其上训练的模型在留出的真实记录上(TSTR)的表现也几乎与在真实数据上训练的模型一样好,NNDR 证据也表明真实记录并未被复制。</span>
-<span id="cb32-961"><a href="#cb32-961" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>没有任何单一技术本身是充分的——需要在整个数据生命周期中采取**分层管控措施**。</span>
+<span id="cb32-960"><a href="#cb32-960" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>来自 <span class="in">`synthpop`</span>(CART)的**合成数据**在边际分布和模型系数上取得了良好的保真度。在合成数据上训练的模型,在留出的真实记录上(TSTR)的表现几乎与在真实数据上训练的模型一样好,NNDR 证据表明真实记录并未被复制。</span>
+<span id="cb32-961"><a href="#cb32-961" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>没有任何单一技术本身是充分的。整个数据生命周期中需要采取**分层管控措施**。</span>
 <span id="cb32-962"><a href="#cb32-962" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-963"><a href="#cb32-963" aria-hidden="true" tabindex="-1"></a><span class="fu"># 推荐阅读</span></span>
 <span id="cb32-964"><a href="#cb32-964" aria-hidden="true" tabindex="-1"></a></span>

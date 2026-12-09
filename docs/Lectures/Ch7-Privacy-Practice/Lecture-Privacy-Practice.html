@@ -496,7 +496,7 @@ window.Quarto = {
 </section>
 <section id="case-study-privacy-enhancing-techniques-for-insurance-micro-data" class="level3">
 <h3 class="anchored" data-anchor-id="case-study-privacy-enhancing-techniques-for-insurance-micro-data">Case study: privacy-enhancing techniques for insurance micro-data</h3>
-<p>This lecture uses the same French motor insurance dataset (<code>pg15training</code>) from Chapter 3. We use insurance data as the case study for continuity with that dataset, and because policy-level micro-data (data with one row per individual policy, rather than aggregated summaries) carries the kind of realistic quasi-identifiers, age, location, vehicle value, that make re-identification risk concrete rather than abstract. The same workflow applies to health records, HR/employment data, financial or credit data, and government census-style micro-data. We treat the dataset as a <strong>sensitive dataset</strong> and apply three privacy-enhancing technologies in sequence:</p>
+<p>This lecture uses the same French motor insurance dataset (<code>pg15training</code>) from Chapter 3. We use insurance data as the case study for continuity with that dataset, and because policy-level micro-data (data with one row per individual policy, rather than aggregated summaries) carries realistic quasi-identifiers (age, location, vehicle value) that make re-identification risk concrete rather than abstract. The same workflow applies to health records, HR/employment data, financial or credit data, and government census-style micro-data. We treat the dataset as a <strong>sensitive dataset</strong> and apply three privacy-enhancing technologies in sequence:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -533,9 +533,9 @@ window.Quarto = {
 <p>Three data-sharing requests run through the entire case study. As you work through each section, read the results from the perspective of your assigned role.</p>
 <p><strong>The three requests</strong></p>
 <ul>
-<li><strong>Request A</strong> — Share a record-level dataset with a reinsurer to build an independent pricing model.</li>
-<li><strong>Request B</strong> — Allow the internal pricing team to train a new model.</li>
-<li><strong>Request C</strong> — Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</li>
+<li><strong>Request A</strong>: Share a record-level dataset with a reinsurer to build an independent pricing model.</li>
+<li><strong>Request B</strong>: Allow the internal pricing team to train a new model.</li>
+<li><strong>Request C</strong>: Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</li>
 </ul>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -2273,9 +2273,9 @@ Important
 <p>The case study has produced concrete numbers. Now apply them.</p>
 <p><strong>Scenario.</strong> The insurer is deciding whether to approve three data-sharing requests:</p>
 <ul>
-<li><strong>Request A</strong> — Share a record-level dataset with a reinsurer to build an independent pricing model.</li>
-<li><strong>Request B</strong> — Allow the internal pricing team to train a new model.</li>
-<li><strong>Request C</strong> — Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</li>
+<li><strong>Request A</strong>: Share a record-level dataset with a reinsurer to build an independent pricing model.</li>
+<li><strong>Request B</strong>: Allow the internal pricing team to train a new model.</li>
+<li><strong>Request C</strong>: Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</li>
 </ul>
 <p><strong>Roles.</strong> Form four groups. Each group takes one role and uses the case study results to argue for a specific decision on each request.</p>
 <table class="caption-top table">
@@ -2329,8 +2329,8 @@ Important
 <li><strong>Re-identification risk</strong> is real even in large, “anonymised” datasets. Quasi-identifier combinations can uniquely identify rare groups, and the same risk-assessment workflow (identify quasi-identifiers → choose a matched PET → apply → measure trade-off → decide) transfers to other domains.</li>
 <li><strong>k-Anonymity</strong> via local suppression reduces identifiability but does not protect sensitive values, and the utility cost rises sharply once <span class="math inline">k</span> is large enough to force real suppression.</li>
 <li><strong>Differential privacy</strong> provides a mathematical guarantee and scales well to large datasets: the same <span class="math inline">\varepsilon</span> that leaves a 100,000-record aggregate nearly untouched can distort a small subgroup significantly, because sensitivity scales as <span class="math inline">1/n</span>. The Laplace mechanism is straightforward to implement for aggregate statistics.</li>
-<li><strong>Synthetic data</strong> from <code>synthpop</code> (CART) achieves good fidelity on marginals and model coefficients, a model trained on it generalises to held-out real records nearly as well as one trained on real data (TSTR), and NNDR evidence shows real records are not being copied.</li>
-<li>No single technique is sufficient on its own. <strong>Layered controls</strong> across the data lifecycle are required.</li>
+<li><strong>Synthetic data</strong> from <code>synthpop</code> (CART) achieves good fidelity on marginals and model coefficients. A model trained on it generalises to held-out real records nearly as well as one trained on real data (TSTR), and NNDR evidence shows real records are not being copied.</li>
+<li>No single technique is sufficient. <strong>Layered controls</strong> across the data lifecycle are required.</li>
 </ul>
 </section>
 <section id="recommended-reading" class="level2">
@@ -2968,7 +2968,7 @@ Templ, Matthias. 2017. <em>Statistical Disclosure Control for Microdata: Methods
 <span id="cb34-90"><a href="#cb34-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-91"><a href="#cb34-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Case study: privacy-enhancing techniques for insurance micro-data</span></span>
 <span id="cb34-92"><a href="#cb34-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-93"><a href="#cb34-93" aria-hidden="true" tabindex="-1"></a>This lecture uses the same French motor insurance dataset (<span class="in">`pg15training`</span>) from Chapter 3. We use insurance data as the case study for continuity with that dataset, and because policy-level micro-data (data with one row per individual policy, rather than aggregated summaries) carries the kind of realistic quasi-identifiers, age, location, vehicle value, that make re-identification risk concrete rather than abstract. The same workflow applies to health records, HR/employment data, financial or credit data, and government census-style micro-data. We treat the dataset as a **sensitive dataset** and apply three privacy-enhancing technologies in sequence:</span>
+<span id="cb34-93"><a href="#cb34-93" aria-hidden="true" tabindex="-1"></a>This lecture uses the same French motor insurance dataset (<span class="in">`pg15training`</span>) from Chapter 3. We use insurance data as the case study for continuity with that dataset, and because policy-level micro-data (data with one row per individual policy, rather than aggregated summaries) carries realistic quasi-identifiers (age, location, vehicle value) that make re-identification risk concrete rather than abstract. The same workflow applies to health records, HR/employment data, financial or credit data, and government census-style micro-data. We treat the dataset as a **sensitive dataset** and apply three privacy-enhancing technologies in sequence:</span>
 <span id="cb34-94"><a href="#cb34-94" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-95"><a href="#cb34-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Section <span class="pp">|</span> Method <span class="pp">|</span> Tool <span class="pp">|</span></span>
 <span id="cb34-96"><a href="#cb34-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|---------|--------|------|</span></span>
@@ -2983,9 +2983,9 @@ Templ, Matthias. 2017. <em>Statistical Disclosure Control for Microdata: Methods
 <span id="cb34-105"><a href="#cb34-105" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-106"><a href="#cb34-106" aria-hidden="true" tabindex="-1"></a>**The three requests**</span>
 <span id="cb34-107"><a href="#cb34-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-108"><a href="#cb34-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request A** — Share a record-level dataset with a reinsurer to build an independent pricing model.</span>
-<span id="cb34-109"><a href="#cb34-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request B** — Allow the internal pricing team to train a new model.</span>
-<span id="cb34-110"><a href="#cb34-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request C** — Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</span>
+<span id="cb34-108"><a href="#cb34-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request A**: Share a record-level dataset with a reinsurer to build an independent pricing model.</span>
+<span id="cb34-109"><a href="#cb34-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request B**: Allow the internal pricing team to train a new model.</span>
+<span id="cb34-110"><a href="#cb34-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request C**: Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</span>
 <span id="cb34-111"><a href="#cb34-111" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-112"><a href="#cb34-112" aria-hidden="true" tabindex="-1"></a>::: {.columns}</span>
 <span id="cb34-113"><a href="#cb34-113" aria-hidden="true" tabindex="-1"></a></span>
@@ -4013,9 +4013,9 @@ Templ, Matthias. 2017. <em>Statistical Disclosure Control for Microdata: Methods
 <span id="cb34-1135"><a href="#cb34-1135" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-1136"><a href="#cb34-1136" aria-hidden="true" tabindex="-1"></a>**Scenario.** The insurer is deciding whether to approve three data-sharing requests:</span>
 <span id="cb34-1137"><a href="#cb34-1137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-1138"><a href="#cb34-1138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request A** — Share a record-level dataset with a reinsurer to build an independent pricing model.</span>
-<span id="cb34-1139"><a href="#cb34-1139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request B** — Allow the internal pricing team to train a new model.</span>
-<span id="cb34-1140"><a href="#cb34-1140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request C** — Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</span>
+<span id="cb34-1138"><a href="#cb34-1138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request A**: Share a record-level dataset with a reinsurer to build an independent pricing model.</span>
+<span id="cb34-1139"><a href="#cb34-1139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request B**: Allow the internal pricing team to train a new model.</span>
+<span id="cb34-1140"><a href="#cb34-1140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Request C**: Release a portfolio-wide mean claim frequency to an external vendor for benchmarking.</span>
 <span id="cb34-1141"><a href="#cb34-1141" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-1142"><a href="#cb34-1142" aria-hidden="true" tabindex="-1"></a>**Roles.** Form four groups. Each group takes one role and uses the case study results to argue for a specific decision on each request.</span>
 <span id="cb34-1143"><a href="#cb34-1143" aria-hidden="true" tabindex="-1"></a></span>
@@ -4044,8 +4044,8 @@ Templ, Matthias. 2017. <em>Statistical Disclosure Control for Microdata: Methods
 <span id="cb34-1166"><a href="#cb34-1166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Re-identification risk** is real even in large, "anonymised" datasets. Quasi-identifier combinations can uniquely identify rare groups, and the same risk-assessment workflow (identify quasi-identifiers → choose a matched PET → apply → measure trade-off → decide) transfers to other domains.</span>
 <span id="cb34-1167"><a href="#cb34-1167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**k-Anonymity** via local suppression reduces identifiability but does not protect sensitive values, and the utility cost rises sharply once $k$ is large enough to force real suppression.</span>
 <span id="cb34-1168"><a href="#cb34-1168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Differential privacy** provides a mathematical guarantee and scales well to large datasets: the same $\varepsilon$ that leaves a 100,000-record aggregate nearly untouched can distort a small subgroup significantly, because sensitivity scales as $1/n$. The Laplace mechanism is straightforward to implement for aggregate statistics.</span>
-<span id="cb34-1169"><a href="#cb34-1169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Synthetic data** from <span class="in">`synthpop`</span> (CART) achieves good fidelity on marginals and model coefficients, a model trained on it generalises to held-out real records nearly as well as one trained on real data (TSTR), and NNDR evidence shows real records are not being copied.</span>
-<span id="cb34-1170"><a href="#cb34-1170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No single technique is sufficient on its own. **Layered controls** across the data lifecycle are required.</span>
+<span id="cb34-1169"><a href="#cb34-1169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Synthetic data** from <span class="in">`synthpop`</span> (CART) achieves good fidelity on marginals and model coefficients. A model trained on it generalises to held-out real records nearly as well as one trained on real data (TSTR), and NNDR evidence shows real records are not being copied.</span>
+<span id="cb34-1170"><a href="#cb34-1170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No single technique is sufficient. **Layered controls** across the data lifecycle are required.</span>
 <span id="cb34-1171"><a href="#cb34-1171" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-1172"><a href="#cb34-1172" aria-hidden="true" tabindex="-1"></a><span class="fu"># Recommended reading</span></span>
 <span id="cb34-1173"><a href="#cb34-1173" aria-hidden="true" tabindex="-1"></a></span>
