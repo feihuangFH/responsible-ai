@@ -690,6 +690,52 @@ Fei Huang, UNSW Sydney
 </div>
 </div>
 </section>
+<section id="causal-fairness" class="slide level2 smaller center">
+<h2>Causal fairness</h2>
+<p>Statistical criteria ask <em>whether</em> a disparity exists. Causal criteria ask <em>why</em> it exists and which pathways produced it.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Core idea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Counterfactual fairness</strong> <span class="citation" data-cites="kusner2017counterfactual">(<a href="#/next-class" role="doc-biblioref" onclick="">Kusner et al. 2017</a>)</span></td>
+<td>Same prediction in a world where only the protected attribute differed — blocks all paths, direct and mediated</td>
+</tr>
+<tr class="even">
+<td><strong>Path-specific fairness</strong> <span class="citation" data-cites="nabi2018fair zhang2018fairness">(<a href="#/next-class" role="doc-biblioref" onclick="">Nabi and Shpitser 2018</a>; <a href="#/next-class" role="doc-biblioref" onclick="">Zhang and Bareinboim 2018</a>)</span></td>
+<td>Block only paths deemed unfair (e.g.&nbsp;historical discrimination in a proxy); preserve paths deemed legitimate (e.g.&nbsp;genuine risk factors correlated with the protected attribute)</td>
+</tr>
+<tr class="odd">
+<td><strong>Causal discrimination-free pricing</strong> <span class="citation" data-cites="cote2025fair araiza2022discrimination">(<a href="#/next-class" role="doc-biblioref" onclick="">Côté et al. 2025</a>; <a href="#/next-class" role="doc-biblioref" onclick="">Araiza Iturria et al. 2024</a>)</span></td>
+<td>Decompose the premium using a causal graph; remove components attributable to the protected attribute’s unfair pathways</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p><strong>The challenge</strong>: all causal methods require a causal graph. The graph encodes domain assumptions about which pathways are legitimate — assumptions that are contestable and must be justified to regulators and stakeholders.</p>
+</div>
+<aside class="notes">
+<p>Counterfactual fairness is more demanding than FTU: FTU only removes the protected attribute as a direct input, but other variables can still carry its effect (proxy discrimination). Counterfactual fairness removes all such pathways. CPV sits between the two: it averages over the protected attribute’s distribution, which removes the residual effect without requiring a full causal graph.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="incompatibility-of-criteria" class="slide level2 center">
 <h2>Incompatibility of criteria</h2>
 <p>Individual and group fairness together are often <strong>impossible</strong> to achieve simultaneously.</p>
@@ -1504,6 +1550,9 @@ Fei Huang, UNSW Sydney
 <div id="ref-angwin2016machine" class="csl-entry" role="listitem">
 Angwin, Julia, Jeff Larson, Surya Mattu, and Lauren Kirchner. 2016. <span>“Machine Bias.”</span> <em>ProPublica</em>. <a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing">https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing</a>.
 </div>
+<div id="ref-araiza2022discrimination" class="csl-entry" role="listitem">
+Araiza Iturria, Carlos Andrés, Mary Hardy, and Paul Marriott. 2024. <span>“A Discrimination-Free Premium Under a Causal Framework.”</span> <em>North American Actuarial Journal</em> 28 (4): 801–21. <a href="https://doi.org/10.1080/10920277.2023.2291524">https://doi.org/10.1080/10920277.2023.2291524</a>.
+</div>
 <div id="ref-ahrc2022insurance" class="csl-entry" role="listitem">
 Australian Human Rights Commission and Actuaries Institute. 2022. <em>Guidance Resource: Artificial Intelligence and Discrimination in Insurance Pricing and Underwriting</em>. <a href="https://humanrights.gov.au/resource-hub/by-resource-type/publications/technology-and-human-rights/guides/guidance-resource-ai-and-discrimination-insurance">https://humanrights.gov.au/resource-hub/by-resource-type/publications/technology-and-human-rights/guides/guidance-resource-ai-and-discrimination-insurance</a>.
 </div>
@@ -1515,6 +1564,9 @@ Chouldechova, Alexandra. 2017. <span>“Fair Prediction with Disparate Impact: A
 </div>
 <div id="ref-colorado_sb21169_2021" class="csl-entry" role="listitem">
 Colorado General Assembly. 2021. <em>Senate Bill 21-169: Protecting Consumers from Unfair Discrimination in Insurance Practices</em>. Colorado Division of Insurance. <a href="https://doi.colorado.gov/for-consumers/sb21-169-protecting-consumers-from-unfair-discrimination-in-insurance-practices">https://doi.colorado.gov/for-consumers/sb21-169-protecting-consumers-from-unfair-discrimination-in-insurance-practices</a>.
+</div>
+<div id="ref-cote2025fair" class="csl-entry" role="listitem">
+Côté, Olivier, Marie-Pier Côté, and Arthur Charpentier. 2025. <span>“A Fair Price to Pay: Exploiting Causal Graphs for Fairness in Insurance.”</span> <em>Journal of Risk and Insurance</em> 92 (1): 33–75. <a href="https://doi.org/10.1111/jori.12503">https://doi.org/10.1111/jori.12503</a>.
 </div>
 <div id="ref-dwork2012fairness" class="csl-entry" role="listitem">
 Dwork, Cynthia, Moritz Hardt, Toniann Pitassi, Omer Reingold, and Rich Zemel. 2012. <span>“Fairness Through Awareness.”</span> <em>Proceedings of the 3rd Innovations in Theoretical Computer Science Conference</em>, 214–26.
@@ -1552,6 +1604,9 @@ Kamiran, Faisal, and Toon Calders. 2012. <span>“Data Preprocessing Techniques 
 <div id="ref-kleinberg2017inherent" class="csl-entry" role="listitem">
 Kleinberg, Jon, Sendhil Mullainathan, and Manish Raghavan. 2017. <span>“Inherent Trade-Offs in the Fair Determination of Risk Scores.”</span> <em>Proceedings of the 8th Innovations in Theoretical Computer Science Conference</em>.
 </div>
+<div id="ref-kusner2017counterfactual" class="csl-entry" role="listitem">
+Kusner, Matt J, Joshua Loftus, Chris Russell, and Ricardo Silva. 2017. <span>“Counterfactual Fairness.”</span> <em>Advances in Neural Information Processing Systems</em>, 4066–76.
+</div>
 <div id="ref-lindholm2022discrimination" class="csl-entry" role="listitem">
 Lindholm, Mathias, Ronald Richman, Andreas Tsanakas, and Mario V Wüthrich. 2022. <span>“Discrimination-Free Insurance Pricing.”</span> <em>ASTIN Bulletin: The Journal of the IAA</em> 52 (1): 55–89.
 </div>
@@ -1572,6 +1627,9 @@ Monetary Authority of Singapore. 2018. <span>“Principles to Promote Fairness, 
 </div>
 <div id="ref-mas_veritas" class="csl-entry" role="listitem">
 Monetary Authority of Singapore. 2019. <span>“Veritas Initiative.”</span> <a href="https://www.mas.gov.sg/schemes-and-initiatives/veritas">https://www.mas.gov.sg/schemes-and-initiatives/veritas</a>.
+</div>
+<div id="ref-nabi2018fair" class="csl-entry" role="listitem">
+Nabi, Razieh, and Ilya Shpitser. 2018. <span>“Fair Inference on Outcomes.”</span> <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 32. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/11553">https://ojs.aaai.org/index.php/AAAI/article/view/11553</a>.
 </div>
 <div id="ref-nfra2026aiguidance" class="csl-entry" role="listitem">
 National Financial Regulatory Administration. 2026a. <em>Guiding Opinions on the Safe Development and Application of Artificial Intelligence in the Banking and Insurance Industries</em>. 国家金融监督管理总局, 18 June 2026.
@@ -1605,6 +1663,9 @@ UK General Data Protection Regulation and Data Protection Act 2018 (2018). <a hr
 </div>
 <div id="ref-xin2024antidiscrimination" class="csl-entry" role="listitem">
 Xin, Xi, and Fei Huang. 2024. <span>“Antidiscrimination Insurance Pricing: Regulations, Fairness Criteria, and Models.”</span> <em>North American Actuarial Journal</em> 28 (2): 285–319.
+</div>
+<div id="ref-zhang2018fairness" class="csl-entry" role="listitem">
+Zhang, Junzhe, and Elias Bareinboim. 2018. <span>“Fairness in Decision-Making — the Causal Explanation Formula.”</span> <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 32. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/11564">https://ojs.aaai.org/index.php/AAAI/article/view/11564</a>.
 </div>
 </div>
 </section></section>

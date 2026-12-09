@@ -681,6 +681,52 @@
 </div>
 </div>
 </section>
+<section id="因果公平性" class="slide level2 smaller center">
+<h2>因果公平性</h2>
+<p>统计准则追问的是差异<strong>是否</strong>存在。因果准则追问的是差异<strong>为何</strong>存在,以及通过哪些路径产生。</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>准则</th>
+<th>核心思想</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>反事实公平性</strong> <span class="citation" data-cites="kusner2017counterfactual">(<a href="#/下节课" role="doc-biblioref" onclick=""><strong>kusner2017counterfactual?</strong></a>)</span></td>
+<td>在一个仅受保护属性不同的反事实世界中,预测结果应相同——阻断所有路径,包括直接路径和中介路径</td>
+</tr>
+<tr class="even">
+<td><strong>路径特定公平性</strong> <span class="citation" data-cites="nabi2018fair zhang2018fairness">(<a href="#/下节课" role="doc-biblioref" onclick="">Nabi 和 Shpitser 2018年</a>; <a href="#/下节课" role="doc-biblioref" onclick="">Zhang 和 Bareinboim 2018年</a>)</span></td>
+<td>仅阻断被认定为不公平的路径(如代理变量中嵌入的历史性歧视);保留被认定为合理的路径(如与受保护属性相关的真实风险因子)</td>
+</tr>
+<tr class="odd">
+<td><strong>因果无歧视定价</strong> <span class="citation" data-cites="cote2025fair araiza2022discrimination">(<a href="#/下节课" role="doc-biblioref" onclick=""><strong>cote2025fair?</strong></a>; <a href="#/下节课" role="doc-biblioref" onclick=""><strong>araiza2022discrimination?</strong></a>)</span></td>
+<td>利用因果图分解保费;移除可归因于受保护属性不公平路径的成分</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p><strong>挑战</strong>:所有因果方法都需要一张因果图。因果图编码了关于哪些路径合理的领域假设,这些假设本身存在争议,必须向监管机构和利益相关方加以说明。</p>
+</div>
+<aside class="notes">
+<p>反事实公平性比 FTU 要求更高:FTU 仅将受保护属性排除在直接输入之外,但其他变量仍可承载其效应(代理歧视)。反事实公平性则排除所有此类路径。CPV 介于两者之间:通过对受保护属性的分布取平均,移除残余效应,但无需构建完整的因果图。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="准则之间的不相容性" class="slide level2 center">
 <h2>准则之间的不相容性</h2>
 <p>同时实现个体公平性与群体公平性,往往是<strong>不可能</strong>的。</p>
@@ -1554,6 +1600,9 @@ Monetary Authority of Singapore. 2018年. <span>《Principles to Promote Fairnes
 <div id="ref-mas_veritas" class="csl-entry" role="listitem">
 Monetary Authority of Singapore. 2019年. <span>《Veritas Initiative》</span>. <a href="https://www.mas.gov.sg/schemes-and-initiatives/veritas">https://www.mas.gov.sg/schemes-and-initiatives/veritas</a>.
 </div>
+<div id="ref-nabi2018fair" class="csl-entry" role="listitem">
+Nabi, Razieh, 和 Ilya Shpitser. 2018年. <span>《Fair Inference on Outcomes》</span>. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 32. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/11553">https://ojs.aaai.org/index.php/AAAI/article/view/11553</a>.
+</div>
 <div id="ref-nydfs_circular7_2024" class="csl-entry" role="listitem">
 New York State Department of Financial Services. 2024年. <span>《Insurance Circular Letter No. 7 (2024): Use of Artificial Intelligence Systems and External Consumer Data and Information Sources in Insurance Underwriting and Pricing》</span>. <a href="https://www.dfs.ny.gov/industry-guidance/circular-letters/cl2024-07">https://www.dfs.ny.gov/industry-guidance/circular-letters/cl2024-07</a>.
 </div>
@@ -1577,6 +1626,9 @@ UK General Data Protection Regulation and Data Protection Act 2018 (2018年). <a
 </div>
 <div id="ref-xin2024antidiscrimination" class="csl-entry" role="listitem">
 Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: Regulations, fairness criteria, and models》</span>. <em>North American Actuarial Journal</em> 28 (2): 285～319.
+</div>
+<div id="ref-zhang2018fairness" class="csl-entry" role="listitem">
+Zhang, Junzhe, 和 Elias Bareinboim. 2018年. <span>《Fairness in Decision-Making — The Causal Explanation Formula》</span>. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 32. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/11564">https://ojs.aaai.org/index.php/AAAI/article/view/11564</a>.
 </div>
 <div id="ref-nfra2026aiguidance" class="csl-entry" role="listitem">
 国家金融监督管理总局. 2026年a. <em>关于银行业保险业人工智能安全开发应用的指导意见(Guiding Opinions on the Safe Development and Application of Artificial Intelligence in the Banking and Insurance Industries)</em>. 国家金融监督管理总局,2026年6月18日.
