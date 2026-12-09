@@ -254,8 +254,8 @@ window.Quarto = {
   <li><a href="#特征选取原则" id="toc-特征选取原则" class="nav-link" data-scroll-target="#特征选取原则">特征选取原则</a></li>
   <li><a href="#直接歧视与间接歧视" id="toc-直接歧视与间接歧视" class="nav-link" data-scroll-target="#直接歧视与间接歧视">直接歧视与间接歧视</a></li>
   <li><a href="#公平性准则一套分类体系" id="toc-公平性准则一套分类体系" class="nav-link" data-scroll-target="#公平性准则一套分类体系">公平性准则:一套分类体系</a></li>
-  <li><a href="#监管框架" id="toc-监管框架" class="nav-link" data-scroll-target="#监管框架">监管框架</a></li>
   <li><a href="#准则之间的不相容性" id="toc-准则之间的不相容性" class="nav-link" data-scroll-target="#准则之间的不相容性">准则之间的不相容性</a></li>
+  <li><a href="#监管框架" id="toc-监管框架" class="nav-link" data-scroll-target="#监管框架">监管框架</a></li>
   <li><a href="#资源分配的两种逻辑" id="toc-资源分配的两种逻辑" class="nav-link" data-scroll-target="#资源分配的两种逻辑">资源分配的两种逻辑</a></li>
   <li><a href="#消费者用户信任" id="toc-消费者用户信任" class="nav-link" data-scroll-target="#消费者用户信任">消费者/用户信任</a></li>
   </ul></li>
@@ -372,7 +372,7 @@ window.Quarto = {
 </div>
 </div>
 <p>双方的说法都有其依据,而这恰恰正是问题所在。ProPublica 的批评是一种<strong>分离性</strong>论证(各群体间错误率相等),而供应商的辩护是一种<strong>充分性</strong>论证(各群体间校准性相等)<span class="citation" data-cites="chouldechova2017fair">(<a href="#ref-chouldechova2017fair" role="doc-biblioref">Chouldechova 2017年</a>)</span>。一个工具完全可能满足其中一项准则,却违反另一项,而优先选择哪一项准则,并非事后才需要解决的建模细节问题,它正是本章要展开讨论的核心问题。</p>
-<p>这种分歧并非COMPAS数据所特有的巧合。只要两个群体的再犯率、违约率或理赔率存在真实的差异,同时满足分离性与充分性在数学上就几乎不可能,除非是少数特殊情形。本章后文的“准则之间的不相容性”一节将对此给出精确说明。</p>
+<p>这种分歧并非COMPAS数据所特有的巧合。只要两个群体的再犯率、违约率或理赔率存在真实的差异,同时满足分离性与充分性在数学上就几乎不可能,除非是少数特殊情形。下文的”准则之间的不相容性”一节将对此给出精确说明。</p>
 <p><strong>公平性是否已经实现?</strong></p>
 <p>这没有单一的“是”或“否”答案。答案取决于你使用上文两项准则中的哪一项,分离性还是充分性,来检验这个模型。</p>
 </section>
@@ -490,6 +490,14 @@ window.Quarto = {
 <p>通过无意识实现公平(即移除受保护属性),如果代理变量或复杂算法依然存在,并不能保证输出结果的公平。<span class="citation" data-cites="obermeyer2019dissecting">Obermeyer 等 (<a href="#ref-obermeyer2019dissecting" role="doc-biblioref">2019年</a>)</span> 记录了一个被广泛引用的医疗领域实例。某医院算法使用医疗<em>支出</em>作为医疗<em>需求</em>的代理变量,用以分配护理管理资源。由于黑人患者历史上获得医疗服务的机会更少,在同等潜在需求水平下,他们产生的支出更低,因此该模型系统性地对其转介不足,而这一切都发生在从未将种族作为输入变量的情况下。</p>
 </div>
 </div>
+<p><strong>为何限制输入并不够</strong></p>
+<p>从模型中移除受保护属性能够解决直接歧视问题,但并不能完全消除歧视性输出。歧视性输出可通过三条不同路径产生 <span class="citation" data-cites="mehrabi2021survey">(<a href="#ref-mehrabi2021survey" role="doc-biblioref">Mehrabi 等 2021年</a>)</span>:</p>
+<ol type="1">
+<li><strong>代理变量</strong>:一个与受保护属性相关、且因这种相关性而对结果具有预测力的表面中立变量,会将受保护属性的效应间接带入模型。邮编是一个常见例子。</li>
+<li><strong>数据质量与算法拟合</strong>:一个以本身就包含歧视的历史决策记录为训练数据的模型,即便没有任何明显的歧视性输入,也会重现这些歧视模式。上文的医疗支出案例正属于这条路径。</li>
+<li><strong>反馈循环</strong>:已部署模型的决策会塑造其未来的训练数据。一个对某一群体过度调查的欺诈检测模型,会在该群体中发现更多欺诈案例,从而在下一训练周期中强化这一差异。</li>
+</ol>
+<p>每条路径需要不同的应对措施。代理歧视准则(CPV、MCDP)针对路径一。审慎的数据审计与标签公平性技术针对路径二。持续监测与重新验证针对路径三。下文的分类体系正是围绕这三条路径构建的。</p>
 </section>
 <section id="公平性准则一套分类体系" class="level3">
 <h3 class="anchored" data-anchor-id="公平性准则一套分类体系">公平性准则:一套分类体系</h3>
@@ -736,17 +744,6 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="监管框架" class="level3">
-<h3 class="anchored" data-anchor-id="监管框架">监管框架</h3>
-<p>公平性监管大致通过四种机制发挥作用,每一种都对应本章中的某一项准则或设计选择,并且在不同司法辖区以不同的制度形式反复出现。</p>
-<ol type="1">
-<li><strong>禁止变量规则</strong> 直接禁止使用某一受保护属性,例如美国禁止在信用评分中使用种族。这对应的是 <strong>FTU</strong>,因为该属性从一开始就不会作为输入变量。英国2010年《平等法》<span class="citation" data-cites="uk_equality_act_2010">(<a href="#ref-uk_equality_act_2010" role="doc-biblioref">Equality Act 2010 2010年</a>)</span> 禁止基于九项受保护特征的直接歧视,涵盖年龄、残障、种族、性别及性取向,适用于保险、借贷、就业及其他受监管服务领域。</li>
-<li><strong>代理性歧视规则</strong> 针对的情形是:受保护变量本身虽未被使用,但其他变量依然承载着它的效应,而非一概禁止。Colorado 的 SB21-169 要求保险公司对算法和预测模型进行测试,以排查这种代理效应所引发的不公平歧视,而 New York 的 DFS Circular Letter No.&nbsp;7 则对用于承保与定价的人工智能系统和外部数据施加了类似的要求 <span class="citation" data-cites="colorado_sb21169_2021 nydfs_circular7_2024">(<a href="#ref-colorado_sb21169_2021" role="doc-biblioref">Colorado General Assembly 2021年</a>; <a href="#ref-nydfs_circular7_2024" role="doc-biblioref">New York State Department of Financial Services 2024年</a>)</span>。中国的《互联网信息服务算法推荐管理规定》从相反的方向处理了一种相关的代理效应,禁止利用消费者自身的数据对其收取比其他消费者购买同一产品更高的价格 <span class="citation" data-cites="china_algo_recommendation_2022">(<a href="#ref-china_algo_recommendation_2022" role="doc-biblioref">国家互联网信息办公室 2022年</a>)</span>。一项与保险行业联系更为直接的规则强化了同一要点:《银行保险机构消费者权益保护管理办法》第27条要求对交易条件或风险状况相当的消费者,在相同产品和服务上实行合理定价,禁止不公平定价 <span class="citation" data-cites="china_consumer_protection_measures_2022">(<a href="#ref-china_consumer_protection_measures_2022" role="doc-biblioref">中国银行保险监督管理委员会 2022年</a>)</span>。这类规则最自然地对应 <strong>CPV</strong>,因为 CPV 从构造上消除了代理效应,但具体的对应关系取决于监管要求所指定的证明方式。英国《平等法》的间接歧视条款采用相同的逻辑:表面中立但使具有某一受保护特征的群体处于特别不利地位的做法,若无客观正当理由则属违法 <span class="citation" data-cites="uk_equality_act_2010">(<a href="#ref-uk_equality_act_2010" role="doc-biblioref">Equality Act 2010 2010年</a>)</span>。FCA 的PS21/5(2022年1月生效)是一项具体应用:禁止在一般保险定价中使用续保年限,因为它承载着支付意愿而非风险的代理效应 <span class="citation" data-cites="fca_ps21_5_2021">(<a href="#ref-fca_ps21_5_2021" role="doc-biblioref">Financial Conduct Authority 2021年</a>)</span>。</li>
-<li><strong>差异性影响或均等性规则</strong> 直接检验模型的结果,例如五分之四原则(美国就业法下的一项招聘比例基准)以及保险中的社区费率(不论个体风险高低,对同一群体内的所有人收取相同价格)。Colorado 的 SB21-169 测试制度是这一逻辑在实践中的一个具体监管范例,因为保险公司必须证明,在扣除合法定价因子的影响之后,其预测模型不会产生不公平的歧视性结果 <span class="citation" data-cites="colorado_sb21169_2021">(<a href="#ref-colorado_sb21169_2021" role="doc-biblioref">Colorado General Assembly 2021年</a>)</span>。这类规则倾向于与<strong>群体准则</strong>(DP、CDP)相对应,但满足特定规则所需的准则,取决于监管机构对相关群体及被检验结果的界定方式。FCA《消费者责任》(PS22/9,2023年7月生效)增加了公平价值维度:FCA监管的保险机构须证明定价对零售客户群体产生了良好结果,而不仅仅是在精算层面具有合理性 <span class="citation" data-cites="fca_ps22_9_2022">(<a href="#ref-fca_ps22_9_2022" role="doc-biblioref">Financial Conduct Authority 2022年</a>)</span>。欧盟统一性别保险定价规则是同一逻辑更严格的个体层面版本。评级档案相同(即在车辆类型、年龄等所有允许使用的定价因子上取值相同)的一男一女,必须获得相同的价格。FTU 直接满足这一要求,因为在这种情况下,价格仅仅是允许使用的定价因子的函数,性别不起任何作用。CPV 同样满足这一要求,因为在评分时,顾客自身的性别从未被直接使用,而只是被取平均,因此两位在非受保护特征上相同的顾客会获得相同的价格。</li>
-<li><strong>算法影响与透明度义务</strong> 要求部署机构对模型的公平性属性进行记录、测试与解释,无论其选择了哪种设计或准则。这是一项程序性义务,而非实质性义务。没有任何一种模型设计能单靠自身满足这一义务,因为它是附加在所选设计之上的,而不是内嵌于设计之中的。New York 的 DFS Circular Letter No.&nbsp;7 要求保险公司维持治理框架,并向监管机构解释模型输出结果 <span class="citation" data-cites="nydfs_circular7_2024">(<a href="#ref-nydfs_circular7_2024" role="doc-biblioref">New York State Department of Financial Services 2024年</a>)</span>。纽约市《144号地方法》要求对自动化招聘工具每年进行一次独立偏见审计 <span class="citation" data-cites="nyc_local_law_144_2021">(<a href="#ref-nyc_local_law_144_2021" role="doc-biblioref">New York City Council 2021年</a>)</span>。加州的私家车保险监管规定(Title 10 CCR §2632.5)对同一目标采取了更具体、更机械化的实现方式。该规定要求三项强制性定价变量在定价中所占权重必须高于任何一项可选变量,而这一要求只能借助第四章所介绍的特征重要性方法加以核实 <span class="citation" data-cites="xin2025pitfalls">(<a href="#ref-xin2025pitfalls" role="doc-biblioref">Xin 等 2025年</a>)</span>。在英国,ICO《关于人工智能决策说明的指南》规定了英国GDPR下有意义说明的标准,涵盖自动处理的逻辑、重要性及对受影响个人的后果 <span class="citation" data-cites="ico_ai_guidance_2023">(<a href="#ref-ico_ai_guidance_2023" role="doc-biblioref">Information Commissioner’s Office 2023年</a>)</span>。FCA《消费者责任》增加了消费者理解义务:机构须确保沟通内容清晰,客户能够对影响自身的决策结果提出质疑 <span class="citation" data-cites="fca_ps22_9_2022">(<a href="#ref-fca_ps22_9_2022" role="doc-biblioref">Financial Conduct Authority 2022年</a>)</span>。新加坡金融管理局的 FEAT 原则将<strong>透明度</strong>列为金融机构必须处理的四个必要维度之一,并通过 Veritas 计划的评估方法将其落地为可操作的流程 <span class="citation" data-cites="mas_feat_2018 mas_veritas">(<a href="#ref-mas_feat_2018" role="doc-biblioref">Monetary Authority of Singapore 2018年</a>, <a href="#ref-mas_veritas" role="doc-biblioref">2019年</a>)</span>。中国国家金融监督管理总局针对银行与保险业的指导意见,在其自身的透明度要求之外,也将”避免算法歧视”列为一项必要的治理要素 <span class="citation" data-cites="nfra2026aiguidance">(<a href="#ref-nfra2026aiguidance" role="doc-biblioref">国家金融监督管理总局 2026年a</a>)</span>。澳大利亚人权委员会(AHRC)与精算师协会联合制定的保险指引,对承保与定价设定了类似的文档记录与问责要求 <span class="citation" data-cites="ahrc2022insurance">(<a href="#ref-ahrc2022insurance" role="doc-biblioref">Australian Human Rights Commission and Actuaries Institute 2022年</a>)</span>。</li>
-</ol>
-<p>完整的跨司法辖区监管格局比较,请参见第一章。</p>
-</section>
 <section id="准则之间的不相容性" class="level3">
 <h3 class="anchored" data-anchor-id="准则之间的不相容性">准则之间的不相容性</h3>
 <p>同时实现个体公平性与群体公平性,往往是<strong>不可能</strong>的 <span class="citation" data-cites="krafcheck2026fairnessmetrics xin2024antidiscrimination mehrabi2021survey">(<a href="#ref-krafcheck2026fairnessmetrics" role="doc-biblioref">Krafcheck 等 2026年</a>; <a href="#ref-xin2024antidiscrimination" role="doc-biblioref">Xin 和 Huang 2024年</a>; <a href="#ref-mehrabi2021survey" role="doc-biblioref">Mehrabi 等 2021年</a>)</span>。这是一个更一般性结论的特例:除了少数特殊情形外,当各群体的基准率不同时,没有任何分类器能够同时满足校准性与各群体间错误率的均衡 <span class="citation" data-cites="kleinberg2017inherent">(<a href="#ref-kleinberg2017inherent" role="doc-biblioref">Kleinberg 等 2017年</a>)</span>。<span class="citation" data-cites="lindholm2024whatisfair">(<a href="#ref-lindholm2024whatisfair" role="doc-biblioref"><strong>lindholm2024whatisfair?</strong></a>)</span> 在保险语境下深入探讨了这一张力,指出准则之间的选择无法单凭统计理由加以解决。这正是本章开头 COMPAS 案例中的张力所在。ProPublica 的批评是一种分离性论证,而供应商的辩护是一种充分性论证。两者各自成立,但由于不同种族的再犯基准率不同,二者无法同时被满足。</p>
@@ -894,10 +891,27 @@ window.Quarto = {
 </div>
 </div>
 </section>
+<section id="监管框架" class="level3">
+<h3 class="anchored" data-anchor-id="监管框架">监管框架</h3>
+<p>公平性监管大致通过四种机制发挥作用,每一种都对应本章中的某一项准则或设计选择,并且在不同司法辖区以不同的制度形式反复出现。</p>
+<p>监管可以针对<strong>输入端</strong>(允许使用哪些变量或程序)或<strong>输出端</strong>(对各群体结果的量化检验)<span class="citation" data-cites="xin2024antidiscrimination">(<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">Xin 和 Huang 2024年</a>)</span>。现有监管体系大多强调输入端管控。面向结果的输出端规则正在增多,包括欧盟的统一性别定价规则、美国部分提案中的差异性影响测试,以及对非风险价格优化的禁止。</p>
+<ol type="1">
+<li><strong>禁止变量规则</strong> 直接禁止使用某一受保护属性,例如美国禁止在信用评分中使用种族。这对应的是 <strong>FTU</strong>,因为该属性从一开始就不会作为输入变量。英国2010年《平等法》<span class="citation" data-cites="uk_equality_act_2010">(<a href="#ref-uk_equality_act_2010" role="doc-biblioref">Equality Act 2010 2010年</a>)</span> 禁止基于九项受保护特征的直接歧视,涵盖年龄、残障、种族、性别及性取向,适用于保险、借贷、就业及其他受监管服务领域。</li>
+<li><strong>代理性歧视规则</strong> 针对的情形是:受保护变量本身虽未被使用,但其他变量依然承载着它的效应,而非一概禁止。Colorado 的 SB21-169 要求保险公司对算法和预测模型进行测试,以排查这种代理效应所引发的不公平歧视,而 New York 的 DFS Circular Letter No.&nbsp;7 则对用于承保与定价的人工智能系统和外部数据施加了类似的要求 <span class="citation" data-cites="colorado_sb21169_2021 nydfs_circular7_2024">(<a href="#ref-colorado_sb21169_2021" role="doc-biblioref">Colorado General Assembly 2021年</a>; <a href="#ref-nydfs_circular7_2024" role="doc-biblioref">New York State Department of Financial Services 2024年</a>)</span>。中国的《互联网信息服务算法推荐管理规定》从相反的方向处理了一种相关的代理效应,禁止利用消费者自身的数据对其收取比其他消费者购买同一产品更高的价格 <span class="citation" data-cites="china_algo_recommendation_2022">(<a href="#ref-china_algo_recommendation_2022" role="doc-biblioref">国家互联网信息办公室 2022年</a>)</span>。一项与保险行业联系更为直接的规则强化了同一要点:《银行保险机构消费者权益保护管理办法》第27条要求对交易条件或风险状况相当的消费者,在相同产品和服务上实行合理定价,禁止不公平定价 <span class="citation" data-cites="china_consumer_protection_measures_2022">(<a href="#ref-china_consumer_protection_measures_2022" role="doc-biblioref">中国银行保险监督管理委员会 2022年</a>)</span>。这类规则最自然地对应 <strong>CPV</strong>,因为 CPV 从构造上消除了代理效应,但具体的对应关系取决于监管要求所指定的证明方式。英国《平等法》的间接歧视条款采用相同的逻辑:表面中立但使具有某一受保护特征的群体处于特别不利地位的做法,若无客观正当理由则属违法 <span class="citation" data-cites="uk_equality_act_2010">(<a href="#ref-uk_equality_act_2010" role="doc-biblioref">Equality Act 2010 2010年</a>)</span>。FCA 的PS21/5(2022年1月生效)是一项具体应用:禁止在一般保险定价中使用续保年限,因为它承载着支付意愿而非风险的代理效应 <span class="citation" data-cites="fca_ps21_5_2021">(<a href="#ref-fca_ps21_5_2021" role="doc-biblioref">Financial Conduct Authority 2021年</a>)</span>。</li>
+<li><strong>差异性影响或均等性规则</strong> 直接检验模型的结果,例如五分之四原则(美国就业法下的一项招聘比例基准)以及保险中的社区费率(不论个体风险高低,对同一群体内的所有人收取相同价格)。Colorado 的 SB21-169 测试制度是这一逻辑在实践中的一个具体监管范例,因为保险公司必须证明,在扣除合法定价因子的影响之后,其预测模型不会产生不公平的歧视性结果 <span class="citation" data-cites="colorado_sb21169_2021">(<a href="#ref-colorado_sb21169_2021" role="doc-biblioref">Colorado General Assembly 2021年</a>)</span>。这类规则倾向于与<strong>群体准则</strong>(DP、CDP)相对应,但满足特定规则所需的准则,取决于监管机构对相关群体及被检验结果的界定方式。FCA《消费者责任》(PS22/9,2023年7月生效)增加了公平价值维度:FCA监管的保险机构须证明定价对零售客户群体产生了良好结果,而不仅仅是在精算层面具有合理性 <span class="citation" data-cites="fca_ps22_9_2022">(<a href="#ref-fca_ps22_9_2022" role="doc-biblioref">Financial Conduct Authority 2022年</a>)</span>。欧盟统一性别保险定价规则是同一逻辑更严格的个体层面版本。评级档案相同(即在车辆类型、年龄等所有允许使用的定价因子上取值相同)的一男一女,必须获得相同的价格。FTU 直接满足这一要求,因为在这种情况下,价格仅仅是允许使用的定价因子的函数,性别不起任何作用。CPV 同样满足这一要求,因为在评分时,顾客自身的性别从未被直接使用,而只是被取平均,因此两位在非受保护特征上相同的顾客会获得相同的价格。</li>
+<li><strong>算法影响与透明度义务</strong> 要求部署机构对模型的公平性属性进行记录、测试与解释,无论其选择了哪种设计或准则。这是一项程序性义务,而非实质性义务。没有任何一种模型设计能单靠自身满足这一义务,因为它是附加在所选设计之上的,而不是内嵌于设计之中的。New York 的 DFS Circular Letter No.&nbsp;7 要求保险公司维持治理框架,并向监管机构解释模型输出结果 <span class="citation" data-cites="nydfs_circular7_2024">(<a href="#ref-nydfs_circular7_2024" role="doc-biblioref">New York State Department of Financial Services 2024年</a>)</span>。纽约市《144号地方法》要求对自动化招聘工具每年进行一次独立偏见审计 <span class="citation" data-cites="nyc_local_law_144_2021">(<a href="#ref-nyc_local_law_144_2021" role="doc-biblioref">New York City Council 2021年</a>)</span>。加州的私家车保险监管规定(Title 10 CCR §2632.5)对同一目标采取了更具体、更机械化的实现方式。该规定要求三项强制性定价变量在定价中所占权重必须高于任何一项可选变量,而这一要求只能借助第四章所介绍的特征重要性方法加以核实 <span class="citation" data-cites="xin2025pitfalls">(<a href="#ref-xin2025pitfalls" role="doc-biblioref">Xin 等 2025年</a>)</span>。在英国,ICO《关于人工智能决策说明的指南》规定了英国GDPR下有意义说明的标准,涵盖自动处理的逻辑、重要性及对受影响个人的后果 <span class="citation" data-cites="ico_ai_guidance_2023">(<a href="#ref-ico_ai_guidance_2023" role="doc-biblioref">Information Commissioner’s Office 2023年</a>)</span>。FCA《消费者责任》增加了消费者理解义务:机构须确保沟通内容清晰,客户能够对影响自身的决策结果提出质疑 <span class="citation" data-cites="fca_ps22_9_2022">(<a href="#ref-fca_ps22_9_2022" role="doc-biblioref">Financial Conduct Authority 2022年</a>)</span>。新加坡金融管理局的 FEAT 原则将<strong>透明度</strong>列为金融机构必须处理的四个必要维度之一,并通过 Veritas 计划的评估方法将其落地为可操作的流程 <span class="citation" data-cites="mas_feat_2018 mas_veritas">(<a href="#ref-mas_feat_2018" role="doc-biblioref">Monetary Authority of Singapore 2018年</a>, <a href="#ref-mas_veritas" role="doc-biblioref">2019年</a>)</span>。中国国家金融监督管理总局针对银行与保险业的指导意见,在其自身的透明度要求之外,也将”避免算法歧视”列为一项必要的治理要素 <span class="citation" data-cites="nfra2026aiguidance">(<a href="#ref-nfra2026aiguidance" role="doc-biblioref">国家金融监督管理总局 2026年a</a>)</span>。澳大利亚人权委员会(AHRC)与精算师协会联合制定的保险指引,对承保与定价设定了类似的文档记录与问责要求 <span class="citation" data-cites="ahrc2022insurance">(<a href="#ref-ahrc2022insurance" role="doc-biblioref">Australian Human Rights Commission and Actuaries Institute 2022年</a>)</span>。</li>
+</ol>
+<p>完整的跨司法辖区监管格局比较,请参见第一章。</p>
+</section>
 <section id="资源分配的两种逻辑" class="level3">
 <h3 class="anchored" data-anchor-id="资源分配的两种逻辑">资源分配的两种逻辑</h3>
 <p>公平性究竟意味着个体化定价,还是集中分摊成本,取决于某项商品或服务本身是如何被定性的 <span class="citation" data-cites="frees2023discriminating">(<a href="#ref-frees2023discriminating" role="doc-biblioref">Frees 和 Huang 2023年</a>)</span>。</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 48%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>立场</th>
@@ -915,6 +929,11 @@ window.Quarto = {
 <td><strong>经济性商品</strong></td>
 <td>效率、逆向选择、道德风险</td>
 <td>机会式团结</td>
+</tr>
+<tr class="odd">
+<td><strong>选择敏感型</strong></td>
+<td>个人责任、选择性运气与偶然运气之别</td>
+<td>基于选择而非处境定价</td>
 </tr>
 </tbody>
 </table>
@@ -934,6 +953,8 @@ window.Quarto = {
 <p>强制性的车险和健康险常被视为社会性商品,保费在群体间集中分摊。自愿投保的人寿保险则更类似于一种按竞争性市场定价的产品,其中更精细的风险分级(将客户细分为更具体的风险类别以便定价)通常是被接受的。同样的张力远远超出保险行业本身。医疗服务的获取,究竟应当按个体风险定价,还是作为一种社会性商品集中分摊?订阅服务应当按个人使用成本收费,还是采用统一费率?</p>
 </div>
 </div>
+<p>第三种立场提出的问题比上述两种都更为具体:更高的价格,究竟反映的是客户的<strong>选择</strong>,还是客户身上发生的<strong>遭遇</strong>?这一区分源自德沃金的资源平等理论 <span class="citation" data-cites="dworkin1981equality2">(<a href="#ref-dworkin1981equality2" role="doc-biblioref">Dworkin 1981年</a>)</span>。该理论将<em>选择性运气</em>(主动选择的赌局所带来的结果)与<em>偶然运气</em>(超出个人控制的不幸)加以区分。应用于保险定价:基于选择性运气的定价,比基于偶然运气的定价更容易得到辩护,即便二者同样具有预测力。吸烟和鲁莽驾驶属于合理的选择性运气;基因易感性和出生地则不然。这一立场解释了为何即便是不认同更广泛团结互助立场的商业保险公司,也普遍接受对遗传因素评级的限制。</p>
+<p>选择敏感型公平性有一个公认的局限 <span class="citation" data-cites="anderson1999equality">(<a href="#ref-anderson1999equality" role="doc-biblioref">Anderson 1999年</a>)</span>:选择与偶然的区分,预设了该选择是真正开放的。然而,当选择本身就是由客户无法自主决定的处境所塑造时,这一前提便不再成立。一个负担不起从洪涝易发地区搬迁的家庭,在任何有意义的层面上都没有在行使选择性运气,即便由此产生的定价因子看起来像是一种主动行为。</p>
 </section>
 <section id="消费者用户信任" class="level3">
 <h3 class="anchored" data-anchor-id="消费者用户信任">消费者/用户信任</h3>
@@ -943,6 +964,7 @@ window.Quarto = {
 <li>一个结果即便合规,如果它偏离了已披露的承诺、在没有明确解释的情况下发生变化,或以意想不到的方式使用了信息,仍可能让人感到不公平。</li>
 <li>并非所有的待遇差异都是由被预测的结果本身所驱动的 <span class="citation" data-cites="frees2023discriminating">(<a href="#ref-frees2023discriminating" role="doc-biblioref">Frees 和 Huang 2023年</a>)</span>。一项决策可能出于与个人实际风险或价值无关的原因而区别对待不同的人,例如根据某人比价、议价或更换服务商的可能性大小。这种与结果无关的差异化对待,是引发用户担忧的一个反复出现的根源,并且当其背后的行为因素(价格敏感度、议价能力、忠诚度)与某个受保护属性相关时,争议会更大 <span class="citation" data-cites="xin2024antidiscrimination">(<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">Xin 和 Huang 2024年</a>)</span>。</li>
 </ul>
+<p>非风险差异化定价,是这一张力的一个具体根源:即针对风险状况相同的客户,仅因续保可能性、支付意愿或网络行为的不同而收取不同的保费。FCA的”价格扭曲”禁令(PS21/5,2022年1月生效)<span class="citation" data-cites="fca_ps21_5_2021">(<a href="#ref-fca_ps21_5_2021" role="doc-biblioref">Financial Conduct Authority 2021年</a>)</span> 是直接的监管回应:续保客户被系统性地收取高于新客户的价格,原因不在于风险差异,而在于他们更换保险公司的可能性更低。自2015年以来,美国约二十个州也已对个人险种中的价格优化加以限制。</p>
 <p>遵守反歧视规则,对这一视角而言是必要条件,但<strong>并不充分</strong>。</p>
 </section>
 </section>
@@ -1235,6 +1257,9 @@ window.Quarto = {
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">参考文献</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-anderson1999equality" class="csl-entry" role="listitem">
+Anderson, Elizabeth. 1999年. <span>《What is the point of equality?》</span> <em>Ethics</em> 109 (2): 287～337.
+</div>
 <div id="ref-angwin2016machine" class="csl-entry" role="listitem">
 Angwin, Julia, Jeff Larson, Surya Mattu, 和 Lauren Kirchner. 2016年. <span>《Machine Bias》</span>. <em>ProPublica</em>. <a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing">https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing</a>.
 </div>
@@ -1258,6 +1283,9 @@ Colorado General Assembly. 2021年. <em>Senate Bill 21-169: Protecting Consumers
 </div>
 <div id="ref-dwork2012fairness" class="csl-entry" role="listitem">
 Dwork, Cynthia, Moritz Hardt, Toniann Pitassi, Omer Reingold, 和 Rich Zemel. 2012年. <span>《Fairness through awareness》</span>. <em>Proceedings of the 3rd Innovations in Theoretical Computer Science Conference</em>, 214～26.
+</div>
+<div id="ref-dworkin1981equality2" class="csl-entry" role="listitem">
+Dworkin, Ronald. 1981年. <span>《What is equality? Part 2: Equality of resources》</span>. <em>Philosophy &amp; Public Affairs</em> 10 (4): 283～345.
 </div>
 <div id="ref-uk_equality_act_2010" class="csl-entry" role="listitem">
 Equality Act 2010 (2010年). <a href="https://www.legislation.gov.uk/ukpga/2010/15">https://www.legislation.gov.uk/ukpga/2010/15</a>.
