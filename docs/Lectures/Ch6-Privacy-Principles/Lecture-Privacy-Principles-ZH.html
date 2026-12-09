@@ -261,6 +261,7 @@ window.Quarto = {
   <li><a href="#澳大利亚隐私原则app" id="toc-澳大利亚隐私原则app" class="nav-link" data-scroll-target="#澳大利亚隐私原则app">澳大利亚隐私原则(APP)</a></li>
   <li><a href="#中国个人信息保护法pipl" id="toc-中国个人信息保护法pipl" class="nav-link" data-scroll-target="#中国个人信息保护法pipl">中国:《个人信息保护法》(PIPL)</a></li>
   <li><a href="#新加坡个人数据保护法pdpa" id="toc-新加坡个人数据保护法pdpa" class="nav-link" data-scroll-target="#新加坡个人数据保护法pdpa">新加坡:《个人数据保护法》(PDPA)</a></li>
+  <li><a href="#英国英国gdpr与2018年数据保护法" id="toc-英国英国gdpr与2018年数据保护法" class="nav-link" data-scroll-target="#英国英国gdpr与2018年数据保护法">英国:英国GDPR与2018年《数据保护法》</a></li>
   <li><a href="#美国分行业与分州立法" id="toc-美国分行业与分州立法" class="nav-link" data-scroll-target="#美国分行业与分州立法">美国:分行业与分州立法</a></li>
   <li><a href="#隐私设计gdpr-第25条" id="toc-隐私设计gdpr-第25条" class="nav-link" data-scroll-target="#隐私设计gdpr-第25条">隐私设计(GDPR 第25条)</a></li>
   </ul></li>
@@ -706,6 +707,12 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="新加坡个人数据保护法pdpa">新加坡:《个人数据保护法》(PDPA)</h3>
 <p>新加坡2012年颁布的《个人数据保护法》最近一次修订于2020年,规定了十项数据保护义务,包括同意、目的限制、告知、访问与更正、准确性、保护、保留限制、跨境转移限制、问责制,以及(自2020年起)数据泄露通知义务 <span class="citation" data-cites="singapore_pdpa_2012">(<a href="#ref-singapore_pdpa_2012" role="doc-biblioref">Personal Data Protection Commission Singapore 2012年</a>)</span>。机构须在评估认定某次数据泄露构成应通报事件后的三个日历日内通知新加坡个人数据保护委员会(PDPC),并在该泄露可能对个人造成重大损害时通知受影响个人。</p>
 <p>与 GDPR 或 PIPL 不同,PDPA 并未规定独立的自动化决策解释权。新加坡转而通过第一章所涉及的自愿性人工智能治理框架(《人工智能治理示范框架》,以及 MAS 面向金融服务业的 FEAT 原则)来处理这一问题,而非将其作为一项可执行的数据保护权利。</p>
+</section>
+<section id="英国英国gdpr与2018年数据保护法" class="level3">
+<h3 class="anchored" data-anchor-id="英国英国gdpr与2018年数据保护法">英国:英国GDPR与2018年《数据保护法》</h3>
+<p>脱欧后,英国通过2018年《数据保护法》保留了欧盟GDPR的框架,并纳入了英国特有版本的条例。两个制度在结构和权利上高度对齐,但各自独立,由不同监管机构分别执行。欧盟GDPR由欧盟各国数据保护机构监管,英国GDPR则由ICO负责监管,ICO有权发布独立的指南、执法决定和行为准则。在两个市场运营的机构必须同时遵守两个制度。</p>
+<p>英国GDPR的实质性权利与欧盟GDPR一致。第22条提供了个人在重大决定中不受纯自动化决策约束的有限权利。第13-15条要求组织提供关于自动处理逻辑的透明度说明。六项数据保护原则(合法性与公平性、目的限制、数据最小化、准确性、存储限制、完整性与保密性)在实质内容上与欧盟GDPR完全相同 <span class="citation" data-cites="uk_gdpr_2018">(<a href="#ref-uk_gdpr_2018" role="doc-biblioref">UK General Data Protection Regulation and Data Protection Act 2018 2018年</a>)</span>。</p>
+<p>ICO与阿兰·图灵研究所联合发布了关于人工智能决策说明的指南,阐明了英国GDPR框架下有意义说明的具体标准,以及如何向非专业受众传达复杂模型输出。该指南与保险定价和承保模型直接相关 <span class="citation" data-cites="ico_ai_guidance_2023">(<a href="#ref-ico_ai_guidance_2023" role="doc-biblioref">Information Commissioner’s Office 2023年</a>)</span>。</p>
 </section>
 <section id="美国分行业与分州立法" class="level3">
 <h3 class="anchored" data-anchor-id="美国分行业与分州立法">美国:分行业与分州立法</h3>
@@ -1296,7 +1303,8 @@ Connected vehicle:      Driver → Vehicle → OEM cloud → [broker] → Insure
 <li><strong>自动化筛选或理赔决策</strong>:未经人工审查作出的招聘拒绝、福利认定和理赔决策,都会引发同样的问题</li>
 </ul>
 <p>在澳大利亚,自2026年12月10日起,一项新的义务将要求 APP 实体的隐私政策披露,其自动化系统所使用的个人信息种类,以及所作出的、可以合理预期会对个人权利或利益产生重大影响的决策种类 <span class="citation" data-cites="pola2024act">(<a href="#ref-pola2024act" role="doc-biblioref">Privacy and Other Legislation Amendment Act 2024 (Cth) 2024年</a>)</span>。这是一项隐私政策透明度义务,而非一项可强制执行的、针对某一具体决策的个人解释权、人工审查权或申诉权。</p>
-<p>中国 PIPL 第24条比澳大利亚即将实施的披露义务走得更远,更接近欧盟的模式:该条款直接赋予个人对自动化决策的解释权,以及在自动化决策对其权益有重大影响时拒绝仅通过自动化方式作出决策的权利 <span class="citation" data-cites="china_pipl_2021">(<a href="#ref-china_pipl_2021" role="doc-biblioref">全国人民代表大会 2021年</a>)</span>。与 <em>SCHUFA</em> 案和 <em>Dun &amp; Bradstreet</em> 案所细致划定的评分与流程适用边界不同,PIPL 的文本目前尚未形成与之相当的判例体系来界定其适用范围,因此“完全自动化”与“重大影响”在实践中将被如何解释,目前仍不如 GDPR 下那样确定。</p>
+<p>英国GDPR的第22条在实质上与欧盟GDPR相同,但ICO的指南和执法实践可能随时间推移与欧盟框架产生分歧。ICO已表示将适用与上述欧盟判例相同的一般原则,但这些判决在脱欧后对英国法院和ICO不具有约束力。对于同时在两个市场运营的保险机构,两个制度均适用,须分别独立满足 <span class="citation" data-cites="uk_gdpr_2018 ico_ai_guidance_2023">(<a href="#ref-uk_gdpr_2018" role="doc-biblioref">UK General Data Protection Regulation and Data Protection Act 2018 2018年</a>; <a href="#ref-ico_ai_guidance_2023" role="doc-biblioref">Information Commissioner’s Office 2023年</a>)</span>。</p>
+<p>中国 PIPL 第24条比澳大利亚即将实施的披露义务走得更远,更接近欧盟的模式:该条款直接赋予个人对自动化决策的解释权,以及在自动化决策对其权益有重大影响时拒绝仅通过自动化方式作出决策的权利 <span class="citation" data-cites="china_pipl_2021">(<a href="#ref-china_pipl_2021" role="doc-biblioref">全国人民代表大会 2021年</a>)</span>。与 <em>SCHUFA</em> 案和 <em>Dun &amp; Bradstreet</em> 案所细致划定的评分与流程适用边界不同,PIPL 的文本目前尚未形成与之相当的判例体系来界定其适用范围,因此”完全自动化”与”重大影响”在实践中将被如何解释,目前仍不如 GDPR 下那样确定。</p>
 <p>这直接将隐私(不被画像的权利)与可解释性(理解一项决策的权利)联系了起来,二者是同一监管逻辑的两大支柱。</p>
 </section>
 </section>
@@ -1779,6 +1787,9 @@ Garante per la protezione dei dati personali. 2023年. <em>Provvedimento del 30 
 <div id="ref-huang2026insurersdata" class="csl-entry" role="listitem">
 Huang, Fei. 2026年. <span>《Insurers have a lot of data about us. Where do they get it, and how do they use it?》</span> The Conversation, 八月. <a href="https://theconversation.com/insurers-have-a-lot-of-data-about-us-where-do-they-get-it-and-how-do-they-use-it-290053">https://theconversation.com/insurers-have-a-lot-of-data-about-us-where-do-they-get-it-and-how-do-they-use-it-290053</a>.
 </div>
+<div id="ref-ico_ai_guidance_2023" class="csl-entry" role="listitem">
+Information Commissioner’s Office. 2023年. <em>Explaining Decisions Made with AI</em>. <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-ai/">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-ai/</a>.
+</div>
 <div id="ref-irs2018synthetic" class="csl-entry" role="listitem">
 Internal Revenue Service, Statistics of Income Division. 2018年. <em>Creating Homogeneous Synthetic Individual Tax Files for Public Use</em>. Internal Revenue Service. <a href="https://www.irs.gov/pub/irs-soi/18rpsynthindtaxfiles.pdf">https://www.irs.gov/pub/irs-soi/18rpsynthindtaxfiles.pdf</a>.
 </div>
@@ -1841,6 +1852,9 @@ Sweeney, Latanya. 2000年. <em>Simple Demographics Often Identify People Uniquel
 </div>
 <div id="ref-sweeney2002kanonymity" class="csl-entry" role="listitem">
 Sweeney, Latanya. 2002年. <span>《k-Anonymity: A Model for Protecting Privacy》</span>. <em>International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</em> 10 (5): 557～70.
+</div>
+<div id="ref-uk_gdpr_2018" class="csl-entry" role="listitem">
+UK General Data Protection Regulation and Data Protection Act 2018 (2018年). <a href="https://www.legislation.gov.uk/ukpga/2018/12">https://www.legislation.gov.uk/ukpga/2018/12</a>.
 </div>
 <div id="ref-wachter2020affinity" class="csl-entry" role="listitem">
 Wachter, Sandra. 2020年. <span>《Affinity Profiling and Discrimination by Association in Online Behavioural Advertising》</span>. <em>Berkeley Technology Law Journal</em> 35 (2): 369～430.
