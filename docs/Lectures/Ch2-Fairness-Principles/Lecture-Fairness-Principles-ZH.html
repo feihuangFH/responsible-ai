@@ -386,7 +386,7 @@ window.Quarto = {
 </div>
 </div>
 <p>双方的说法都有其依据,而这恰恰正是问题所在。ProPublica 的批评是一种<strong>分离性</strong>论证(各群体间错误率相等),而供应商的辩护是一种<strong>充分性</strong>论证(各群体间校准性相等)<span class="citation" data-cites="chouldechova2017fair">(<a href="#ref-chouldechova2017fair" role="doc-biblioref">Chouldechova 2017年</a>)</span>。一个工具完全可能满足其中一项准则,却违反另一项,而优先选择哪一项准则,并非事后才需要解决的建模细节问题,它正是本章要展开讨论的核心问题。</p>
-<p>这种分歧并非COMPAS数据所特有的巧合。只要两个群体的再犯率、违约率或理赔率存在真实的差异,同时满足分离性与充分性在数学上就几乎不可能,除非是少数特殊情形。下文的”准则之间的不相容性”一节将对此给出精确说明。</p>
+<p>这种分歧并不限于COMPAS数据。只要两个群体的再犯率、违约率或理赔率存在真实的差异,同时满足分离性与充分性在数学上就几乎不可能,除非是少数特殊情形。下文的”准则之间的不相容性”一节将对此给出精确说明。</p>
 <p><strong>公平性是否已经实现?</strong></p>
 <p>这没有单一的“是”或“否”答案。答案取决于你使用上文两项准则中的哪一项,分离性还是充分性,来检验这个模型。</p>
 </section>
@@ -419,7 +419,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>这三重视角并不总是指向同一个方向。梳理这三者的意义,在于在构建任何模型之前,使权衡取舍变得<strong>可见</strong>。</p>
+<p>这三重视角并不总是指向同一个方向。梳理这三者,使权衡取舍在模型构建前变得<strong>可见</strong>。</p>
 </section>
 <section id="特征选取原则" class="level3">
 <h3 class="anchored" data-anchor-id="特征选取原则">特征选取原则</h3>
@@ -947,9 +947,9 @@ window.Quarto = {
 </tbody>
 </table>
 <p><strong>精算公平性</strong>主张每位保单持有人应只为自己的预期成本付费，且仅为自己的预期成本付费 <span class="citation" data-cites="landes2015actuarialfairness">(<a href="#ref-landes2015actuarialfairness" role="doc-biblioref">Landes 2015年</a>)</span>。在这一立场下，任何能够预测理赔的因子都是合法的定价变量。<em>逆向选择</em>（高风险人群更倾向于购买保险，因为他们比保险公司更了解自身风险）和<em>道德风险</em>（拥有保险本身会改变行为，使被保风险更大）是支持个体化定价的主要论据：若不进行个体化定价，保险池将吸引风险最高的客户，导致保费持续上涨，直至低风险客户离开。</p>
-<p><strong>团结互助</strong>将产品定性为一种社会安排，而非市场交易。将风险在多元群体之间分摊——包括风险水平不同的群体——本身就是一种道德善，而非有待通过定价消除的市场非效率 <span class="citation" data-cites="stone1999moralhazard">(<a href="#ref-stone1999moralhazard" role="doc-biblioref">Stone 1999年</a>)</span>。<em>补贴式团结</em>不论个体风险高低，在所有人之间分摊成本；<em>机会式团结</em>则分摊”谁将发生理赔”这一共同的不确定性，定价仍然追踪个体风险。强制性车险和健康险通常遵循团结互助规范；自愿投保的人寿保险通常则不然。</p>
+<p><strong>团结互助</strong>将产品定性为一种社会安排，而非市场交易。将风险在多元群体之间分摊（包括风险水平不同的群体）本身就是一种道德善，而非有待通过定价消除的市场非效率 <span class="citation" data-cites="stone1999moralhazard">(<a href="#ref-stone1999moralhazard" role="doc-biblioref">Stone 1999年</a>)</span>。<em>补贴式团结</em>不论个体风险高低，在所有人之间分摊成本。<em>机会式团结</em>则分摊”谁将发生理赔”这一共同的不确定性，定价仍然追踪个体风险。强制性车险和健康险通常遵循团结互助规范。自愿投保的人寿保险通常则不然。</p>
 <p>2012年，欧盟禁止将性别用作车险定价因子。欧洲法院裁定，男女平等待遇原则优先于性别作为车险理赔的统计学有效预测变量 <span class="citation" data-cites="ecj2011testachats">(<a href="#ref-ecj2011testachats" role="doc-biblioref">European Court of Justice 2011年</a>)</span>。该禁令并未消除特定年龄段男女驾驶员之间实际存在的风险差异，只是重新分配了谁来为这种差异买单：保险公司须对两组驾驶员收取相同的保费，无论双方的预期理赔成本是否存在差异。</p>
-<p><strong>选择敏感型公平性</strong>与上述两种立场相互交叉。它提出的问题是：更高的价格，究竟反映的是客户的<strong>选择</strong>，还是客户身上发生的<strong>遭遇</strong>？这一区分源自德沃金的资源平等理论 <span class="citation" data-cites="dworkin1981equality2">(<a href="#ref-dworkin1981equality2" role="doc-biblioref">Dworkin 1981年</a>)</span>，将<em>选择性运气</em>（主动选择的赌局所带来的结果）与<em>偶然运气</em>（超出个人控制的不幸）加以区分。应用于保险定价：基于选择性运气的定价，比基于偶然运气的定价更容易得到辩护，即便二者同样具有预测力。吸烟和鲁莽驾驶属于合理的选择性运气；基因易感性和出生地则不然。这一立场解释了为何即便是不认同更广泛团结互助立场的商业保险公司，也普遍接受对遗传因素评级的限制。</p>
+<p><strong>选择敏感型公平性</strong>与上述两种立场相互交叉。它提出的问题是：更高的价格，究竟反映的是客户的<strong>选择</strong>，还是客户身上发生的<strong>遭遇</strong>？这一区分源自德沃金的资源平等理论 <span class="citation" data-cites="dworkin1981equality2">(<a href="#ref-dworkin1981equality2" role="doc-biblioref">Dworkin 1981年</a>)</span>，将<em>选择性运气</em>（主动选择的赌局所带来的结果）与<em>偶然运气</em>（超出个人控制的不幸）加以区分。应用于保险定价：基于选择性运气的定价，比基于偶然运气的定价更容易得到辩护，即便二者同样具有预测力。吸烟和鲁莽驾驶属于合理的选择性运气。基因易感性和出生地则不然。这一立场解释了为何即便是不认同更广泛团结互助立场的商业保险公司，也普遍接受对遗传因素评级的限制。</p>
 <p>选择敏感型公平性有一个公认的局限 <span class="citation" data-cites="anderson1999equality">(<a href="#ref-anderson1999equality" role="doc-biblioref">Anderson 1999年</a>)</span>：选择与偶然的区分，预设了该选择是真正开放的。然而，当选择本身就是由客户无法自主决定的处境所塑造时，这一前提便不再成立。一个负担不起从洪涝易发地区搬迁的家庭，在任何有意义的层面上都没有在行使选择性运气，即便由此产生的定价因子看起来像是一种主动行为。</p>
 </section>
 <section id="消费者用户信任" class="level3">
@@ -1082,7 +1082,7 @@ window.Quarto = {
 <li>信贷:收入和还款记录通常是合法的。仅凭邮编通常不是。</li>
 <li>招聘:与岗位相关的技能和经验是合法的。受保护特征的代理变量则不是。</li>
 </ul>
-<p><strong>MCDP</strong> 正是针对这一区分而设计的。群体之间的差异,仅允许通过合法变量体现。非合法预测变量在训练前会针对 <span class="math inline">X_P</span> 进行正交化处理。</p>
+<p><strong>MCDP</strong> 专门处理这一区分。群体之间的差异,仅允许通过合法变量体现。非合法预测变量在训练前会针对 <span class="math inline">X_P</span> 进行正交化处理。</p>
 </section>
 <section id="监管如何映射到模型设计" class="level3">
 <h3 class="anchored" data-anchor-id="监管如何映射到模型设计">监管如何映射到模型设计</h3>
