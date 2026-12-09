@@ -605,7 +605,7 @@ Note
 </section>
 <section id="mapping-stakeholders-to-explanations" class="level3">
 <h3 class="anchored" data-anchor-id="mapping-stakeholders-to-explanations">Mapping stakeholders to explanations</h3>
-<p>Concretely, the mapping of stakeholder to explanation type looks different in every domain, but the structure is the same. Identify the question being asked, then match scope (global vs local) and audience (technical vs plain language).</p>
+<p>The mapping of stakeholder to explanation type differs by domain. The structure is the same. Identify the question being asked, then match scope (global vs local) and audience (technical vs plain language).</p>
 <div class="case-study callout callout-style-default callout-note callout-titled" title="Case Study: insurance — stakeholder mapping">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -964,7 +964,7 @@ Note
 <h2 class="anchored" data-anchor-id="permutation-feature-importance">Permutation Feature Importance</h2>
 <section id="break-a-feature-watch-the-damage" class="level3">
 <h3 class="anchored" data-anchor-id="break-a-feature-watch-the-damage">Break a feature, watch the damage</h3>
-<p><span class="citation" data-cites="breiman2001random">Breiman (<a href="#ref-breiman2001random" role="doc-biblioref">2001</a>)</span> introduced this idea as a variable-importance measure for random forests, but the underlying logic transfers to any fitted model, not just random forests: if a model genuinely relies on a feature, scrambling that feature’s values should hurt its predictions. If shuffling a column barely changes performance, the model was not using it.</p>
+<p><span class="citation" data-cites="breiman2001random">Breiman (<a href="#ref-breiman2001random" role="doc-biblioref">2001</a>)</span> introduced this idea as a variable-importance measure for random forests, but the underlying logic transfers to any fitted model, not just random forests. If a model genuinely relies on a feature, scrambling that feature’s values should hurt its predictions. If shuffling a column barely changes performance, the model was not using it.</p>
 <p>The appeal is that this works without touching the model itself: no retraining, no access to internals, just repeated scoring on deliberately corrupted data.</p>
 </section>
 <section id="computing-it" class="level3">
@@ -1222,7 +1222,7 @@ Note
 <h2 class="anchored" data-anchor-id="validation-and-communication">Validation and communication</h2>
 <section id="are-explanations-faithful" class="level3">
 <h3 class="anchored" data-anchor-id="are-explanations-faithful">Are explanations faithful?</h3>
-<p>A key risk is that an explanation can be plausible without accurately reflecting the model’s reasoning. <span class="citation" data-cites="doshi2017towards">Doshi-Velez and Kim (<a href="#ref-doshi2017towards" role="doc-biblioref">2017</a>)</span> distinguish three ways to test this: against a real end-task (application-grounded), against a simplified task with human judges (human-grounded), and against a formal proxy criterion with no humans involved (functionally-grounded). The tests below draw on all three.</p>
+<p>An explanation can be plausible without accurately reflecting the model’s reasoning. <span class="citation" data-cites="doshi2017towards">Doshi-Velez and Kim (<a href="#ref-doshi2017towards" role="doc-biblioref">2017</a>)</span> distinguish three ways to test this: against a real end-task (application-grounded), against a simplified task with human judges (human-grounded), and against a formal proxy criterion with no humans involved (functionally-grounded). The tests below draw on all three.</p>
 <p>Tests to check:</p>
 <ul>
 <li><strong>Sanity check</strong>: do the most important features match domain knowledge?</li>
@@ -1308,7 +1308,7 @@ Note
 <td>Board</td>
 <td>What are the main risks and business implications?</td>
 <td>Aggregated global</td>
-<td>Key findings derived from several diagnostics</td>
+<td>Findings derived from several diagnostics</td>
 <td>Executive dashboard</td>
 </tr>
 </tbody>
@@ -1322,7 +1322,7 @@ Note
 <ol type="1">
 <li><p><strong>Explanation <span class="math inline">\neq</span> causation</strong>: a high SHAP value for Age does not mean Age <em>causes</em> higher claims. It means the model uses Age heavily.</p></li>
 <li><p><strong>Global <span class="math inline">\neq</span> local</strong>: a feature ranked unimportant globally may be the dominant driver for an individual prediction.</p></li>
-<li><p><strong>Correlation blindness</strong>: PDP and KernelSHAP marginalise over the data distribution and can extrapolate into unrealistic regions when features are correlated. ALE is designed specifically to fix this. It averages differences in predictions over conditional, not marginal, distributions <span class="citation" data-cites="apley2020visualizing">(<a href="#ref-apley2020visualizing" role="doc-biblioref">Apley and Zhu 2020</a>)</span>. TreeSHAP is not a fix for the same problem. It is a tree-specific algorithm valued for computational efficiency and exactness. Whether it extrapolates into unrealistic combinations still depends on the SHAP convention chosen (interventional vs.&nbsp;tree-path-dependent).</p></li>
+<li><p><strong>Correlation blindness</strong>: PDP and KernelSHAP marginalise over the data distribution and can extrapolate into unrealistic regions when features are correlated. ALE addresses this. It averages differences in predictions over conditional, not marginal, distributions <span class="citation" data-cites="apley2020visualizing">(<a href="#ref-apley2020visualizing" role="doc-biblioref">Apley and Zhu 2020</a>)</span>. TreeSHAP is not a fix for the same problem. It is a tree-specific algorithm valued for computational efficiency and exactness. Whether it extrapolates into unrealistic combinations still depends on the SHAP convention chosen (interventional vs.&nbsp;tree-path-dependent).</p></li>
 <li><p><strong>Instability of LIME</strong>: do not present a single LIME explanation as definitive. Run multiple times and check consistency.</p></li>
 <li><p><strong>Confirmation bias</strong>: explanations that match prior beliefs are persuasive, but may be wrong. Always validate against held-out data.</p></li>
 <li><p><strong>A flat PD plot is not proof of fairness</strong>: PD plots are commonly treated as a global sanity check for a protected or proxy variable, but their own extrapolation and averaging weaknesses can be deliberately exploited to produce a flat-looking plot while the underlying model stays discriminatory <span class="citation" data-cites="xin2025pdppitfalls">(<a href="#ref-xin2025pdppitfalls" role="doc-biblioref">Xin et al. 2025</a>)</span>.</p></li>

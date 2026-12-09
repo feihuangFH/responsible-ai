@@ -605,7 +605,7 @@ window.Quarto = {
 </section>
 <section id="将利益相关方与解释类型对应起来" class="level3">
 <h3 class="anchored" data-anchor-id="将利益相关方与解释类型对应起来">将利益相关方与解释类型对应起来</h3>
-<p>具体而言,利益相关方与解释类型之间的对应关系在每个领域中的具体表现各不相同,但其结构是相同的。先确定所提出的问题,再匹配解释的范围(全局还是局部)和受众(技术性还是通俗语言)。</p>
+<p>利益相关方与解释类型之间的对应关系在每个领域中的具体表现各不相同,但其结构是相同的。先确定所提出的问题,再匹配解释的范围(全局还是局部)和受众(技术性还是通俗语言)。</p>
 <div class="case-study callout callout-style-default callout-note callout-titled" title="案例研究:保险——利益相关方对应关系">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1056,7 +1056,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>上述两项弱点并非仅仅是教科书式的警示。<span class="citation" data-cites="xin2025pdppitfalls">Xin 等 (<a href="#ref-xin2025pdppitfalls" role="doc-biblioref">2025年</a>)</span> 的研究表明,这两项弱点可以被蓄意利用。他们提出的对抗性框架,在数据中真实、密集出现的区域保持黑箱模型的预测结果不变,但只要输入落入 PDP 取平均步骤实际依赖的、稀疏的”外推”区域,就替换为另行选定的、看似不具歧视性的输出。由于该区域在实践中很少甚至从未真正出现过,模型在现实世界中的预测结果几乎不受影响,但据此生成的、针对被操纵特征的 PD 图,却可以被设计得看起来几乎完全平坦。</p>
-<p>在真实的车险理赔数据和 COMPAS 再犯风险数据上应用该方法后,针对受保护属性或代理变量(年龄、种族)生成的 PD 图未显示出明显差异,而底层模型的预测结果及其歧视性行为却几乎被完整保留下来,相对于原始模型的输出,保真准确率超过95%。这直接削弱了本课程其他部分所依赖的”受保护属性的 PD 图看起来平坦,说明模型没有问题”这一检验方式。ICE 曲线、特征间的相关性检查,以及上文的 ALE 图,能让这种操纵更难以令人信服地构造出来,但都不能使其变得不可能。应当把一张平坦的 PD 图视为公平性审查中的一项输入,而非其证明。</p>
+<p>在真实的车险理赔数据和 COMPAS 再犯风险数据上应用该方法后,针对受保护属性或代理变量(年龄、种族)生成的 PD 图未显示出明显差异,而底层模型的预测结果及其歧视性行为却几乎被完整保留下来,相对于原始模型的输出,保真准确率超过95%。该攻击直接削弱了本课程其他部分所依赖的”受保护属性的 PD 图看起来平坦,说明模型没有问题”这一检验方式。ICE 曲线、特征间的相关性检查,以及上文的 ALE 图,能让这种操纵更难以令人信服地构造出来,但都不能使其变得不可能。应当把一张平坦的 PD 图视为公平性审查中的一项输入,而非其证明。</p>
 </div>
 </div>
 </section>
@@ -1207,7 +1207,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="验证与沟通">验证与沟通</h2>
 <section id="解释是否忠实" class="level3">
 <h3 class="anchored" data-anchor-id="解释是否忠实">解释是否忠实?</h3>
-<p>一个关键风险在于,一项解释可能听起来合理,却并未准确反映模型的实际推理过程。<span class="citation" data-cites="doshi2017towards">Doshi-Velez 和 Kim (<a href="#ref-doshi2017towards" role="doc-biblioref">2017年</a>)</span> 区分了三种检验方式:针对真实的最终任务(应用场景导向)、针对由人类评审的简化任务(人类判断导向),以及针对不涉及人类的形式化代理准则(功能导向)。下文的检验方法综合运用了这三种思路。</p>
+<p>一项解释可能听起来合理,却并未准确反映模型的实际推理过程。<span class="citation" data-cites="doshi2017towards">Doshi-Velez 和 Kim (<a href="#ref-doshi2017towards" role="doc-biblioref">2017年</a>)</span> 区分了三种检验方式:针对真实的最终任务(应用场景导向)、针对由人类评审的简化任务(人类判断导向),以及针对不涉及人类的形式化代理准则(功能导向)。下文的检验方法综合运用了这三种思路。</p>
 <p>可采用以下检验:</p>
 <ul>
 <li><strong>合理性检验</strong>:最重要的特征是否与领域知识相符?</li>
@@ -1293,7 +1293,7 @@ window.Quarto = {
 <td>董事会</td>
 <td>主要风险和业务影响是什么?</td>
 <td>汇总后的全局视角</td>
-<td>综合多项诊断得出的关键发现</td>
+<td>综合多项诊断得出的主要发现</td>
 <td>高管仪表盘</td>
 </tr>
 </tbody>
@@ -1307,7 +1307,7 @@ window.Quarto = {
 <ol type="1">
 <li><p><strong>解释 <span class="math inline">\neq</span> 因果</strong>:年龄的 SHAP 值较高,并不意味着年龄<em>导致</em>了更高的理赔。它只意味着模型大量依赖了年龄这一特征。</p></li>
 <li><p><strong>全局 <span class="math inline">\neq</span> 局部</strong>:一个在全局排名中不重要的特征,可能是某个个体预测结果的主导因素。</p></li>
-<li><p><strong>对相关性视而不见</strong>:PDP 和 KernelSHAP 在数据分布上取边际,当特征相关时,可能外推到不现实的区域。ALE 正是专门为解决这一问题而设计的。它计算的是条件分布(而非边际分布)上预测结果差异的平均值 <span class="citation" data-cites="apley2020visualizing">(<a href="#ref-apley2020visualizing" role="doc-biblioref">Apley 和 Zhu 2020年</a>)</span>。TreeSHAP 并不能解决同样的问题。它是一种针对树模型的算法,其价值在于计算效率和精确性。它是否会外推到不现实的组合,仍取决于所选用的 SHAP 约定(干预式还是依赖树路径式)。</p></li>
+<li><p><strong>对相关性视而不见</strong>:PDP 和 KernelSHAP 在数据分布上取边际,当特征相关时,可能外推到不现实的区域。ALE 专门解决这一问题。它计算的是条件分布(而非边际分布)上预测结果差异的平均值 <span class="citation" data-cites="apley2020visualizing">(<a href="#ref-apley2020visualizing" role="doc-biblioref">Apley 和 Zhu 2020年</a>)</span>。TreeSHAP 并不能解决同样的问题。它是一种针对树模型的算法,其价值在于计算效率和精确性。它是否会外推到不现实的组合,仍取决于所选用的 SHAP 约定(干预式还是依赖树路径式)。</p></li>
 <li><p><strong>LIME 的不稳定性</strong>:不要把单次 LIME 解释当作定论。应多次运行并检查一致性。</p></li>
 <li><p><strong>确认偏误</strong>:与先验信念相符的解释更具说服力,但也可能是错的。应始终针对留出数据进行验证。</p></li>
 <li><p><strong>一张平坦的 PD 图并不能证明模型公平</strong>:PD 图常被用作对受保护属性或代理变量的全局合理性检验,但其自身在外推与取平均上的弱点可以被蓄意利用,生成一张看起来平坦的图,而底层模型依然具有歧视性 <span class="citation" data-cites="xin2025pdppitfalls">(<a href="#ref-xin2025pdppitfalls" role="doc-biblioref">Xin 等 2025年</a>)</span>。</p></li>

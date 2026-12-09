@@ -390,7 +390,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>公平性准则已确定,监管机构需要看到具体数字。本章通过两个案例——保险定价和刑事累犯——展示在 R 中衡量和执行公平性准则的具体操作,以及结果的真实含义。</p>
+<p>公平性准则已确定,监管机构需要看到具体数字。本章通过两个案例(保险定价和刑事累犯)展示在 R 中衡量和执行公平性准则的具体操作,以及结果的真实含义。</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="从业者摘要">
@@ -445,8 +445,8 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>保险案例研究在同一数据集上拟合了所有四种模型设计(MU、MDP、MCDP、MC),并衡量每种设计的公平性—准确性权衡。核心结论:所有四种设计的准确性损失都较为有限(RMSE约下降1–3个百分点),但各方案在受保护群体之间的结果再分配存在显著差异。MDP 能实现最强的群体公平性,但带来最大的再分配;MCDP 更具针对性,仅对驱动差异的代理变量进行去偏处理。</p>
-<p>COMPAS 案例研究将同一工作流程延伸至二元分类问题。核心结论:无论模型是否直接使用受保护属性作为预测变量,不知情处理(从模型中移除受保护属性)对差异率的改善都极为有限。人口统计学均等性缺口在 MU 模型下仍约为2:1。后处理方法可以缩小这一缺口,但只能以恶化其他公平性指标为代价——这正是第二章中不可能性定理在真实数据上的体现。</p>
+<p>保险案例研究在同一数据集上拟合了所有四种模型设计(MU、MDP、MCDP、MC),并衡量每种设计的公平性—准确性权衡。所有四种设计的准确性损失都较为有限(RMSE约下降1–3个百分点),但各方案在受保护群体之间的结果再分配存在显著差异。MDP 能实现最强的群体公平性,但带来最大的再分配;MCDP 更具针对性,仅对驱动差异的代理变量进行去偏处理。</p>
+<p>COMPAS 案例研究将同一工作流程延伸至二元分类问题。核心结论:无论模型是否直接使用受保护属性作为预测变量,不知情处理(从模型中移除受保护属性)对差异率的改善都极为有限。人口统计学均等性缺口在 MU 模型下仍约为2:1。后处理方法可以缩小这一缺口,但只能以恶化其他公平性指标为代价,这正是第二章中不可能性定理在真实数据上的体现。</p>
 </div>
 </div>
 </section>
@@ -1233,11 +1233,11 @@ window.Quarto = {
 <section id="解读重新分配图" class="level3">
 <h3 class="anchored" data-anchor-id="解读重新分配图">解读重新分配图</h3>
 <ul>
-<li><strong>MDP</strong>(人口统计学均等性):产生最清晰的转移模式,在大多数年龄段内,提高原本收费较低群体的保费,降低原本收费较高群体的保费。</li>
+<li><strong>MDP</strong>(人口统计学均等性):产生最显著的转移模式,在大多数年龄段内,提高原本收费较低群体的保费,降低原本收费较高群体的保费。</li>
 <li><strong>MCDP</strong>(条件人口统计学均等性):由于合法变量保持不变,结果更接近 MU。仅有非合法代理变量被去偏。</li>
 <li><strong>MC</strong>(CPV):重新分配程度居中,仅反映 M0 中的性别系数。</li>
 </ul>
-<p>这体现了<strong>团结互助原则</strong>。公平性准则越严格,群体间的交叉补贴就越多。</p>
+<p>公平性准则越严格,群体间的交叉补贴就越多。</p>
 </section>
 </section>
 <section id="案例研究审前风险评估compas" class="level2">
@@ -1322,7 +1322,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>这一差距在每一个年龄段内都持续存在,幅度从约9个百分点(25–45岁)到约14个百分点(45岁以上)不等。年龄本身并不能解释这一差异,这正是为什么下文的公平性指标需要精确刻画这一差异,而不能仅仅依赖原始比率。</p>
+<p>这一差距在每一个年龄段内都持续存在,幅度从约9个百分点(25–45岁)到约14个百分点(45岁以上)不等。年龄本身并不能解释这一差异。下文的公平性指标将对其进行精确刻画。</p>
 </section>
 </section>
 <section id="compas拟合模型" class="level2">
@@ -1445,7 +1445,7 @@ window.Quarto = {
 <section id="解读结果" class="level3">
 <h3 class="anchored" data-anchor-id="解读结果">解读结果</h3>
 <p>无意识几乎没有改变任何东西。MU 几乎不损失任何准确率(66.5% 对比 66.8%),但无论模型是否直接看到族裔变量,每一项差异比率都几乎原封不动地保留了下来。一名<strong>不会</strong>再犯的非裔美国被告,被标记为高风险的概率,大约是一名不会再犯的白人被告的两倍(FPR 差距:MU 下为33.0% 对比17.2%)。这与 ProPublica 针对实际 COMPAS 工具所报告的发现在性质上完全一致 <span class="citation" data-cites="angwin2016machine">(<a href="#ref-angwin2016machine" role="doc-biblioref">Angwin 等 2016年</a>)</span>,而在这里,仅使用四个通用预测变量的一个简单逻辑回归模型,便复现了这一结果。</p>
-<p>这三项检验对差异<strong>究竟有多严重</strong>的判断存在显著分歧,而这种分歧本身正是本例的教训所在。</p>
+<p>这三项检验对差异究竟有多严重的判断存在显著分歧。这种分歧本身正是本例的要点。</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1456,7 +1456,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>人口统计学均等性显示出最大的差距(比率≈2),TPR/机会均等差距为中等程度(比率≈1.7),而精确率差距则相对较小(比率≈1.1)。</strong> 这并非三个独立的发现——而是同一个发现在不同统计量视角下的呈现。人口统计学均等性完全忽略真实结果,因此除了模型本身的不公平之外,它还完全反映了基础再犯率之间的潜在差距(39.1% 对比52.3%)。精确率则以预测结果为条件,因而部分吸收了同样的基准率差距。第二章“分离性与充分性”专栏已经指出,当基准率不同时,分离性与充分性通常无法同时满足,完美预测等特殊情形除外。这正是那一不可能性结论在真实数据上的体现,而非纯理论上的趣味结果。<strong>选择一项准则,就是在选择基准率差异中有多少应被计入“不公平”,又有多少应被视为“信号”。</strong></p>
+<p><strong>人口统计学均等性显示出最大的差距(比率≈2),TPR/机会均等差距为中等程度(比率≈1.7),而精确率差距则相对较小(比率≈1.1)。</strong> 这是同一个发现在不同统计量视角下的呈现。人口统计学均等性完全忽略真实结果,因此除了模型本身的不公平之外,它还反映了基础再犯率之间的潜在差距(39.1% 对比52.3%)。精确率则以预测结果为条件,因而部分吸收了同样的基准率差距。第二章“分离性与充分性”专栏已经指出,当基准率不同时,分离性与充分性通常无法同时满足,完美预测等特殊情形除外。这正是那一不可能性结论在真实数据上的体现,而非纯理论上的趣味结果。<strong>选择一项准则,就是在选择基准率差异中有多少应被计入“不公平”,又有多少应被视为“信号”。</strong></p>
 </div>
 </div>
 <p>在拟合之前对预测变量应用 MDP 或 MCDP 式的去偏处理(与上文定价案例研究中的做法完全一致),会使这些比率更接近1,但同时也会带来一定的准确性代价。这与上文已经探讨过的权衡取舍完全相同,只是这里以分类差异比率而非保费的差异性影响比率来衡量。</p>
@@ -1559,7 +1559,7 @@ window.Quarto = {
 </section>
 <section id="解读这一权衡取舍" class="level3">
 <h3 class="anchored" data-anchor-id="解读这一权衡取舍">解读这一权衡取舍</h3>
-<p>在 <code>theta = 0.05</code> 时,以有限的准确性代价(66.5% → 65.7%)换来了人口统计学均等性的大幅改善(1.94 → 1.13),并使 TPR 差距几乎恰好达到均等(1.67 → 1.11)。这看起来像是天上掉馅饼,直到我们同时读一下预测率均等性这一列。</p>
+<p>在 <code>theta = 0.05</code> 时,以有限的准确性代价(66.5% → 65.7%)换来了人口统计学均等性的大幅改善(1.94 → 1.13),并使 TPR 差距几乎恰好达到均等(1.67 → 1.11)。这一改善看似没有代价,直到我们同时读一下预测率均等性这一列。</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1570,7 +1570,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>随着修正力度增强,预测率均等性单调地变得<em>更差</em></strong>,<code>theta</code> 从0增至0.20时,该指标从1.15(勉强违反)升至1.73(严重违反)。将人口统计学均等性和 TPR 差距推向1,并不会让精确率差距保持不变——反而会主动使其扩大。超过 <code>theta ≈ 0.10</code> 之后,人口统计学均等性和 TPR 差距<strong>会下冲到1以下</strong>,这意味着此时的修正已经将差异反转,而非消除,同时准确性代价陡增(66.5% → 56.8%,几乎不比抛硬币好多少)。</p>
+<p><strong>随着修正力度增强,预测率均等性单调地变得<em>更差</em></strong>,<code>theta</code> 从0增至0.20时,该指标从1.15(勉强违反)升至1.73(严重违反)。将人口统计学均等性和 TPR 差距推向1,并不会让精确率差距保持不变,反而会使其扩大。超过 <code>theta ≈ 0.10</code> 之后,人口统计学均等性和 TPR 差距<strong>会下冲到1以下</strong>,这意味着此时的修正已经将差异反转,而非消除,同时准确性代价陡增(66.5% → 56.8%,几乎不比抛硬币好多少)。</p>
 <p>这正是第二章的不可能性结论,以一个可调“旋钮”、而非单一的前后对比快照的形式呈现出来。不存在能够同时满足这三项检验的 <code>theta</code> 值,因为只要这两个群体的基础再犯率存在差异,这样的值就根本不存在。后处理让你可以选择<em>落在这条曲线上的哪个位置</em>,但无法让你逃离这条曲线本身。</p>
 </div>
 </div>
@@ -1582,8 +1582,8 @@ window.Quarto = {
 <li>全部四种反歧视模型设计,均可在真实保险数据上以有限的准确性代价加以实现,而同样的工作流程(确定准则 → 选择阶段 → 拟合 → 衡量权衡取舍 → 审视重新分配)也可迁移至其他领域,包括上文的二元分类(COMPAS)场景。</li>
 <li>模型的选择应当<strong>遵从第二章中所选定的监管准则</strong>,而非建模上的便利性。</li>
 <li>MDP 带来最强的群体公平性,但也带来最大幅度的结果重新分配。MCDP 则更具针对性。</li>
-<li>无意识(MU)本身很少足够。COMPAS 案例研究表明,即便在完全脱离保险业的二元分类场景下,这一结论依然成立。</li>
-<li>后处理可以将一个分类器推向任意一项群体公平性检验的达标,但无法同时满足全部三项。在 COMPAS 实例中,将 TPR 差距和人口统计学均等性推向均等,反而主动恶化了预测率均等性。选择一种修正方法,与第二章第一步中选择一项准则,是密不可分的。</li>
+<li>无意识(MU)本身很少足够。COMPAS 案例研究证实,在完全脱离保险业的二元分类场景下,这一结论同样成立。</li>
+<li>后处理可以将一个分类器推向任意一项群体公平性检验的达标,但无法同时满足全部三项。在 COMPAS 实例中,将 TPR 差距和人口统计学均等性推向均等,恶化了预测率均等性。选择一种修正方法,与第二章第一步中选择一项准则,是密不可分的。</li>
 </ul>
 </section>
 <section id="推荐阅读" class="level2">
@@ -2191,7 +2191,7 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>对一个分类器应用后处理修正(<span class="in">`roc_pivot`</span>),观察这一修正在各准则之间所带来的权衡取舍。</span>
 <span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="为什么这在工作中很重要"}</span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>公平性准则已确定,监管机构需要看到具体数字。本章通过两个案例——保险定价和刑事累犯——展示在 R 中衡量和执行公平性准则的具体操作,以及结果的真实含义。</span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>公平性准则已确定,监管机构需要看到具体数字。本章通过两个案例(保险定价和刑事累犯)展示在 R 中衡量和执行公平性准则的具体操作,以及结果的真实含义。</span>
 <span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="从业者摘要"}</span>
@@ -2226,9 +2226,9 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-64"><a href="#cb16-64" aria-hidden="true" tabindex="-1"></a>本讲座将在一个实例案例研究上,完整展开第3至5步,因此上述每一步都会有一个具体的实现可供参照。</span>
 <span id="cb16-65"><a href="#cb16-65" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-66"><a href="#cb16-66" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="本分析揭示了什么"}</span>
-<span id="cb16-67"><a href="#cb16-67" aria-hidden="true" tabindex="-1"></a>保险案例研究在同一数据集上拟合了所有四种模型设计(MU、MDP、MCDP、MC),并衡量每种设计的公平性—准确性权衡。核心结论:所有四种设计的准确性损失都较为有限(RMSE约下降1–3个百分点),但各方案在受保护群体之间的结果再分配存在显著差异。MDP 能实现最强的群体公平性,但带来最大的再分配;MCDP 更具针对性,仅对驱动差异的代理变量进行去偏处理。</span>
+<span id="cb16-67"><a href="#cb16-67" aria-hidden="true" tabindex="-1"></a>保险案例研究在同一数据集上拟合了所有四种模型设计(MU、MDP、MCDP、MC),并衡量每种设计的公平性—准确性权衡。所有四种设计的准确性损失都较为有限(RMSE约下降1–3个百分点),但各方案在受保护群体之间的结果再分配存在显著差异。MDP 能实现最强的群体公平性,但带来最大的再分配;MCDP 更具针对性,仅对驱动差异的代理变量进行去偏处理。</span>
 <span id="cb16-68"><a href="#cb16-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-69"><a href="#cb16-69" aria-hidden="true" tabindex="-1"></a>COMPAS 案例研究将同一工作流程延伸至二元分类问题。核心结论:无论模型是否直接使用受保护属性作为预测变量,不知情处理(从模型中移除受保护属性)对差异率的改善都极为有限。人口统计学均等性缺口在 MU 模型下仍约为2:1。后处理方法可以缩小这一缺口,但只能以恶化其他公平性指标为代价——这正是第二章中不可能性定理在真实数据上的体现。</span>
+<span id="cb16-69"><a href="#cb16-69" aria-hidden="true" tabindex="-1"></a>COMPAS 案例研究将同一工作流程延伸至二元分类问题。核心结论:无论模型是否直接使用受保护属性作为预测变量,不知情处理(从模型中移除受保护属性)对差异率的改善都极为有限。人口统计学均等性缺口在 MU 模型下仍约为2:1。后处理方法可以缩小这一缺口,但只能以恶化其他公平性指标为代价,这正是第二章中不可能性定理在真实数据上的体现。</span>
 <span id="cb16-70"><a href="#cb16-70" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb16-71"><a href="#cb16-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-72"><a href="#cb16-72" aria-hidden="true" tabindex="-1"></a><span class="fu">## 案例研究:车险公平定价</span></span>
@@ -2933,11 +2933,11 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-789"><a href="#cb16-789" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-790"><a href="#cb16-790" aria-hidden="true" tabindex="-1"></a><span class="fu">## 解读重新分配图</span></span>
 <span id="cb16-791"><a href="#cb16-791" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-792"><a href="#cb16-792" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MDP**(人口统计学均等性):产生最清晰的转移模式,在大多数年龄段内,提高原本收费较低群体的保费,降低原本收费较高群体的保费。</span>
+<span id="cb16-792"><a href="#cb16-792" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MDP**(人口统计学均等性):产生最显著的转移模式,在大多数年龄段内,提高原本收费较低群体的保费,降低原本收费较高群体的保费。</span>
 <span id="cb16-793"><a href="#cb16-793" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MCDP**(条件人口统计学均等性):由于合法变量保持不变,结果更接近 MU。仅有非合法代理变量被去偏。</span>
 <span id="cb16-794"><a href="#cb16-794" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MC**(CPV):重新分配程度居中,仅反映 M0 中的性别系数。</span>
 <span id="cb16-795"><a href="#cb16-795" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-796"><a href="#cb16-796" aria-hidden="true" tabindex="-1"></a>这体现了**团结互助原则**。公平性准则越严格,群体间的交叉补贴就越多。</span>
+<span id="cb16-796"><a href="#cb16-796" aria-hidden="true" tabindex="-1"></a>公平性准则越严格,群体间的交叉补贴就越多。</span>
 <span id="cb16-797"><a href="#cb16-797" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-798"><a href="#cb16-798" aria-hidden="true" tabindex="-1"></a><span class="fu"># 案例研究:审前风险评估(COMPAS)</span></span>
 <span id="cb16-799"><a href="#cb16-799" aria-hidden="true" tabindex="-1"></a></span>
@@ -3012,7 +3012,7 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-872"><a href="#cb16-872" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
 <span id="cb16-873"><a href="#cb16-873" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb16-874"><a href="#cb16-874" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-875"><a href="#cb16-875" aria-hidden="true" tabindex="-1"></a>这一差距在每一个年龄段内都持续存在,幅度从约9个百分点(25–45岁)到约14个百分点(45岁以上)不等。年龄本身并不能解释这一差异,这正是为什么下文的公平性指标需要精确刻画这一差异,而不能仅仅依赖原始比率。</span>
+<span id="cb16-875"><a href="#cb16-875" aria-hidden="true" tabindex="-1"></a>这一差距在每一个年龄段内都持续存在,幅度从约9个百分点(25–45岁)到约14个百分点(45岁以上)不等。年龄本身并不能解释这一差异。下文的公平性指标将对其进行精确刻画。</span>
 <span id="cb16-876"><a href="#cb16-876" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-877"><a href="#cb16-877" aria-hidden="true" tabindex="-1"></a><span class="fu"># COMPAS:拟合模型</span></span>
 <span id="cb16-878"><a href="#cb16-878" aria-hidden="true" tabindex="-1"></a></span>
@@ -3083,10 +3083,10 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-947"><a href="#cb16-947" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-948"><a href="#cb16-948" aria-hidden="true" tabindex="-1"></a>无意识几乎没有改变任何东西。MU 几乎不损失任何准确率(66.5% 对比 66.8%),但无论模型是否直接看到族裔变量,每一项差异比率都几乎原封不动地保留了下来。一名**不会**再犯的非裔美国被告,被标记为高风险的概率,大约是一名不会再犯的白人被告的两倍(FPR 差距:MU 下为33.0% 对比17.2%)。这与 ProPublica 针对实际 COMPAS 工具所报告的发现在性质上完全一致 <span class="co">[</span><span class="ot">@angwin2016machine</span><span class="co">]</span>,而在这里,仅使用四个通用预测变量的一个简单逻辑回归模型,便复现了这一结果。</span>
 <span id="cb16-949"><a href="#cb16-949" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-950"><a href="#cb16-950" aria-hidden="true" tabindex="-1"></a>这三项检验对差异**究竟有多严重**的判断存在显著分歧,而这种分歧本身正是本例的教训所在。</span>
+<span id="cb16-950"><a href="#cb16-950" aria-hidden="true" tabindex="-1"></a>这三项检验对差异究竟有多严重的判断存在显著分歧。这种分歧本身正是本例的要点。</span>
 <span id="cb16-951"><a href="#cb16-951" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-952"><a href="#cb16-952" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb16-953"><a href="#cb16-953" aria-hidden="true" tabindex="-1"></a>**人口统计学均等性显示出最大的差距(比率≈2),TPR/机会均等差距为中等程度(比率≈1.7),而精确率差距则相对较小(比率≈1.1)。** 这并非三个独立的发现——而是同一个发现在不同统计量视角下的呈现。人口统计学均等性完全忽略真实结果,因此除了模型本身的不公平之外,它还完全反映了基础再犯率之间的潜在差距(39.1% 对比52.3%)。精确率则以预测结果为条件,因而部分吸收了同样的基准率差距。第二章“分离性与充分性”专栏已经指出,当基准率不同时,分离性与充分性通常无法同时满足,完美预测等特殊情形除外。这正是那一不可能性结论在真实数据上的体现,而非纯理论上的趣味结果。**选择一项准则,就是在选择基准率差异中有多少应被计入“不公平”,又有多少应被视为“信号”。**</span>
+<span id="cb16-953"><a href="#cb16-953" aria-hidden="true" tabindex="-1"></a>**人口统计学均等性显示出最大的差距(比率≈2),TPR/机会均等差距为中等程度(比率≈1.7),而精确率差距则相对较小(比率≈1.1)。** 这是同一个发现在不同统计量视角下的呈现。人口统计学均等性完全忽略真实结果,因此除了模型本身的不公平之外,它还反映了基础再犯率之间的潜在差距(39.1% 对比52.3%)。精确率则以预测结果为条件,因而部分吸收了同样的基准率差距。第二章“分离性与充分性”专栏已经指出,当基准率不同时,分离性与充分性通常无法同时满足,完美预测等特殊情形除外。这正是那一不可能性结论在真实数据上的体现,而非纯理论上的趣味结果。**选择一项准则,就是在选择基准率差异中有多少应被计入“不公平”,又有多少应被视为“信号”。**</span>
 <span id="cb16-954"><a href="#cb16-954" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb16-955"><a href="#cb16-955" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-956"><a href="#cb16-956" aria-hidden="true" tabindex="-1"></a>在拟合之前对预测变量应用 MDP 或 MCDP 式的去偏处理(与上文定价案例研究中的做法完全一致),会使这些比率更接近1,但同时也会带来一定的准确性代价。这与上文已经探讨过的权衡取舍完全相同,只是这里以分类差异比率而非保费的差异性影响比率来衡量。</span>
@@ -3144,10 +3144,10 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-1010"><a href="#cb16-1010" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1011"><a href="#cb16-1011" aria-hidden="true" tabindex="-1"></a><span class="fu">## 解读这一权衡取舍</span></span>
 <span id="cb16-1012"><a href="#cb16-1012" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-1013"><a href="#cb16-1013" aria-hidden="true" tabindex="-1"></a>在 <span class="in">`theta = 0.05`</span> 时,以有限的准确性代价(66.5% → 65.7%)换来了人口统计学均等性的大幅改善(1.94 → 1.13),并使 TPR 差距几乎恰好达到均等(1.67 → 1.11)。这看起来像是天上掉馅饼,直到我们同时读一下预测率均等性这一列。</span>
+<span id="cb16-1013"><a href="#cb16-1013" aria-hidden="true" tabindex="-1"></a>在 <span class="in">`theta = 0.05`</span> 时,以有限的准确性代价(66.5% → 65.7%)换来了人口统计学均等性的大幅改善(1.94 → 1.13),并使 TPR 差距几乎恰好达到均等(1.67 → 1.11)。这一改善看似没有代价,直到我们同时读一下预测率均等性这一列。</span>
 <span id="cb16-1014"><a href="#cb16-1014" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1015"><a href="#cb16-1015" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb16-1016"><a href="#cb16-1016" aria-hidden="true" tabindex="-1"></a>**随着修正力度增强,预测率均等性单调地变得*更差***,`theta` 从0增至0.20时,该指标从1.15(勉强违反)升至1.73(严重违反)。将人口统计学均等性和 TPR 差距推向1,并不会让精确率差距保持不变——反而会主动使其扩大。超过 `theta ≈ 0.10` 之后,人口统计学均等性和 TPR 差距**会下冲到1以下**,这意味着此时的修正已经将差异反转,而非消除,同时准确性代价陡增(66.5% → 56.8%,几乎不比抛硬币好多少)。</span>
+<span id="cb16-1016"><a href="#cb16-1016" aria-hidden="true" tabindex="-1"></a>**随着修正力度增强,预测率均等性单调地变得*更差***,`theta` 从0增至0.20时,该指标从1.15(勉强违反)升至1.73(严重违反)。将人口统计学均等性和 TPR 差距推向1,并不会让精确率差距保持不变,反而会使其扩大。超过 `theta ≈ 0.10` 之后,人口统计学均等性和 TPR 差距**会下冲到1以下**,这意味着此时的修正已经将差异反转,而非消除,同时准确性代价陡增(66.5% → 56.8%,几乎不比抛硬币好多少)。</span>
 <span id="cb16-1017"><a href="#cb16-1017" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1018"><a href="#cb16-1018" aria-hidden="true" tabindex="-1"></a>这正是第二章的不可能性结论,以一个可调“旋钮”、而非单一的前后对比快照的形式呈现出来。不存在能够同时满足这三项检验的 <span class="in">`theta`</span> 值,因为只要这两个群体的基础再犯率存在差异,这样的值就根本不存在。后处理让你可以选择*落在这条曲线上的哪个位置*,但无法让你逃离这条曲线本身。</span>
 <span id="cb16-1019"><a href="#cb16-1019" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -3157,8 +3157,8 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-1023"><a href="#cb16-1023" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>全部四种反歧视模型设计,均可在真实保险数据上以有限的准确性代价加以实现,而同样的工作流程(确定准则 → 选择阶段 → 拟合 → 衡量权衡取舍 → 审视重新分配)也可迁移至其他领域,包括上文的二元分类(COMPAS)场景。</span>
 <span id="cb16-1024"><a href="#cb16-1024" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>模型的选择应当**遵从第二章中所选定的监管准则**,而非建模上的便利性。</span>
 <span id="cb16-1025"><a href="#cb16-1025" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MDP 带来最强的群体公平性,但也带来最大幅度的结果重新分配。MCDP 则更具针对性。</span>
-<span id="cb16-1026"><a href="#cb16-1026" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>无意识(MU)本身很少足够。COMPAS 案例研究表明,即便在完全脱离保险业的二元分类场景下,这一结论依然成立。</span>
-<span id="cb16-1027"><a href="#cb16-1027" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>后处理可以将一个分类器推向任意一项群体公平性检验的达标,但无法同时满足全部三项。在 COMPAS 实例中,将 TPR 差距和人口统计学均等性推向均等,反而主动恶化了预测率均等性。选择一种修正方法,与第二章第一步中选择一项准则,是密不可分的。</span>
+<span id="cb16-1026"><a href="#cb16-1026" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>无意识(MU)本身很少足够。COMPAS 案例研究证实,在完全脱离保险业的二元分类场景下,这一结论同样成立。</span>
+<span id="cb16-1027"><a href="#cb16-1027" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>后处理可以将一个分类器推向任意一项群体公平性检验的达标,但无法同时满足全部三项。在 COMPAS 实例中,将 TPR 差距和人口统计学均等性推向均等,恶化了预测率均等性。选择一种修正方法,与第二章第一步中选择一项准则,是密不可分的。</span>
 <span id="cb16-1028"><a href="#cb16-1028" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1029"><a href="#cb16-1029" aria-hidden="true" tabindex="-1"></a><span class="fu"># 推荐阅读</span></span>
 <span id="cb16-1030"><a href="#cb16-1030" aria-hidden="true" tabindex="-1"></a></span>

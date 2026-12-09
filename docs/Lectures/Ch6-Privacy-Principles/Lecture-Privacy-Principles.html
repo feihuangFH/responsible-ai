@@ -373,7 +373,7 @@ window.Quarto = {
 <ol type="1">
 <li>Map data flows and identify all personal data collected, stored, and shared.</li>
 <li>Classify data by sensitivity and re-identification risk.</li>
-<li>Check contextual norms — does data use match the context in which the data was originally collected?</li>
+<li>Check contextual norms: does data use match the context in which the data was originally collected?</li>
 <li>Identify the legal basis for each processing activity.</li>
 <li>Document privacy risks and planned controls.</li>
 </ol>
@@ -434,7 +434,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="defining-privacy">Defining privacy</h3>
 <p><strong>Westin (1967)</strong> <span class="citation" data-cites="westin1967privacy">(<a href="#ref-westin1967privacy" role="doc-biblioref">Westin 1967</a>)</span>: privacy is “the claim of individuals, groups, or institutions to determine for themselves when, how, and to what extent information about them is communicated to others.”</p>
 <p>This definition emphasises <strong>control</strong>. It treats privacy as a right over one’s information.</p>
-<p><strong>Key implication</strong>: information disclosed <em>for one purpose</em> is not thereby consented to for <em>another</em>. A patient who shares health information with a GP has not consented to it being reused for insurance underwriting (the process an insurer uses to assess an applicant’s risk and set a price). A customer who discloses data <em>for underwriting</em> has not consented to it being used for <em>marketing</em> or <em>resale</em>. Context matters.</p>
+<p>Information disclosed <em>for one purpose</em> is not thereby consented to for <em>another</em>. A patient who shares health information with a GP has not consented to it being reused for insurance underwriting (the process an insurer uses to assess an applicant’s risk and set a price). A customer who discloses data <em>for underwriting</em> has not consented to it being used for <em>marketing</em> or <em>resale</em>. Context matters.</p>
 <div class="case-study callout callout-style-default callout-note callout-titled" title="Case Study: one disclosure, repurposed">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -688,7 +688,7 @@ Note
 <section id="china-the-personal-information-protection-law-pipl" class="level3">
 <h3 class="anchored" data-anchor-id="china-the-personal-information-protection-law-pipl">China: the Personal Information Protection Law (PIPL)</h3>
 <p>China’s Personal Information Protection Law, effective since November 2021, is often described as China’s GDPR-equivalent <span class="citation" data-cites="china_pipl_2021">(<a href="#ref-china_pipl_2021" role="doc-biblioref">National People’s Congress (China) 2021</a>)</span>. Like the GDPR, it applies extraterritorially to processing outside China where the purpose is to provide products or services to individuals in China or to analyse their behaviour, and it sets out core principles resembling GDPR Article 5: lawfulness, purpose limitation, data minimisation, accuracy, and security.</p>
-<p>Two features are especially relevant to consequential automated decisions:</p>
+<p>Two features apply directly to consequential automated decisions:</p>
 <ul>
 <li><strong>Article 24</strong> requires that automated decision-making be transparent and produce fair results, and prohibits “unreasonable differential treatment” in transaction conditions, such as price, based on automated profiling. It also grants individuals a right to an explanation of an automated decision, and a right to refuse a decision made solely by automated means where it significantly affects them.</li>
 <li>Sector-specific rules add further detail for financial institutions. China’s 2026 NFRA guidance for banking and insurance requires ongoing risk management and human oversight of AI systems used in high-risk applications <span class="citation" data-cites="nfra2026aiguidance">(<a href="#ref-nfra2026aiguidance" role="doc-biblioref">National Financial Regulatory Administration (China) 2026</a>)</span>.</li>
@@ -1091,7 +1091,7 @@ Note
 </section>
 <section id="case-study-gm-onstar-and-the-insurance-data-pipeline" class="level3">
 <h3 class="anchored" data-anchor-id="case-study-gm-onstar-and-the-insurance-data-pipeline">Case study: GM OnStar and the insurance data pipeline</h3>
-<p>The clearest documented case of OEM-to-insurer data flows involved General Motors <span class="citation" data-cites="themarkup2024gm">(<a href="#ref-themarkup2024gm" role="doc-biblioref">Merrill and Gillis 2024</a>)</span>:</p>
+<p>A well-documented case of OEM-to-insurer data flows involved General Motors <span class="citation" data-cites="themarkup2024gm">(<a href="#ref-themarkup2024gm" role="doc-biblioref">Merrill and Gillis 2024</a>)</span>:</p>
 <p><strong>What happened (2022–2026):</strong></p>
 <ol type="1">
 <li>GM enrolled millions of drivers in its <strong>OnStar Smart Driver</strong> programme, described to customers as a tool providing “personalised feedback” on driving habits</li>
@@ -1433,7 +1433,7 @@ D(P_E, P_D) \leq t,
 </tr>
 </tbody>
 </table>
-<p><strong>Key properties</strong>:</p>
+<p><strong>Properties</strong>:</p>
 <ul>
 <li>DP is composable. Applying <span class="math inline">k</span> mechanisms each with budget <span class="math inline">\varepsilon_i</span> consumes total budget <span class="math inline">\sum_i \varepsilon_i</span>.</li>
 <li>DP is immune to post-processing. Any further computation on a DP output does not reduce privacy.</li>
@@ -1500,7 +1500,7 @@ D(P_E, P_D) \leq t,
 <li><em>Model performance</em>: does a model trained on synthetic data perform similarly when applied to real data?</li>
 <li><em>Privacy risk</em>: do synthetic records closely resemble real records? Nearest-neighbour distance ratios (NNDR) are a common diagnostic.</li>
 </ul>
-<p><strong>Key limitation</strong>: synthetic data does not automatically guarantee privacy. Memorisation by the generative model can cause it to reproduce individual real records, particularly for rare or extreme observations. Without explicit privacy accounting (e.g., DP during training), synthetic data provides no formal privacy guarantee.</p>
+<p>Synthetic data does not automatically guarantee privacy. Memorisation by the generative model can cause it to reproduce individual real records, particularly for rare or extreme observations. Without explicit privacy accounting (e.g., DP during training), synthetic data provides no formal privacy guarantee.</p>
 </section>
 <section id="federated-learning-a-different-approach" class="level3">
 <h3 class="anchored" data-anchor-id="federated-learning-a-different-approach">Federated Learning: a different approach</h3>
@@ -1685,7 +1685,7 @@ D(P_E, P_D) \leq t,
 <tr class="even">
 <td><strong>2. Classify by sensitivity</strong></td>
 <td>Does the data include special-category information (health, biometrics, location, financial)?</td>
-<td>Section: Regulatory frameworks — GDPR, CCPA, APP</td>
+<td>Section: Regulatory frameworks (GDPR, CCPA, APP)</td>
 </tr>
 <tr class="odd">
 <td><strong>3. Check contextual norms</strong></td>

@@ -445,7 +445,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The insurance case study fits all four model designs (MU, MDP, MCDP, MC) on the same dataset and measures the disparity–accuracy trade-off for each. The key finding: accuracy costs across all four designs are modest (around 1–3 percentage points in RMSE), but the redistribution of outcomes across protected groups differs substantially. MDP produces the strongest group fairness but the largest redistribution. MCDP is more targeted, debiasing only the proxy variables that drive the disparity.</p>
+<p>The insurance case study fits all four model designs (MU, MDP, MCDP, MC) on the same dataset and measures the disparity–accuracy trade-off for each. Accuracy costs across all four designs are modest (around 1–3 percentage points in RMSE), but the redistribution of outcomes across protected groups differs substantially. MDP produces the strongest group fairness but the largest redistribution. MCDP is more targeted, debiasing only the proxy variables that drive the disparity.</p>
 <p>The COMPAS case study extends the same workflow to binary classification. The central result: unawareness (removing the protected attribute from the model) barely moves the disparity ratios. The demographic parity gap stays at roughly 2:1 whether or not ethnicity appears directly as a predictor. Post-processing can close this gap, but only by worsening other fairness metrics (the impossibility result from Chapter 2, observed on real data).</p>
 </div>
 </div>
@@ -1247,11 +1247,11 @@ Tip
 <section id="reading-the-redistribution-plots" class="level3">
 <h3 class="anchored" data-anchor-id="reading-the-redistribution-plots">Reading the redistribution plots</h3>
 <ul>
-<li><strong>MDP</strong> (demographic parity): produces the clearest transfer pattern, raising premiums for the lower-charging group and lowering them for the higher-charging group across most age bands.</li>
+<li><strong>MDP</strong> (demographic parity): produces the strongest transfer pattern, raising premiums for the lower-charging group and lowering them for the higher-charging group across most age bands.</li>
 <li><strong>MCDP</strong> (conditional demographic parity): stays closer to MU because legitimate variables are retained unchanged. Only the non-legitimate proxy is debiased.</li>
 <li><strong>MC</strong> (CPV): intermediate redistribution, reflecting the gender coefficient in M0 only.</li>
 </ul>
-<p>The <strong>solidarity principle</strong> applies: stricter fairness criteria imply more cross-subsidy between groups.</p>
+<p>Stricter fairness criteria imply more cross-subsidy between groups.</p>
 </section>
 </section>
 <section id="case-study-pretrial-risk-assessment-compas" class="level2">
@@ -1337,7 +1337,7 @@ Tip
 </div>
 </div>
 </div>
-<p>The gap holds in every age band, ranging from about 9 percentage points (25-45) to about 14 (over 45). Age alone does not explain the disparity, which is why the fairness metrics below are needed to characterise it precisely rather than relying on the raw rates.</p>
+<p>The gap holds in every age band, ranging from about 9 percentage points (25-45) to about 14 (over 45). Age alone does not explain the disparity. The fairness metrics below characterise it precisely.</p>
 </section>
 </section>
 <section id="compas-fitting-the-models" class="level2">
@@ -1466,8 +1466,8 @@ Tip
 </section>
 <section id="reading-the-result" class="level3">
 <h3 class="anchored" data-anchor-id="reading-the-result">Reading the result</h3>
-<p>Unawareness barely moves anything. MU costs almost no accuracy (66.5% vs 66.8%), but every disparity ratio survives almost unchanged whether or not the model sees ethnicity directly. An African-American defendant who will <strong>not</strong> reoffend is flagged high-risk roughly twice as often as a Caucasian defendant who will not reoffend (the FPR gap: 33.0% vs 17.2% under MU). This is the same qualitative finding ProPublica reported for the actual COMPAS tool <span class="citation" data-cites="angwin2016machine">(<a href="#ref-angwin2016machine" role="doc-biblioref">Angwin et al. 2016</a>)</span>, and it replicates here on a simple logistic regression using four generic predictors.</p>
-<p>The three checks disagree sharply on <strong>how bad</strong> the disparity is, and that disagreement is itself the lesson.</p>
+<p>Unawareness barely moves anything. MU costs almost no accuracy (66.5% vs 66.8%), but every disparity ratio survives almost unchanged whether or not the model sees ethnicity directly. An African-American defendant who will <strong>not</strong> reoffend is flagged high-risk roughly twice as often as a Caucasian defendant who will not reoffend (the FPR gap: 33.0% vs 17.2% under MU). The same qualitative finding ProPublica reported for the actual COMPAS tool <span class="citation" data-cites="angwin2016machine">(<a href="#ref-angwin2016machine" role="doc-biblioref">Angwin et al. 2016</a>)</span> replicates here on a simple logistic regression using four generic predictors.</p>
+<p>The three checks disagree sharply on how severe the disparity is. That disagreement is the point.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1478,7 +1478,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Demographic parity shows the largest gap (ratio ≈ 2), the TPR/equal-opportunity gap is moderate (ratio ≈ 1.7), and the precision gap is comparatively small (ratio ≈ 1.1).</strong> It is one finding viewed through different statistics. Demographic parity ignores the true outcome entirely, so it fully reflects the underlying gap in base recidivism rates (39.1% vs 52.3%) in addition to any model unfairness. Precision conditions on the prediction, which partly absorbs that same base-rate gap. Chapter 2’s Separation vs Sufficiency box showed that separation and sufficiency generally cannot both be satisfied when base rates differ, except in special cases such as perfect prediction. This is that impossibility result, observed on real data. <strong>Choosing a criterion is choosing how much of the base-rate difference counts as “unfairness” versus “signal.”</strong></p>
+<p><strong>Demographic parity shows the largest gap (ratio ≈ 2), the TPR/equal-opportunity gap is moderate (ratio ≈ 1.7), and the precision gap is comparatively small (ratio ≈ 1.1).</strong> It is one finding viewed through different statistics. Demographic parity ignores the true outcome entirely, so it reflects the underlying gap in base recidivism rates (39.1% vs 52.3%) in addition to any model unfairness. Precision conditions on the prediction, which partly absorbs that same base-rate gap. Chapter 2’s Separation vs Sufficiency box showed that separation and sufficiency generally cannot both be satisfied when base rates differ, except in special cases such as perfect prediction. That impossibility result plays out here on real data. <strong>Choosing a criterion is choosing how much of the base-rate difference counts as “unfairness” versus “signal.”</strong></p>
 </div>
 </div>
 <p>Applying MDP- or MCDP-style debiasing to the predictors before fitting (exactly as in the pricing case study above) would move these ratios closer to 1, at some cost to accuracy. This is the identical trade-off already explored above, just measured in classification disparity ratios instead of a disparate impact ratio on premiums.</p>
@@ -1581,7 +1581,7 @@ Important
 </section>
 <section id="reading-the-trade-off" class="level3">
 <h3 class="anchored" data-anchor-id="reading-the-trade-off">Reading the trade-off</h3>
-<p>At <code>theta = 0.05</code>, a modest accuracy cost (66.5% → 65.7%) buys a large improvement in demographic parity (1.94 → 1.13) and brings the TPR gap almost exactly to parity (1.67 → 1.11). That looks like a free lunch, until the predictive-rate-parity column is read alongside it.</p>
+<p>At <code>theta = 0.05</code>, a modest accuracy cost (66.5% → 65.7%) buys a large improvement in demographic parity (1.94 → 1.13) and brings the TPR gap almost exactly to parity (1.67 → 1.11). The improvement looks cost-free until the predictive-rate-parity column is read alongside it.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1592,7 +1592,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Predictive rate parity gets monotonically <em>worse</em> as the correction gets stronger</strong>, moving from 1.15 (barely violated) to 1.73 (badly violated) as <code>theta</code> increases from 0 to 0.20. Pushing demographic parity and the TPR gap toward 1 does not leave the precision gap alone. It actively widens it. Past <code>theta ≈ 0.10</code>, demographic parity and the TPR gap <strong>overshoot below 1</strong>, meaning the correction has now reversed the disparity rather than closed it, at a steep accuracy cost (66.5% → 56.8%, not much better than a coin flip).</p>
+<p><strong>Predictive rate parity gets monotonically <em>worse</em> as the correction gets stronger</strong>, moving from 1.15 (barely violated) to 1.73 (badly violated) as <code>theta</code> increases from 0 to 0.20. Pushing demographic parity and the TPR gap toward 1 does not leave the precision gap alone. It widens it. Past <code>theta ≈ 0.10</code>, demographic parity and the TPR gap <strong>overshoot below 1</strong>, meaning the correction has now reversed the disparity rather than closed it, at a steep accuracy cost (66.5% → 56.8%, not much better than a coin flip).</p>
 <p>This is the Chapter 2 impossibility result, demonstrated as a dial rather than a single before/after snapshot. There is no <code>theta</code> that satisfies all three checks at once, because none exists while the two groups’ base recidivism rates differ. Post-processing lets you choose <em>where on this curve</em> to sit. It does not let you escape the curve.</p>
 </div>
 </div>
@@ -1604,8 +1604,8 @@ Important
 <li>All four anti-discrimination model designs can be implemented on real insurance data with modest accuracy loss, and the same workflow (fix criterion → choose stage → fit → measure trade-off → inspect redistribution) transfers to other domains, including binary classification (COMPAS, above).</li>
 <li>The choice of model should <strong>follow from the regulatory criterion</strong> chosen in Chapter 2.</li>
 <li>MDP produces the strongest group fairness but the largest outcome redistribution. MCDP is more targeted.</li>
-<li>Unawareness (MU) is rarely sufficient on its own. The COMPAS case study shows this holding even in a binary classification setting entirely outside insurance.</li>
-<li>Post-processing can move a classifier toward any one group fairness check, but not all three at once. Pushing the TPR gap and demographic parity toward parity actively worsened predictive rate parity in the COMPAS example. Picking a correction method is inseparable from picking a criterion in Chapter 2’s Step 1.</li>
+<li>Unawareness (MU) is rarely sufficient on its own. The COMPAS case study confirms this in a binary classification setting outside insurance.</li>
+<li>Post-processing can move a classifier toward any one group fairness check, but not all three at once. Pushing the TPR gap and demographic parity toward parity worsened predictive rate parity in the COMPAS example. Picking a correction method is inseparable from picking a criterion in Chapter 2’s Step 1.</li>
 </ul>
 </section>
 <section id="recommended-reading" class="level2">
@@ -2260,7 +2260,7 @@ Xin, Xi, and Fei Huang. 2024. <span>“Antidiscrimination Insurance Pricing: Reg
 <span id="cb16-76"><a href="#cb16-76" aria-hidden="true" tabindex="-1"></a>This lecture works through steps 3–5 in full, on a single worked case study, so each step above has a concrete implementation to point to.</span>
 <span id="cb16-77"><a href="#cb16-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-78"><a href="#cb16-78" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="What this analysis shows"}</span>
-<span id="cb16-79"><a href="#cb16-79" aria-hidden="true" tabindex="-1"></a>The insurance case study fits all four model designs (MU, MDP, MCDP, MC) on the same dataset and measures the disparity–accuracy trade-off for each. The key finding: accuracy costs across all four designs are modest (around 1–3 percentage points in RMSE), but the redistribution of outcomes across protected groups differs substantially. MDP produces the strongest group fairness but the largest redistribution. MCDP is more targeted, debiasing only the proxy variables that drive the disparity.</span>
+<span id="cb16-79"><a href="#cb16-79" aria-hidden="true" tabindex="-1"></a>The insurance case study fits all four model designs (MU, MDP, MCDP, MC) on the same dataset and measures the disparity–accuracy trade-off for each. Accuracy costs across all four designs are modest (around 1–3 percentage points in RMSE), but the redistribution of outcomes across protected groups differs substantially. MDP produces the strongest group fairness but the largest redistribution. MCDP is more targeted, debiasing only the proxy variables that drive the disparity.</span>
 <span id="cb16-80"><a href="#cb16-80" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-81"><a href="#cb16-81" aria-hidden="true" tabindex="-1"></a>The COMPAS case study extends the same workflow to binary classification. The central result: unawareness (removing the protected attribute from the model) barely moves the disparity ratios. The demographic parity gap stays at roughly 2:1 whether or not ethnicity appears directly as a predictor. Post-processing can close this gap, but only by worsening other fairness metrics (the impossibility result from Chapter 2, observed on real data).</span>
 <span id="cb16-82"><a href="#cb16-82" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -2976,11 +2976,11 @@ Xin, Xi, and Fei Huang. 2024. <span>“Antidiscrimination Insurance Pricing: Reg
 <span id="cb16-810"><a href="#cb16-810" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-811"><a href="#cb16-811" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading the redistribution plots</span></span>
 <span id="cb16-812"><a href="#cb16-812" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-813"><a href="#cb16-813" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MDP** (demographic parity): produces the clearest transfer pattern, raising premiums for the lower-charging group and lowering them for the higher-charging group across most age bands.</span>
+<span id="cb16-813"><a href="#cb16-813" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MDP** (demographic parity): produces the strongest transfer pattern, raising premiums for the lower-charging group and lowering them for the higher-charging group across most age bands.</span>
 <span id="cb16-814"><a href="#cb16-814" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MCDP** (conditional demographic parity): stays closer to MU because legitimate variables are retained unchanged. Only the non-legitimate proxy is debiased.</span>
 <span id="cb16-815"><a href="#cb16-815" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MC** (CPV): intermediate redistribution, reflecting the gender coefficient in M0 only.</span>
 <span id="cb16-816"><a href="#cb16-816" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-817"><a href="#cb16-817" aria-hidden="true" tabindex="-1"></a>The **solidarity principle** applies: stricter fairness criteria imply more cross-subsidy between groups.</span>
+<span id="cb16-817"><a href="#cb16-817" aria-hidden="true" tabindex="-1"></a>Stricter fairness criteria imply more cross-subsidy between groups.</span>
 <span id="cb16-818"><a href="#cb16-818" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-819"><a href="#cb16-819" aria-hidden="true" tabindex="-1"></a><span class="fu"># Case study: pretrial risk assessment (COMPAS)</span></span>
 <span id="cb16-820"><a href="#cb16-820" aria-hidden="true" tabindex="-1"></a></span>
@@ -3056,7 +3056,7 @@ Xin, Xi, and Fei Huang. 2024. <span>“Antidiscrimination Insurance Pricing: Reg
 <span id="cb16-894"><a href="#cb16-894" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
 <span id="cb16-895"><a href="#cb16-895" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb16-896"><a href="#cb16-896" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-897"><a href="#cb16-897" aria-hidden="true" tabindex="-1"></a>The gap holds in every age band, ranging from about 9 percentage points (25-45) to about 14 (over 45). Age alone does not explain the disparity, which is why the fairness metrics below are needed to characterise it precisely rather than relying on the raw rates.</span>
+<span id="cb16-897"><a href="#cb16-897" aria-hidden="true" tabindex="-1"></a>The gap holds in every age band, ranging from about 9 percentage points (25-45) to about 14 (over 45). Age alone does not explain the disparity. The fairness metrics below characterise it precisely.</span>
 <span id="cb16-898"><a href="#cb16-898" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-899"><a href="#cb16-899" aria-hidden="true" tabindex="-1"></a><span class="fu"># COMPAS: fitting the models</span></span>
 <span id="cb16-900"><a href="#cb16-900" aria-hidden="true" tabindex="-1"></a></span>
@@ -3127,12 +3127,12 @@ Xin, Xi, and Fei Huang. 2024. <span>“Antidiscrimination Insurance Pricing: Reg
 <span id="cb16-969"><a href="#cb16-969" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-970"><a href="#cb16-970" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading the result</span></span>
 <span id="cb16-971"><a href="#cb16-971" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-972"><a href="#cb16-972" aria-hidden="true" tabindex="-1"></a>Unawareness barely moves anything. MU costs almost no accuracy (66.5% vs 66.8%), but every disparity ratio survives almost unchanged whether or not the model sees ethnicity directly. An African-American defendant who will **not** reoffend is flagged high-risk roughly twice as often as a Caucasian defendant who will not reoffend (the FPR gap: 33.0% vs 17.2% under MU). This is the same qualitative finding ProPublica reported for the actual COMPAS tool <span class="co">[</span><span class="ot">@angwin2016machine</span><span class="co">]</span>, and it replicates here on a simple logistic regression using four generic predictors.</span>
+<span id="cb16-972"><a href="#cb16-972" aria-hidden="true" tabindex="-1"></a>Unawareness barely moves anything. MU costs almost no accuracy (66.5% vs 66.8%), but every disparity ratio survives almost unchanged whether or not the model sees ethnicity directly. An African-American defendant who will **not** reoffend is flagged high-risk roughly twice as often as a Caucasian defendant who will not reoffend (the FPR gap: 33.0% vs 17.2% under MU). The same qualitative finding ProPublica reported for the actual COMPAS tool <span class="co">[</span><span class="ot">@angwin2016machine</span><span class="co">]</span> replicates here on a simple logistic regression using four generic predictors.</span>
 <span id="cb16-973"><a href="#cb16-973" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-974"><a href="#cb16-974" aria-hidden="true" tabindex="-1"></a>The three checks disagree sharply on **how bad** the disparity is, and that disagreement is itself the lesson.</span>
+<span id="cb16-974"><a href="#cb16-974" aria-hidden="true" tabindex="-1"></a>The three checks disagree sharply on how severe the disparity is. That disagreement is the point.</span>
 <span id="cb16-975"><a href="#cb16-975" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-976"><a href="#cb16-976" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb16-977"><a href="#cb16-977" aria-hidden="true" tabindex="-1"></a>**Demographic parity shows the largest gap (ratio ≈ 2), the TPR/equal-opportunity gap is moderate (ratio ≈ 1.7), and the precision gap is comparatively small (ratio ≈ 1.1).** It is one finding viewed through different statistics. Demographic parity ignores the true outcome entirely, so it fully reflects the underlying gap in base recidivism rates (39.1% vs 52.3%) in addition to any model unfairness. Precision conditions on the prediction, which partly absorbs that same base-rate gap. Chapter 2's Separation vs Sufficiency box showed that separation and sufficiency generally cannot both be satisfied when base rates differ, except in special cases such as perfect prediction. This is that impossibility result, observed on real data. **Choosing a criterion is choosing how much of the base-rate difference counts as "unfairness" versus "signal."**</span>
+<span id="cb16-977"><a href="#cb16-977" aria-hidden="true" tabindex="-1"></a>**Demographic parity shows the largest gap (ratio ≈ 2), the TPR/equal-opportunity gap is moderate (ratio ≈ 1.7), and the precision gap is comparatively small (ratio ≈ 1.1).** It is one finding viewed through different statistics. Demographic parity ignores the true outcome entirely, so it reflects the underlying gap in base recidivism rates (39.1% vs 52.3%) in addition to any model unfairness. Precision conditions on the prediction, which partly absorbs that same base-rate gap. Chapter 2's Separation vs Sufficiency box showed that separation and sufficiency generally cannot both be satisfied when base rates differ, except in special cases such as perfect prediction. That impossibility result plays out here on real data. **Choosing a criterion is choosing how much of the base-rate difference counts as "unfairness" versus "signal."**</span>
 <span id="cb16-978"><a href="#cb16-978" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb16-979"><a href="#cb16-979" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-980"><a href="#cb16-980" aria-hidden="true" tabindex="-1"></a>Applying MDP- or MCDP-style debiasing to the predictors before fitting (exactly as in the pricing case study above) would move these ratios closer to 1, at some cost to accuracy. This is the identical trade-off already explored above, just measured in classification disparity ratios instead of a disparate impact ratio on premiums.</span>
@@ -3190,10 +3190,10 @@ Xin, Xi, and Fei Huang. 2024. <span>“Antidiscrimination Insurance Pricing: Reg
 <span id="cb16-1034"><a href="#cb16-1034" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1035"><a href="#cb16-1035" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading the trade-off</span></span>
 <span id="cb16-1036"><a href="#cb16-1036" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-1037"><a href="#cb16-1037" aria-hidden="true" tabindex="-1"></a>At <span class="in">`theta = 0.05`</span>, a modest accuracy cost (66.5% → 65.7%) buys a large improvement in demographic parity (1.94 → 1.13) and brings the TPR gap almost exactly to parity (1.67 → 1.11). That looks like a free lunch, until the predictive-rate-parity column is read alongside it.</span>
+<span id="cb16-1037"><a href="#cb16-1037" aria-hidden="true" tabindex="-1"></a>At <span class="in">`theta = 0.05`</span>, a modest accuracy cost (66.5% → 65.7%) buys a large improvement in demographic parity (1.94 → 1.13) and brings the TPR gap almost exactly to parity (1.67 → 1.11). The improvement looks cost-free until the predictive-rate-parity column is read alongside it.</span>
 <span id="cb16-1038"><a href="#cb16-1038" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1039"><a href="#cb16-1039" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb16-1040"><a href="#cb16-1040" aria-hidden="true" tabindex="-1"></a>**Predictive rate parity gets monotonically *worse* as the correction gets stronger**, moving from 1.15 (barely violated) to 1.73 (badly violated) as `theta` increases from 0 to 0.20. Pushing demographic parity and the TPR gap toward 1 does not leave the precision gap alone. It actively widens it. Past `theta ≈ 0.10`, demographic parity and the TPR gap **overshoot below 1**, meaning the correction has now reversed the disparity rather than closed it, at a steep accuracy cost (66.5% → 56.8%, not much better than a coin flip).</span>
+<span id="cb16-1040"><a href="#cb16-1040" aria-hidden="true" tabindex="-1"></a>**Predictive rate parity gets monotonically *worse* as the correction gets stronger**, moving from 1.15 (barely violated) to 1.73 (badly violated) as `theta` increases from 0 to 0.20. Pushing demographic parity and the TPR gap toward 1 does not leave the precision gap alone. It widens it. Past `theta ≈ 0.10`, demographic parity and the TPR gap **overshoot below 1**, meaning the correction has now reversed the disparity rather than closed it, at a steep accuracy cost (66.5% → 56.8%, not much better than a coin flip).</span>
 <span id="cb16-1041"><a href="#cb16-1041" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1042"><a href="#cb16-1042" aria-hidden="true" tabindex="-1"></a>This is the Chapter 2 impossibility result, demonstrated as a dial rather than a single before/after snapshot. There is no <span class="in">`theta`</span> that satisfies all three checks at once, because none exists while the two groups' base recidivism rates differ. Post-processing lets you choose *where on this curve* to sit. It does not let you escape the curve.</span>
 <span id="cb16-1043"><a href="#cb16-1043" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -3203,8 +3203,8 @@ Xin, Xi, and Fei Huang. 2024. <span>“Antidiscrimination Insurance Pricing: Reg
 <span id="cb16-1047"><a href="#cb16-1047" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All four anti-discrimination model designs can be implemented on real insurance data with modest accuracy loss, and the same workflow (fix criterion → choose stage → fit → measure trade-off → inspect redistribution) transfers to other domains, including binary classification (COMPAS, above).</span>
 <span id="cb16-1048"><a href="#cb16-1048" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The choice of model should **follow from the regulatory criterion** chosen in Chapter 2.</span>
 <span id="cb16-1049"><a href="#cb16-1049" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MDP produces the strongest group fairness but the largest outcome redistribution. MCDP is more targeted.</span>
-<span id="cb16-1050"><a href="#cb16-1050" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Unawareness (MU) is rarely sufficient on its own. The COMPAS case study shows this holding even in a binary classification setting entirely outside insurance.</span>
-<span id="cb16-1051"><a href="#cb16-1051" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Post-processing can move a classifier toward any one group fairness check, but not all three at once. Pushing the TPR gap and demographic parity toward parity actively worsened predictive rate parity in the COMPAS example. Picking a correction method is inseparable from picking a criterion in Chapter 2's Step 1.</span>
+<span id="cb16-1050"><a href="#cb16-1050" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Unawareness (MU) is rarely sufficient on its own. The COMPAS case study confirms this in a binary classification setting outside insurance.</span>
+<span id="cb16-1051"><a href="#cb16-1051" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Post-processing can move a classifier toward any one group fairness check, but not all three at once. Pushing the TPR gap and demographic parity toward parity worsened predictive rate parity in the COMPAS example. Picking a correction method is inseparable from picking a criterion in Chapter 2's Step 1.</span>
 <span id="cb16-1052"><a href="#cb16-1052" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-1053"><a href="#cb16-1053" aria-hidden="true" tabindex="-1"></a><span class="fu"># Recommended reading</span></span>
 <span id="cb16-1054"><a href="#cb16-1054" aria-hidden="true" tabindex="-1"></a></span>

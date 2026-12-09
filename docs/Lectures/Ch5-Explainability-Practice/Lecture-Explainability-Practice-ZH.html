@@ -1442,7 +1442,7 @@ Age range: 18 to 75</code></pre>
 <div class="callout-body-container callout-body">
 <p>不同的特征重要性度量回答不同的问题,因此可能对预测变量重要性给出大相径庭的排序。</p>
 <p>内置树重要性度量描述的是变量在已拟合模型中是如何被使用的,而置换重要性度量的是当某变量所含信息被打乱时预测性能的恶化程度。</p>
-<p>因此,同时考察多种重要性度量、而非仅依赖单一排序,往往是有益的。</p>
+<p>同时考察多种重要性度量,通常比依赖单一排序更可靠。</p>
 </div>
 </div>
 </section>
@@ -1995,7 +1995,7 @@ ICE_i(x_j).
 </div>
 </div>
 <p>分组 SHAP 重要性图表明,<strong>Bonus</strong>、<strong>Age</strong> 和 <strong>Density</strong> 是 Tweedie 模型中最具影响力的定价变量,其后是 <strong>Group1</strong> 以及若干人口统计与车辆特征变量。</p>
-<p>这一排序与前文所述的置换重要性分析大体一致,但两者来自不同的模型。置换重要性是在频率模型上计算的,而这里的 SHAP 分析使用的是 Tweedie 模型,因此这种一致只具有提示意义,并不是同口径的核对。本章末尾的稳定性一节,在同一个频率模型上比较了这两种方法。综合来看,这些结果提示这些变量不仅对预测性能贡献显著,对单次预测也有较大影响。</p>
+<p>这一排序与前文所述的置换重要性分析大体一致,但两者来自不同的模型。置换重要性是在频率模型上计算的,而这里的 SHAP 分析使用的是 Tweedie 模型,因此这种一致只具有提示意义,并不是同口径的核对。本章末尾的稳定性一节,在同一个频率模型上比较了这两种方法。这些结果提示这些变量不仅对预测性能贡献显著,对单次预测也有较大影响。</p>
 <p><strong>Bonus</strong> 和 <strong>Age</strong> 相对较高的重要性,与 PDP 和 ALE 分析的结果相符,后者显示这些变量与预测纯保费之间存在强烈的非线性关系。</p>
 <div id="cell-shap-beeswarm" class="cell" data-execution_count="20">
 <details class="code-fold">
@@ -4607,7 +4607,7 @@ Slack, Dylan, Sophie Hilgard, Emily Jia, Sameer Singh, 和 Himabindu Lakkaraju. 
 <span id="cb32-930"><a href="#cb32-930" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-931"><a href="#cb32-931" aria-hidden="true" tabindex="-1"></a>内置树重要性度量描述的是变量在已拟合模型中是如何被使用的,而置换重要性度量的是当某变量所含信息被打乱时预测性能的恶化程度。</span>
 <span id="cb32-932"><a href="#cb32-932" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-933"><a href="#cb32-933" aria-hidden="true" tabindex="-1"></a>因此,同时考察多种重要性度量、而非仅依赖单一排序,往往是有益的。</span>
+<span id="cb32-933"><a href="#cb32-933" aria-hidden="true" tabindex="-1"></a>同时考察多种重要性度量,通常比依赖单一排序更可靠。</span>
 <span id="cb32-934"><a href="#cb32-934" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-935"><a href="#cb32-935" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb32-936"><a href="#cb32-936" aria-hidden="true" tabindex="-1"></a></span>
@@ -5150,7 +5150,7 @@ Slack, Dylan, Sophie Hilgard, Emily Jia, Sameer Singh, 和 Himabindu Lakkaraju. 
 <span id="cb32-1481"><a href="#cb32-1481" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-1482"><a href="#cb32-1482" aria-hidden="true" tabindex="-1"></a>分组 SHAP 重要性图表明,**Bonus**、**Age** 和 **Density** 是 Tweedie 模型中最具影响力的定价变量,其后是 **Group1** 以及若干人口统计与车辆特征变量。</span>
 <span id="cb32-1483"><a href="#cb32-1483" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-1484"><a href="#cb32-1484" aria-hidden="true" tabindex="-1"></a>这一排序与前文所述的置换重要性分析大体一致,但两者来自不同的模型。置换重要性是在频率模型上计算的,而这里的 SHAP 分析使用的是 Tweedie 模型,因此这种一致只具有提示意义,并不是同口径的核对。本章末尾的稳定性一节,在同一个频率模型上比较了这两种方法。综合来看,这些结果提示这些变量不仅对预测性能贡献显著,对单次预测也有较大影响。</span>
+<span id="cb32-1484"><a href="#cb32-1484" aria-hidden="true" tabindex="-1"></a>这一排序与前文所述的置换重要性分析大体一致,但两者来自不同的模型。置换重要性是在频率模型上计算的,而这里的 SHAP 分析使用的是 Tweedie 模型,因此这种一致只具有提示意义,并不是同口径的核对。本章末尾的稳定性一节,在同一个频率模型上比较了这两种方法。这些结果提示这些变量不仅对预测性能贡献显著,对单次预测也有较大影响。</span>
 <span id="cb32-1485"><a href="#cb32-1485" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-1486"><a href="#cb32-1486" aria-hidden="true" tabindex="-1"></a>**Bonus** 和 **Age** 相对较高的重要性,与 PDP 和 ALE 分析的结果相符,后者显示这些变量与预测纯保费之间存在强烈的非线性关系。</span>
 <span id="cb32-1487"><a href="#cb32-1487" aria-hidden="true" tabindex="-1"></a></span>
