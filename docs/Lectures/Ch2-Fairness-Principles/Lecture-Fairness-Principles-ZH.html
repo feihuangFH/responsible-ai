@@ -327,7 +327,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>一位定价精算师被要求判断一个拟议的车险模型是否”公平”,法律团队需要书面答复。她首先应该提出的问题是:按哪种准则公平?本章阐明了主要准则是什么、各自的适用情形,以及在它们之间做出选择是一项实质性的技术决策,而非流于形式。</p>
+<p>一位定价精算师被要求判断一个拟议的车险模型是否”公平”,法律团队需要书面答复。她首先应该提出的问题是:按哪种准则公平?本章阐明了主要准则是什么、各自的适用情形,以及在它们之间做出选择需要兼具技术判断与实质性的价值承诺。</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="从业者摘要">
@@ -496,7 +496,7 @@ window.Quarto = {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="img/fairness-taxonomy-diagram-ZH.svg" class="img-fluid figure-img" style="width:90.0%"></p>
-<figcaption>本章所使用的公平性准则分类体系:个体公平性(FTU、有意识公平、CPV)与群体公平性(DP、CDP、分离性、充分性)。</figcaption>
+<figcaption>本章所使用的公平性准则分类体系:个体公平性(FTU、有意识公平、CPV)与群体公平性(DP、CDP、分离性、充分性)。改编自 <span class="citation" data-cites="krafcheck2026fairnessmetrics">Krafcheck 等 (<a href="#ref-krafcheck2026fairnessmetrics" role="doc-biblioref">2026年</a>)</span>。这是最广泛使用的准则的精选集,并非穷举性分类。</figcaption>
 </figure>
 </div>
 <div class="case-study callout callout-style-default callout-note callout-titled" title="应用示例:人寿保险定价适用哪一项公平性准则?">
@@ -668,6 +668,8 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<p><strong>多校准性(Multicalibration)</strong> <span class="citation" data-cites="denuit2026multicalibration">(<a href="#ref-denuit2026multicalibration" role="doc-biblioref"><strong>denuit2026multicalibration?</strong></a>)</span> 是充分性的强化版本:它要求校准不仅在整体上成立,还需在一个指定集合中的每一个子群体内成立——包括相互重叠的子群体——而不仅仅针对预先设定的受保护群体。它并不能解决分离性与充分性之间的不相容问题,而是对充分性一侧提出了更高的要求。</p>
+<p>以上准则代表了最广泛使用且具有法律相关性的形式化表述,并非穷举性列举。公平性文献中还包含许多其他准则,例如机会均等(分离性的变体,仅关注真阳性率)、预测均等、待遇平等以及反事实公平性。<span class="citation" data-cites="mehrabi2021survey">Mehrabi 等 (<a href="#ref-mehrabi2021survey" role="doc-biblioref">2021年</a>)</span> 梳理了二十余种不同的准则,<span class="citation" data-cites="verma2018fairness">(<a href="#ref-verma2018fairness" role="doc-biblioref"><strong>verma2018fairness?</strong></a>)</span> 提供了简明的定义综述。选择采用哪项准则需要兼具技术判断与实质性的价值承诺,上表旨在为这一选择提供参考依据,而非直接给出答案。适合的准则取决于所在的司法辖区与业务线:某一市场的监管机构所认可的准则,在另一市场未必适用;而合法定价因子的范围(以及由此允许的差异程度)在强制性车险、人寿、健康与商业险种之间也各有不同。</p>
 <div class="callout callout-style-default callout-note callout-titled" title="分离性与充分性">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1081,7 +1083,7 @@ window.Quarto = {
 </section>
 <section id="公平性准确性权衡取舍" class="level3">
 <h3 class="anchored" data-anchor-id="公平性准确性权衡取舍">公平性—准确性权衡取舍</h3>
-<p>一个常见的担忧是,公平性约束会大幅降低模型的准确性。</p>
+<p>一个常见的担忧是,公平性约束会大幅降低模型的准确性。关于这一代价的大小,并不存在普遍性的理论结论——它取决于数据、模型类别、所选准则以及约束的严格程度。以下证据均为实证结果。</p>
 <p><span class="citation" data-cites="xin2024antidiscrimination">Xin 和 Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024年</a>)</span> 基于法国车险的案例研究证据:</p>
 <ul>
 <li>MCDP 与 MC 所实现的<strong>赔付率</strong>(保费收入中用于赔付理赔的比例)与不受约束的 M0 <strong>接近</strong></li>
@@ -1096,7 +1098,7 @@ window.Quarto = {
 </figure>
 </div>
 <p>M0 直接使用受保护属性,是图中最准确的模型,但也是偏离五分之四容忍区间最远的模型。MDP 和 MCDP 将差异性影响比率拉回接近1的水平,而 RMSE 的上升幅度很小。MCDP 与 MC 则将该比率略微压低至1以下,即便如此,相较于 M0 而言,准确性上的代价依然很小。在这一特定数据集上,MU(无意识公平)恰好落在五分之四容忍区间之内。这是该数据集特定代理变量结构所带来的特征,而非一种普遍性的保证。这正是本章前文将 FTU 视为必要但不充分条件的原因所在。</p>
-<p>这种模式(以有限的准确性代价换取显著的公平性提升)在其他领域中也反复出现。<span class="citation" data-cites="rodolfa2021negligible">Rodolfa 等 (<a href="#ref-rodolfa2021negligible" role="doc-biblioref">2021年</a>)</span> 在教育、心理健康、刑事司法和住房安全等领域中都发现了这一点,<span class="citation" data-cites="hardt2016equality">Hardt 等 (<a href="#ref-hardt2016equality" role="doc-biblioref">2016年</a>)</span> 在信用评分中也发现了类似的模式。<span class="citation" data-cites="mehrabi2021survey">Mehrabi 等 (<a href="#ref-mehrabi2021survey" role="doc-biblioref">2021年</a>)</span> 对更广泛的证据进行了综述。公平性的代价比通常设想的要小,但并非为零,严格的人口统计学均等性会带来更大程度上、相当于结果层面逆向选择的风险敞口。这是一项<strong>商业决策</strong>,但它是可以被量化的。</p>
+<p>这种模式(以有限的准确性代价换取显著的公平性提升)在其他数据集和领域中也反复出现。<span class="citation" data-cites="rodolfa2021negligible">Rodolfa 等 (<a href="#ref-rodolfa2021negligible" role="doc-biblioref">2021年</a>)</span> 在教育、心理健康、刑事司法和住房安全等领域中都发现了这一点,<span class="citation" data-cites="hardt2016equality">Hardt 等 (<a href="#ref-hardt2016equality" role="doc-biblioref">2016年</a>)</span> 在信用评分中也发现了类似的模式。<span class="citation" data-cites="mehrabi2021survey">Mehrabi 等 (<a href="#ref-mehrabi2021survey" role="doc-biblioref">2021年</a>)</span> 对更广泛的证据进行了综述。这些均属实证规律,而非理论保证:在不同的数据集上,或在更严格的公平性目标下,准确性代价可能更大。但作为一个普遍的实证发现,该代价往往比通常设想的要小。这一代价并非为零,严格的人口统计学均等性会带来更大程度上、相当于结果层面逆向选择的风险敞口。为多少准确性换取多少公平性,是一项<strong>商业决策</strong>,但它是可以被量化的。</p>
 </section>
 </section>
 <section id="第三步与第四步选读概览" class="level2">
