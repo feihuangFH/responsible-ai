@@ -227,6 +227,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
   <li><a href="#a-rapidly-changing-regulatory-environment" id="toc-a-rapidly-changing-regulatory-environment" class="nav-link" data-scroll-target="#a-rapidly-changing-regulatory-environment">A rapidly changing regulatory environment</a></li>
   <li><a href="#united-states-sector-by-sector-leadership" id="toc-united-states-sector-by-sector-leadership" class="nav-link" data-scroll-target="#united-states-sector-by-sector-leadership">United States: sector-by-sector leadership</a></li>
   <li><a href="#european-union-horizontal-ai-regulation" id="toc-european-union-horizontal-ai-regulation" class="nav-link" data-scroll-target="#european-union-horizontal-ai-regulation">European Union: horizontal AI regulation</a></li>
+  <li><a href="#united-kingdom-sector-led-regulation-under-existing-law" id="toc-united-kingdom-sector-led-regulation-under-existing-law" class="nav-link" data-scroll-target="#united-kingdom-sector-led-regulation-under-existing-law">United Kingdom: sector-led regulation under existing law</a></li>
   <li><a href="#australia-principles-based-multi-regulator-approach" id="toc-australia-principles-based-multi-regulator-approach" class="nav-link" data-scroll-target="#australia-principles-based-multi-regulator-approach">Australia: principles-based, multi-regulator approach</a></li>
   <li><a href="#australia-whats-coming" id="toc-australia-whats-coming" class="nav-link" data-scroll-target="#australia-whats-coming">Australia: what’s coming</a></li>
   <li><a href="#china-binding-sector-specific-rules" id="toc-china-binding-sector-specific-rules" class="nav-link" data-scroll-target="#china-binding-sector-specific-rules">China: binding sector-specific rules</a></li>
@@ -671,6 +672,16 @@ Note
 <p>Life and health insurance risk assessment and pricing is one Annex III category among several. This specific category does not extend to other insurance lines, such as the motor insurance examples used throughout this course, though a motor insurer’s AI system could still fall under Annex III’s creditworthiness or other categories depending on what it does. The Act treats the categories it does cover as structurally similar to employment and credit decisions.</p>
 <p><strong>GDPR (2018)</strong> <span class="citation" data-cites="gdpr2016regulation">(<a href="#ref-gdpr2016regulation" role="doc-biblioref">Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation) 2016</a>)</span>, the EU’s general data protection framework, predates the AI Act by six years and remains the more consequential instrument for most organisations in practice. Article 22 gives individuals a qualified right not to be subject to certain solely automated decisions, and Articles 13-15 separately require organisations to explain the logic behind automated processing. The AI Act applies on top of these existing GDPR obligations, not instead of them. Chapter 6 covers GDPR’s full six-principle framework and its automated-decision-making provisions in depth.</p>
 </section>
+<section id="united-kingdom-sector-led-regulation-under-existing-law" class="level3">
+<h3 class="anchored" data-anchor-id="united-kingdom-sector-led-regulation-under-existing-law">United Kingdom: sector-led regulation under existing law</h3>
+<p>The UK has not passed a standalone AI Act. Its 2023 AI White Paper set out a pro-innovation, principles-based approach in which existing sector regulators apply their own frameworks to AI systems rather than a new cross-sector law <span class="citation" data-cites="dsit2023aiwhitepaper">(<a href="#ref-dsit2023aiwhitepaper" role="doc-biblioref">Department for Science, Innovation and Technology 2023</a>)</span>. This approach means UK-regulated firms face obligations under several bodies of law simultaneously.</p>
+<p><strong>Equality Act 2010</strong> <span class="citation" data-cites="uk_equality_act_2010">(<a href="#ref-uk_equality_act_2010" role="doc-biblioref">Equality Act 2010 2010</a>)</span> The Equality Act prohibits direct and indirect discrimination on nine protected characteristics, including age, disability, race, religion, sex, and sexual orientation. Indirect discrimination occurs where a provision, criterion, or practice puts persons sharing a protected characteristic at a particular disadvantage compared to others, even if that practice is facially neutral. This is the UK analogue of disparate-impact rules in US law, and it applies to algorithmic decisions in insurance, lending, employment, and other regulated services.</p>
+<p><strong>FCA General Insurance Pricing Practices (PS21/5, 2021)</strong> <span class="citation" data-cites="fca_ps21_5_2021">(<a href="#ref-fca_ps21_5_2021" role="doc-biblioref">Financial Conduct Authority 2021</a>)</span> The FCA banned the practice of charging renewing home and motor insurance customers more than equivalent new customers. This so-called price-walking practice had allowed insurers to use a customer’s own loyalty and switching behaviour as a proxy for willingness to pay, producing systematic price differences that were not grounded in risk. The rule, in force from January 2022, is a direct proxy-discrimination intervention: it removes the effect of a non-risk variable (renewal tenure) from pricing.</p>
+<p><strong>FCA Consumer Duty (PS22/9, 2022)</strong> <span class="citation" data-cites="fca_ps22_9_2022">(<a href="#ref-fca_ps22_9_2022" role="doc-biblioref">Financial Conduct Authority 2022</a>)</span> The Consumer Duty requires FCA-regulated firms to deliver good outcomes for retail customers across four dimensions: products and services must be fit for purpose, pricing must represent fair value, communications must support consumer understanding, and support must be accessible and effective. For AI-driven pricing and underwriting, the fair-value and consumer-understanding dimensions are most directly relevant. Firms must be able to show, on request, how their AI models contribute to or undermine these outcomes.</p>
+<p><strong>UK GDPR and Data Protection Act 2018</strong> <span class="citation" data-cites="uk_gdpr_2018">(<a href="#ref-uk_gdpr_2018" role="doc-biblioref">UK General Data Protection Regulation and Data Protection Act 2018 2018</a>)</span> Post-Brexit, the UK retained the EU GDPR’s structure through the Data Protection Act 2018, which incorporates a UK-specific version of the regulation. The substantive rights are closely aligned with the EU GDPR: Article 22 of the UK GDPR gives individuals a qualified right not to be subject to solely automated decisions with significant effects, and Articles 13-15 require organisations to give meaningful information about the logic of automated processing. The key practical difference is that the UK GDPR is administered by the ICO rather than EU supervisory authorities. Chapter 6 covers both instruments.</p>
+<p><strong>ICO Guidance on Explaining Decisions Made with AI (2023)</strong> <span class="citation" data-cites="ico_ai_guidance_2023">(<a href="#ref-ico_ai_guidance_2023" role="doc-biblioref">Information Commissioner’s Office 2023</a>)</span> The Information Commissioner’s Office, jointly with The Alan Turing Institute, published detailed guidance on how organisations should explain AI-driven decisions under the UK GDPR. It covers the standard of explanation required at different stages (at collection, on request, and when a decision is made), and addresses the specific challenges of explaining complex model outputs to lay audiences.</p>
+<p><strong>PRA/FCA Model Risk Management Principles (SS1/23, 2023)</strong> <span class="citation" data-cites="pra_fca_ss1_23_2023">(<a href="#ref-pra_fca_ss1_23_2023" role="doc-biblioref">Prudential Regulation Authority and Financial Conduct Authority 2023</a>)</span> The Prudential Regulation Authority set out model risk management principles covering model identification and documentation, governance and ownership, validation, and ongoing monitoring. Developed for banks, the principles are relevant to any institution using models in consequential decisions, and the FCA’s expectations for other regulated firms are aligned. Chapter 4 covers model validation and documentation in depth.</p>
+</section>
 <section id="australia-principles-based-multi-regulator-approach" class="level3">
 <h3 class="anchored" data-anchor-id="australia-principles-based-multi-regulator-approach">Australia: principles-based, multi-regulator approach</h3>
 <p>Australia has no standalone AI Act. Instead, existing sector laws apply to AI, enforced by several regulators in parallel. The absence of a new AI law does not mean an absence of accountability. This stands in contrast to the EU’s single, horizontal standalone Act, even though enforcement of that Act itself involves multiple national competent authorities and EU-level bodies rather than one single regulator. One such regulator, the Australian Securities and Investments Commission (ASIC), illustrates what happens when governance fails.</p>
@@ -986,14 +997,26 @@ Cyberspace Administration of China and Ministry of Industry and Information Tech
 <div id="ref-dastin2018amazon" class="csl-entry" role="listitem">
 Dastin, Jeffrey. 2018. <em>Amazon Scraps Secret AI Recruiting Tool That Showed Bias Against Women</em>. Reuters. <a href="https://www.reuters.com/article/us-amazon-com-jobs-automation-insight/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-idUSKCN1MK08G">https://www.reuters.com/article/us-amazon-com-jobs-automation-insight/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-idUSKCN1MK08G</a>.
 </div>
+<div id="ref-dsit2023aiwhitepaper" class="csl-entry" role="listitem">
+Department for Science, Innovation and Technology. 2023. <em>A Pro-Innovation Approach to AI Regulation</em>. <a href="https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach">https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach</a>.
+</div>
 <div id="ref-australia_national_ai_plan_2025" class="csl-entry" role="listitem">
 Department of Industry, Science and Resources (Australia). 2025. <span>“National AI Plan.”</span> <a href="https://www.industry.gov.au/publications/national-ai-plan/introduction">https://www.industry.gov.au/publications/national-ai-plan/introduction</a>.
+</div>
+<div id="ref-uk_equality_act_2010" class="csl-entry" role="listitem">
+Equality Act 2010 (2010). <a href="https://www.legislation.gov.uk/ukpga/2010/15">https://www.legislation.gov.uk/ukpga/2010/15</a>.
 </div>
 <div id="ref-euaiact2024" class="csl-entry" role="listitem">
 European Parliament and Council of the European Union. 2024. <em>Regulation (EU) 2024/1689 Laying down Harmonised Rules on Artificial Intelligence (Artificial Intelligence Act)</em>. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng</a>.
 </div>
 <div id="ref-ftc2019facebook" class="csl-entry" role="listitem">
 Federal Trade Commission. 2019. <span>“FTC Imposes $5 Billion Penalty and Sweeping New Privacy Restrictions on Facebook.”</span> <a href="https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook">https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook</a>.
+</div>
+<div id="ref-fca_ps21_5_2021" class="csl-entry" role="listitem">
+Financial Conduct Authority. 2021. <em>General Insurance Pricing Practices: Final Rules (PS21/5)</em>. <a href="https://www.fca.org.uk/publications/policy-statements/ps21-5-general-insurance-pricing-practices">https://www.fca.org.uk/publications/policy-statements/ps21-5-general-insurance-pricing-practices</a>.
+</div>
+<div id="ref-fca_ps22_9_2022" class="csl-entry" role="listitem">
+Financial Conduct Authority. 2022. <em>A New Consumer Duty (PS22/9)</em>. <a href="https://www.fca.org.uk/publications/policy-statements/ps22-9-new-consumer-duty">https://www.fca.org.uk/publications/policy-statements/ps22-9-new-consumer-duty</a>.
 </div>
 <div id="ref-sc2026legislativeplan" class="csl-entry" role="listitem">
 General Office of the State Council of the People’s Republic of China. 2026. <em>State Council 2026 Legislative Work Plan (国务院2026年度立法工作计划)</em>. <a href="https://www.news.cn/20260511/64fb4f5178b042e6aa16bf55932f038e/c.html">https://www.news.cn/20260511/64fb4f5178b042e6aa16bf55932f038e/c.html</a>.
@@ -1006,6 +1029,9 @@ Huang, Fei. 2026. <span>“Insurers Have a Lot of Data about Us. Where Do They G
 </div>
 <div id="ref-illinois_ai_video_interview_act" class="csl-entry" role="listitem">
 Illinois General Assembly. 2019. <em>Artificial Intelligence Video Interview Act (820 ILCS 42)</em>. <a href="https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&amp;ChapterID=68&amp;Print=True">https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&amp;ChapterID=68&amp;Print=True</a>.
+</div>
+<div id="ref-ico_ai_guidance_2023" class="csl-entry" role="listitem">
+Information Commissioner’s Office. 2023. <em>Explaining Decisions Made with AI</em>. <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-ai/">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-ai/</a>.
 </div>
 <div id="ref-kiviat2019moral" class="csl-entry" role="listitem">
 Kiviat, Barbara. 2019. <span>“The Moral Limits of Predictive Practices: The Case of Credit-Based Insurance Scores.”</span> <em>American Sociological Review</em> 84 (6): 1134–58. <a href="https://doi.org/10.1177/0003122419884917">https://doi.org/10.1177/0003122419884917</a>.
@@ -1058,8 +1084,14 @@ Personal Data Protection Commission Singapore and Infocomm Media Development Aut
 <div id="ref-pola2024act" class="csl-entry" role="listitem">
 Privacy and Other Legislation Amendment Act 2024 (Cth) (2024).
 </div>
+<div id="ref-pra_fca_ss1_23_2023" class="csl-entry" role="listitem">
+Prudential Regulation Authority, and Financial Conduct Authority. 2023. <em>Model Risk Management Principles for Banks (SS1/23)</em>. <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks">https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks</a>.
+</div>
 <div id="ref-gdpr2016regulation" class="csl-entry" role="listitem">
 Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation) (2016).
+</div>
+<div id="ref-uk_gdpr_2018" class="csl-entry" role="listitem">
+UK General Data Protection Regulation and Data Protection Act 2018 (2018). <a href="https://www.legislation.gov.uk/ukpga/2018/12">https://www.legislation.gov.uk/ukpga/2018/12</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <div id="lang-toggle-container"></div>
