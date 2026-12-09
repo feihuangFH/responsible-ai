@@ -574,7 +574,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="预处理">预处理</h2>
 <section id="使用差异性影响消除器去偏" class="level3">
 <h3 class="anchored" data-anchor-id="使用差异性影响消除器去偏">使用差异性影响消除器去偏</h3>
-<p>对于 MDP(模型3)和 MCDP(模型4),我们使用 <code>fairmodels</code> R 包中实现的<strong>差异性影响消除器</strong> <span class="citation" data-cites="feldman2015certifying">(<a href="#ref-feldman2015certifying" role="doc-biblioref">Feldman 等 2015年</a>)</span> 对预测变量进行预处理。</p>
+<p>对于 MDP(模型3)和 MCDP(模型4),我们使用 <code>fairmodels</code> R 包中实现的<strong>差异性影响消除器</strong> <span class="citation" data-cites="feldman2015certifying">(<a href="#ref-feldman2015certifying" role="doc-biblioref">Feldman 等 2015年</a>)</span> 对预测变量进行预处理。其他处理中方法的替代方案包括:DPTree 和 DPForest <span class="citation" data-cites="simon2026dptree">(<a href="#ref-simon2026dptree" role="doc-biblioref">Simon 等 2026年</a>)</span>,一类从构造上满足人口统计学均等性的基于树的方法;以及 <span class="citation" data-cites="boonen2026fairness">Boonen 等 (<a href="#ref-boonen2026fairness" role="doc-biblioref">2026年</a>)</span> 提出的多目标优化框架,直接在准确性与公平性之间进行权衡。</p>
 <p>该消除器调整连续变量的分布,使其不再依赖于受保护属性(性别),同时保留总体分布形态。</p>
 <ul>
 <li><strong>MDP</strong>:应用于所有选定的预测变量(年龄、无赔款折扣等级、价值、密度、GroupOne、InsuranceScore)</li>
@@ -1601,6 +1601,11 @@ window.Quarto = {
 <li><span class="citation" data-cites="angwin2016machine">Angwin 等 (<a href="#ref-angwin2016machine" role="doc-biblioref">2016年</a>)</span>,上文二元分类案例研究背后的原始 COMPAS 调查报道</li>
 <li><span class="citation" data-cites="kozodoi2021fairness">Kozodoi 和 V. Varga (<a href="#ref-kozodoi2021fairness" role="doc-biblioref">2021年</a>)</span>,用于计算人口统计学均等性、均衡赔率与预测率均等性的 <code>fairness</code> R 包</li>
 <li><span class="citation" data-cites="kamiran2012decision">Kamiran 等 (<a href="#ref-kamiran2012decision" role="doc-biblioref">2012年</a>)</span>,<code>roc_pivot()</code> 背后的拒绝选项后处理方法</li>
+<li><span class="citation" data-cites="simon2026dptree">Simon 等 (<a href="#ref-simon2026dptree" role="doc-biblioref">2026年</a>)</span>,DPTree 和 DPForest:从构造上满足人口统计学均等性的处理中树模型方法</li>
+<li><span class="citation" data-cites="boonen2026fairness">Boonen 等 (<a href="#ref-boonen2026fairness" role="doc-biblioref">2026年</a>)</span>,公平保险定价的多目标优化方法</li>
+<li><span class="citation" data-cites="denuit2026multicalibration">Denuit 等 (<a href="#ref-denuit2026multicalibration" role="doc-biblioref">2026年</a>)</span>,多校准性作为非寿险定价中同时实现均衡与公平性的路径</li>
+<li><span class="citation" data-cites="israni2026dual">Israni 等 (<a href="#ref-israni2026dual" role="doc-biblioref">2026年</a>)</span>,非寿险机器学习模型性能与公平性的双维评估框架</li>
+<li><span class="citation" data-cites="cote2026statistical">Côté 等 (<a href="#ref-cote2026statistical" role="doc-biblioref">2026年</a>)</span>,保险定价公平性统计方法综述(<em>Annual Review of Statistics and Its Application</em>)</li>
 </ul>
 
 
@@ -1615,6 +1620,15 @@ Angwin, Julia, Jeff Larson, Surya Mattu, 和 Lauren Kirchner. 2016年. <span>《
 <div id="ref-barocas2023fairml" class="csl-entry" role="listitem">
 Barocas, Solon, Moritz Hardt, 和 Arvind Narayanan. 2023年. <em>Fairness and Machine Learning: Limitations and Opportunities</em>. MIT Press. <a href="https://fairmlbook.org">https://fairmlbook.org</a>.
 </div>
+<div id="ref-boonen2026fairness" class="csl-entry" role="listitem">
+Boonen, Tim J., Xinyue Fan, 和 Zixiao Quan. 2026年. <span>《Fairness-aware insurance pricing: <span>A</span> multi-objective optimization approach》</span>. <em>Journal of Risk and Insurance</em>, 网络首发. <a href="https://doi.org/10.1111/jori.70078">https://doi.org/10.1111/jori.70078</a>.
+</div>
+<div id="ref-cote2026statistical" class="csl-entry" role="listitem">
+Côté, Olivier, Marie-Pier Côté, 和 Arthur Charpentier. 2026年. <span>《A Statistical Perspective on Fairness in Insurance Pricing》</span>. <em>Annual Review of Statistics and Its Application</em>, 网络首发. <a href="https://doi.org/10.1146/annurev-statistics-042925-075327">https://doi.org/10.1146/annurev-statistics-042925-075327</a>.
+</div>
+<div id="ref-denuit2026multicalibration" class="csl-entry" role="listitem">
+Denuit, Michel, Marie Michaelides, 和 Julien Trufin. 2026年. <span>《Balance and Fairness Through Multicalibration in Nonlife Insurance Pricing》</span>. <em>North American Actuarial Journal</em>, 网络首发. <a href="https://doi.org/10.1080/10920277.2026.2738569">https://doi.org/10.1080/10920277.2026.2738569</a>.
+</div>
 <div id="ref-dutang2020package" class="csl-entry" role="listitem">
 Dutang, Christophe, Arthur Charpentier, 和 Maintainer Christophe Dutang. 2020年. <span>《Package ’casdatasets’》</span>. <em>url: https://www.openml.org/search</em> 5 (6): 8.
 </div>
@@ -1623,6 +1637,9 @@ Feldman, Michael, Sorelle A Friedler, John Moeller, Carlos Scheidegger, 和 Sure
 </div>
 <div id="ref-huang2026fairpricingplaybook" class="csl-entry" role="listitem">
 Huang, Fei. 2026年. <em>The Fair Pricing Playbook: A practical framework for Responsible AI in algorithmic pricing</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.20879782">https://doi.org/10.5281/zenodo.20879782</a>.
+</div>
+<div id="ref-israni2026dual" class="csl-entry" role="listitem">
+Israni, Tarun, Linda Daly, John Condon, 和 Eric Wolsztynski. 2026年. <span>《Dual evaluation of performance and fairness from machine learning models for non-life insurance pricing》</span>. <em>British Actuarial Journal</em> 31: e5. <a href="https://doi.org/10.1017/S1357321725100317">https://doi.org/10.1017/S1357321725100317</a>.
 </div>
 <div id="ref-kamiran2012decision" class="csl-entry" role="listitem">
 Kamiran, Faisal, Asim Karim, 和 Xiangliang Zhang. 2012年. <span>《Decision theory for discrimination-aware classification》</span>. <em>2012 IEEE 12th International Conference on Data Mining</em>, 924～29.
@@ -1635,6 +1652,9 @@ Lindholm, Mathias, Ronald Richman, Andreas Tsanakas, 和 Mario V Wüthrich. 2022
 </div>
 <div id="ref-schelldorfer2019nesting" class="csl-entry" role="listitem">
 Schelldorfer, Jürg, 和 Mario V Wuthrich. 2019年. <span>《Nesting classical actuarial models into neural networks》</span>. <em>Available at SSRN 3320525</em>.
+</div>
+<div id="ref-simon2026dptree" class="csl-entry" role="listitem">
+Simon, Michaël, Michel Denuit, 和 Julien Trufin. 2026年. <span>《<span>DPTree</span> and <span>DPForest</span>: Tree-based methods fulfilling demographic parity》</span>. <em>Annals of Actuarial Science</em> 20 (1): 96～114. <a href="https://doi.org/10.1017/S1748499525100092">https://doi.org/10.1017/S1748499525100092</a>.
 </div>
 <div id="ref-xin2024antidiscrimination" class="csl-entry" role="listitem">
 Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: Regulations, fairness criteria, and models》</span>. <em>North American Actuarial Journal</em> 28 (2): 285～319.
@@ -2299,7 +2319,7 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-159"><a href="#cb16-159" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-160"><a href="#cb16-160" aria-hidden="true" tabindex="-1"></a><span class="fu">## 使用差异性影响消除器去偏</span></span>
 <span id="cb16-161"><a href="#cb16-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-162"><a href="#cb16-162" aria-hidden="true" tabindex="-1"></a>对于 MDP(模型3)和 MCDP(模型4),我们使用 <span class="in">`fairmodels`</span> R 包中实现的**差异性影响消除器** <span class="co">[</span><span class="ot">@feldman2015certifying</span><span class="co">]</span> 对预测变量进行预处理。</span>
+<span id="cb16-162"><a href="#cb16-162" aria-hidden="true" tabindex="-1"></a>对于 MDP(模型3)和 MCDP(模型4),我们使用 <span class="in">`fairmodels`</span> R 包中实现的**差异性影响消除器** <span class="co">[</span><span class="ot">@feldman2015certifying</span><span class="co">]</span> 对预测变量进行预处理。其他处理中方法的替代方案包括:DPTree 和 DPForest <span class="co">[</span><span class="ot">@simon2026dptree</span><span class="co">]</span>,一类从构造上满足人口统计学均等性的基于树的方法;以及 @boonen2026fairness 提出的多目标优化框架,直接在准确性与公平性之间进行权衡。</span>
 <span id="cb16-163"><a href="#cb16-163" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-164"><a href="#cb16-164" aria-hidden="true" tabindex="-1"></a>该消除器调整连续变量的分布,使其不再依赖于受保护属性(性别),同时保留总体分布形态。</span>
 <span id="cb16-165"><a href="#cb16-165" aria-hidden="true" tabindex="-1"></a></span>
@@ -3155,6 +3175,11 @@ Xin, Xi, 和 Fei Huang. 2024年. <span>《Antidiscrimination insurance pricing: 
 <span id="cb16-1041"><a href="#cb16-1041" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@angwin2016machine,上文二元分类案例研究背后的原始 COMPAS 调查报道</span>
 <span id="cb16-1042"><a href="#cb16-1042" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@kozodoi2021fairness,用于计算人口统计学均等性、均衡赔率与预测率均等性的 <span class="in">`fairness`</span> R 包</span>
 <span id="cb16-1043"><a href="#cb16-1043" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@kamiran2012decision,<span class="in">`roc_pivot()`</span> 背后的拒绝选项后处理方法</span>
+<span id="cb16-1044"><a href="#cb16-1044" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@simon2026dptree,DPTree 和 DPForest:从构造上满足人口统计学均等性的处理中树模型方法</span>
+<span id="cb16-1045"><a href="#cb16-1045" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@boonen2026fairness,公平保险定价的多目标优化方法</span>
+<span id="cb16-1046"><a href="#cb16-1046" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@denuit2026multicalibration,多校准性作为非寿险定价中同时实现均衡与公平性的路径</span>
+<span id="cb16-1047"><a href="#cb16-1047" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@israni2026dual,非寿险机器学习模型性能与公平性的双维评估框架</span>
+<span id="cb16-1048"><a href="#cb16-1048" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@cote2026statistical,保险定价公平性统计方法综述(*Annual Review of Statistics and Its Application*)</span>
 </code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

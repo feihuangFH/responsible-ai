@@ -447,7 +447,7 @@ window.Quarto = {
 <section id="数据准备" class="level3">
 <h3 class="anchored" data-anchor-id="数据准备">数据准备</h3>
 <p>以下代码加载所需的包,并准备本案例研究通篇所使用的保险定价数据。</p>
-<div id="load-packages" class="cell" data-execution_count="1">
+<div id="load-packages" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>展示包的导入</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path                                <span class="co"># 与操作系统无关地处理 CSV 文件路径</span></span>
@@ -467,7 +467,7 @@ window.Quarto = {
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> shap                  <span class="co"># 为拟合好的 XGBoost 模型计算 Shapley 值(TreeSHAP)解释</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="global-options" class="cell" data-execution_count="2">
+<div id="global-options" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>展示全局设置</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>DATA_PATH <span class="op">=</span> Path(<span class="st">"Case Study/pg15training.csv"</span>)</span>
@@ -484,7 +484,7 @@ window.Quarto = {
 </details>
 </div>
 <p>上述全局设置定义了本案例研究通篇所使用的随机种子和样本量。PDP、ALE、SHAP 和交互效应分析等若干种解释方法,都是在数据的子样本上计算的,以在保留主要解释结果的同时降低计算耗时。</p>
-<div id="load-prepare-data" class="cell" data-execution_count="3">
+<div id="load-prepare-data" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>展示数据准备代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_pg15training(path<span class="op">=</span>DATA_PATH):</span>
@@ -610,7 +610,7 @@ Age range: 18 to 75</code></pre>
 <section id="训练测试集划分" class="level4">
 <h4 class="anchored" data-anchor-id="训练测试集划分">训练—测试集划分</h4>
 <p>以下变量被用作预测变量:</p>
-<div id="define-predictors" class="cell" data-execution_count="4">
+<div id="define-predictors" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>展示预测变量列表</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [</span>
@@ -630,7 +630,7 @@ Age range: 18 to 75</code></pre>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="split-data" class="cell" data-execution_count="5">
+<div id="split-data" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>展示训练—测试集划分代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>train, test <span class="op">=</span> train_test_split(</span>
@@ -645,7 +645,7 @@ Age range: 18 to 75</code></pre>
 </section>
 <section id="设计矩阵" class="level4">
 <h4 class="anchored" data-anchor-id="设计矩阵">设计矩阵</h4>
-<div id="create-design-matrices" class="cell" data-execution_count="6">
+<div id="create-design-matrices" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>展示设计矩阵代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_design_matrix(data, features<span class="op">=</span>features):</span>
@@ -693,7 +693,7 @@ Age range: 18 to 75</code></pre>
 <p>随后使用适合各自目标变量的标准性能度量,评估这些方法的预测性能。</p>
 <section id="xgboost-模型训练" class="level3">
 <h3 class="anchored" data-anchor-id="xgboost-模型训练">XGBoost 模型训练</h3>
-<div id="fit-frequency-model" class="cell" data-execution_count="7">
+<div id="fit-frequency-model" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>展示频率模型拟合代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>freq_params <span class="op">=</span> {</span>
@@ -743,7 +743,7 @@ Age range: 18 to 75</code></pre>
 最佳测试分数： 0.37501327506782645</code></pre>
 </div>
 </div>
-<div id="fit-severity-model" class="cell" data-execution_count="8">
+<div id="fit-severity-model" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>展示严重程度模型拟合代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 严重程度只有对确实发生过理赔的保单才有意义。</span></span>
@@ -802,7 +802,7 @@ Age range: 18 to 75</code></pre>
 最佳测试分数： 7.550736795946297</code></pre>
 </div>
 </div>
-<div id="fit-tweedie-model" class="cell" data-execution_count="9">
+<div id="fit-tweedie-model" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>展示 Tweedie 模型拟合代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>tweedie_params <span class="op">=</span> {</span>
@@ -857,7 +857,7 @@ Age range: 18 to 75</code></pre>
 </section>
 <section id="评估模型预测" class="level3">
 <h3 class="anchored" data-anchor-id="评估模型预测">评估模型预测</h3>
-<div id="cell-evaluate-models" class="cell" data-execution_count="10">
+<div id="cell-evaluate-models" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>展示模型评估代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rmse(actual, predicted):</span>
@@ -955,7 +955,7 @@ Age range: 18 to 75</code></pre>
 </table>
 </div>
 </div>
-<div id="cell-severity-evaluation" class="cell" data-execution_count="11">
+<div id="cell-severity-evaluation" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>展示严重程度评估代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>severity_eval <span class="op">=</span> pd.DataFrame([</span>
@@ -1002,7 +1002,7 @@ Age range: 18 to 75</code></pre>
 </table>
 </div>
 </div>
-<div id="cell-premium-evaluation" class="cell" data-execution_count="12">
+<div id="cell-premium-evaluation" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>展示纯保费评估代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>premium_eval <span class="op">=</span> pd.DataFrame([</span>
@@ -1090,7 +1090,7 @@ Age range: 18 to 75</code></pre>
 </ul>
 <p>这些度量捕捉了特征使用情况的不同方面。例如,一个变量如果在树中被频繁使用,其权重可能较高;而一个变量即便使用频率较低,但只要一旦被选中就能带来较大改进,其增益也可能较高。</p>
 <p>在本案例研究中,我们基于<strong>增益</strong>展示特征重要性,因为相较于单纯统计某变量的使用次数,增益与模型拟合改进的关系更为直接。我们同时报告未分组重要性(基于编码后的模型特征)和分组重要性(将对应同一原始定价因子的哑变量汇总在一起)。</p>
-<div id="built-in-feature-importance" class="cell" data-execution_count="13">
+<div id="built-in-feature-importance" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>展示 XGBoost 特征重要性代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> group_feature_name(feature_name, original_features<span class="op">=</span>features):</span>
@@ -1224,7 +1224,7 @@ Age range: 18 to 75</code></pre>
 </ol>
 <p>如果打乱某个变量会导致预测性能出现更大幅度的恶化,则认为该变量更为重要。在本案例研究中,恶化程度通过理赔次数预测的泊松偏差增幅来衡量。</p>
 <p>置换重要性的优势在于易于解读,且适用于许多不同的模型类别。然而,它可能受到预测变量之间相关性的影响。如果两个变量包含相似的信息,打乱其中一个变量的影响可能有限,因为模型仍可以使用与之相关的另一个变量。</p>
-<div id="permutation-feature-importance" class="cell" data-execution_count="14">
+<div id="permutation-feature-importance" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>展示置换特征重要性代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> poisson_deviance(actual, predicted):</span>
@@ -1550,7 +1550,7 @@ ICE_i(x_j).
 </div>
 </div>
 <p>以下辅助函数编写用于支持频率模型、严重程度模型和 Tweedie 模型。在接下来的示例中,我们将它们应用于 XGBoost 频率模型,考察 <strong>Age</strong> 和 <strong>Bonus</strong> 的主效应。</p>
-<div id="pdp-ale-helper-functions" class="cell" data-execution_count="15">
+<div id="pdp-ale-helper-functions" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>展示 PDP 与 ALE 辅助函数</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prediction_for_effect_plot(model, data, reference_columns, model_type):</span>
@@ -1787,7 +1787,7 @@ ICE_i(x_j).
 <section id="精选变量的-pdp-与-ale" class="level3">
 <h3 class="anchored" data-anchor-id="精选变量的-pdp-与-ale">精选变量的 PDP 与 ALE</h3>
 <p>我们将 PDP 和 ALE 应用于 <strong>Age</strong> 和 <strong>Bonus</strong>,这两个定价因子在本案例研究中被反复使用。PDP 曲线展示了各变量在不同取值下的平均预测年化理赔频率,而 ALE 曲线则展示了各变量的局部变化如何导致对平均预测结果的偏离。</p>
-<div id="cell-pdp-ale-age" class="cell" data-execution_count="16">
+<div id="cell-pdp-ale-age" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>展示 Age 的 PDP 与 ALE 图</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>age_pdp, age_ale <span class="op">=</span> plot_pdp_ale(</span>
@@ -1814,7 +1814,7 @@ ICE_i(x_j).
 <p><strong>Age</strong> 的 PDP 与 ALE 结果,揭示出驾驶员年龄与预测理赔频率之间存在强烈的非线性关系。</p>
 <p>两种方法均表明,非常年轻的驾驶员对应着显著更高的预测理赔频率。预测风险在大约18至30岁之间急剧下降,此后趋于相对稳定。</p>
 <p>PDP 曲线和 ALE 曲线高度一致,提示所估计的年龄效应是稳健的,并未受到年龄与其他预测变量之间相关性的强烈影响。这一结果也与精算预期相符,即年轻驾驶员通常表现出更高的理赔频率。</p>
-<div id="cell-pdp-ale-bonus" class="cell" data-execution_count="17">
+<div id="cell-pdp-ale-bonus" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>展示 Bonus 的 PDP 与 ALE 图</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>bonus_pdp, bonus_ale <span class="op">=</span> plot_pdp_ale(</span>
@@ -1878,7 +1878,7 @@ ICE_i(x_j).
 <p>全局 SHAP 分析概括了各特征在测试集众多保单中对预测结果的贡献方式。以下代码首先针对一份测试观测值样本计算 SHAP 值,随后生成两幅全局摘要图。</p>
 <p>第一幅图将独热编码特征重新归组为原始定价变量,并依据其平均绝对 SHAP 值对其排序。这在思路上类似于特征重要性,但它基于的是每个变量对模型预测贡献的平均幅度。</p>
 <p>第二幅图是 SHAP 蜂群图。每个点代表一份保单和一个编码特征。横轴位置表示 SHAP 值。位于右侧的点提高模型输出,位于左侧的点则降低模型输出。颜色表示该特征的取值,使该图能够展示较大或较小的特征取值是否倾向于提高预测结果。</p>
-<div id="cell-shap-grouped-importance" class="cell" data-execution_count="18">
+<div id="cell-shap-grouped-importance" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>展示分组 SHAP 重要性代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 只保留最佳(提前停止时)那一轮迭代,因为原始的 tweedie_model 对象</span></span>
@@ -1997,7 +1997,7 @@ ICE_i(x_j).
 <p>分组 SHAP 重要性图表明,<strong>Bonus</strong>、<strong>Age</strong> 和 <strong>Density</strong> 是 Tweedie 模型中最具影响力的定价变量,其后是 <strong>Group1</strong> 以及若干人口统计与车辆特征变量。</p>
 <p>这一排序与前文所述的置换重要性分析大体一致,但两者来自不同的模型。置换重要性是在频率模型上计算的,而这里的 SHAP 分析使用的是 Tweedie 模型,因此这种一致只具有提示意义,并不是同口径的核对。本章末尾的稳定性一节,在同一个频率模型上比较了这两种方法。综合来看,这些结果提示这些变量不仅对预测性能贡献显著,对单次预测也有较大影响。</p>
 <p><strong>Bonus</strong> 和 <strong>Age</strong> 相对较高的重要性,与 PDP 和 ALE 分析的结果相符,后者显示这些变量与预测纯保费之间存在强烈的非线性关系。</p>
-<div id="cell-shap-beeswarm" class="cell" data-execution_count="19">
+<div id="cell-shap-beeswarm" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>展示 SHAP 蜂群图代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>shap.plots.beeswarm(</span>
@@ -2028,7 +2028,7 @@ ICE_i(x_j).
 <p>在这一示例中,我们选取一份预测纯保费接近测试集预测结果第90百分位数的保单。这样做避免了只关注单一保费最高的保单(该保单可能是一个极端观测值),同时仍能提供一个预测保费相对较高的示例。</p>
 <p>瀑布图从基准模型输出开始,逐步加上各特征的 SHAP 贡献,直至达到所选保单的预测结果。以红色显示的特征提高预测结果,以蓝色显示的特征则降低预测结果。</p>
 <p>对于 Tweedie 模型,SHAP 值是在 XGBoost 内部使用的模型边际(对数)尺度上计算的。因此,瀑布图中显示的 <span class="math inline">E[f(X)]</span> 和 <span class="math inline">f(x)</span> 是以对数预测尺度、而非纯保费尺度表示的。对 <span class="math inline">f(x)</span> 取指数,即可还原出所选保单的预测纯保费。</p>
-<div id="shap-local" class="cell" data-execution_count="20">
+<div id="shap-local" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>展示局部 SHAP 解释代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>LOCAL_PREMIUM_QUANTILE <span class="op">=</span> <span class="fl">0.90</span></span>
@@ -2195,9 +2195,9 @@ ICE_i(x_j).
 <p>如果这份保单的某一特征发生变化,会发生什么?</p>
 </blockquote>
 <p>为回答这一问题,我们进行了一项简单的局部假设分析。从所选保单出发,逐一修改每个预测变量,同时保持其余特征不变。由此产生的预测纯保费变化,提供了该预测结果对该变量的局部敏感性度量。</p>
-<p>这一分析与<strong>反事实解释</strong>的思路相关,后者寻找会产生显著不同预测结果的替代特征取值。但与正式的反事实方法不同,本分析并不试图寻找一种最优或最现实的变化组合。相反,它使用具有代表性的参照值,一次只改变一个变量,使结果易于解读,适合用于探索性分析。</p>
+<p>这一分析与<strong>反事实解释</strong>的思路相关,后者寻找会产生显著不同预测结果的替代特征取值。但与正式的反事实方法不同,本分析并不试图寻找一种最优或最现实的变化组合。相反,它使用具有代表性的参照值,一次只改变一个变量,使结果易于解读,适合用于探索性分析。在保险定价领域,<span class="citation" data-cites="fernandesmachado2026actionable">Fernandes Machado 和 Huang (<a href="#ref-fernandesmachado2026actionable" role="doc-biblioref">2026年</a>)</span> 形式化了一项有用的反事实解释应满足的条件:有效性(所建议的改变确实能降低保费)、可操作性(涉及投保人可控的特征)以及可靠性(即使在模型存在不确定性的情形下,该结果仍有望实现)。</p>
 <p>对于连续变量,参照值取样本中位数;对于分类变量,则替换为其最常见的类别。由此产生的预测保费变化,为哪些特征对所选保单影响最大提供了一个简单的指示。</p>
-<div id="cell-local-premium-impact" class="cell" data-execution_count="21">
+<div id="cell-local-premium-impact" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>展示局部保费影响分析代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pandas.api.types <span class="im">import</span> CategoricalDtype</span>
@@ -2438,7 +2438,7 @@ ICE_i(x_j).
 <li>较大的值表明更强烈地偏离可加性。</li>
 </ul>
 <p>为将交互效应可视化,我们还展示了估计出的交互曲面。正值表示某些预测变量取值组合使预测结果高于仅凭可加效应所预期的水平,负值则表示使预测结果降低的组合。</p>
-<div id="interaction-helper-functions" class="cell" data-execution_count="22">
+<div id="interaction-helper-functions" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>展示交互效应辅助函数</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_2d_pdp(</span>
@@ -2582,7 +2582,7 @@ ICE_i(x_j).
 <span id="cb27-139"><a href="#cb27-139" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="h-statistic-interactions" class="cell" data-execution_count="23">
+<div id="h-statistic-interactions" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>展示 H统计量交互效应代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>interaction_pairs <span class="op">=</span> [</span>
@@ -2770,7 +2770,7 @@ PD_{jk}(x^{(i)}_{j},x^{(i)}_{k})^{2}
 <p>SHAP 交互值扩展了 SHAP 解释,将预测结果分解为主效应与成对交互效应两部分。两个变量之间的交互贡献,衡量的是它们的联合效应与其各自贡献之和之间的差异程度。</p>
 <p>与提供交互强度全局度量的 H统计量不同,SHAP 交互值是针对单个观测值计算的。通过在众多观测值上汇总这些数值,可以将交互效应在整个数据中的变化情况可视化地呈现出来。</p>
 <p>在下图中,纵轴展示的是 Age 与 Bonus 之间的交互贡献。横轴代表 Age,颜色则表示 Bonus 的取值。较大的正向或负向交互值,提示 Age 的效应取决于 Bonus 水平。</p>
-<div id="cell-shap-interaction-plots" class="cell" data-execution_count="24">
+<div id="cell-shap-interaction-plots" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>展示 SHAP 交互图代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>X_interaction <span class="op">=</span> X_test.sample(</span>
@@ -2870,7 +2870,7 @@ PD_{jk}(x^{(i)}_{j},x^{(i)}_{k})^{2}
 <section id="跨多次重新拟合的稳定性" class="level3">
 <h3 class="anchored" data-anchor-id="跨多次重新拟合的稳定性">跨多次重新拟合的稳定性</h3>
 <p>每次重新拟合都随机抽取80%的训练保单,并使用不同的 XGBoost 随机种子。提升轮数保持为原模型通过提前停止所选定的数值,因此各次拟合之间的差异只来自随机种子和所抽取的样本行,而不来自调参程度的不同。排序之间的比较使用 Spearman 秩相关系数,它只取决于变量的先后顺序,而不取决于各重要性度量的单位。</p>
-<div id="cell-stability-refits" class="cell" data-execution_count="25">
+<div id="cell-stability-refits" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>展示稳定性检验代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>N_REPLICATES <span class="op">=</span> <span class="dv">5</span>          <span class="co"># 重新拟合的次数;越多越好,这里取5次以控制运行时间</span></span>
@@ -2995,7 +2995,7 @@ PD_{jk}(x^{(i)}_{j},x^{(i)}_{k})^{2}
 </div>
 </div>
 <p>汇总数字可能掩盖少数变量的变动,因此下图展示了每个变量在各次重新拟合中所取得的完整排名范围。圆点表示排名的中位数,横条覆盖从最高到最低的排名。</p>
-<div id="cell-stability-rank-ranges" class="cell" data-execution_count="26">
+<div id="cell-stability-rank-ranges" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>展示排名范围图代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
@@ -3151,6 +3151,7 @@ PD_{jk}(x^{(i)}_{j},x^{(i)}_{k})^{2}
 <li><span class="citation" data-cites="naic2025modelreview">National Association of Insurance Commissioners (<a href="#ref-naic2025modelreview" role="doc-biblioref">2025年</a>)</span> — 关于模型审查与文档记录的监管期望。</li>
 <li><span class="citation" data-cites="ribeiro2016should">Ribeiro 等 (<a href="#ref-ribeiro2016should" role="doc-biblioref">2016年</a>)</span> — LIME,一种本讲座未涵盖的、作为 SHAP 替代方案的局部代理模型方法。</li>
 <li><span class="citation" data-cites="fisher2019all">Fisher 等 (<a href="#ref-fisher2019all" role="doc-biblioref">2019年</a>)</span> — 在预测效果同样好的多个模型之间,同一个变量的重要性如何变化,这是本章稳定性检验的更广泛版本。</li>
+<li><span class="citation" data-cites="fernandesmachado2026actionable">Fernandes Machado 和 Huang (<a href="#ref-fernandesmachado2026actionable" role="doc-biblioref">2026年</a>)</span> — 算法保险定价中反事实解释的有效性、可操作性与可靠性公理,附保角预测约束以筛除不可靠的建议。</li>
 </ul>
 
 
@@ -3170,6 +3171,9 @@ Breiman, Leo. 2001年. <span>《Random forests》</span>. <em>Machine Learning</
 </div>
 <div id="ref-dutang2020package" class="csl-entry" role="listitem">
 Dutang, Christophe, 和 Arthur Charpentier. 2020年. <span>《Package ’casdatasets’》</span>. <em>url: https://www.openml.org/search</em> 5 (6): 8.
+</div>
+<div id="ref-fernandesmachado2026actionable" class="csl-entry" role="listitem">
+Fernandes Machado, Agathe, 和 Fei Huang. 2026年. <em>From Explaining to Enabling: Actionable Transparency in Algorithmic Insurance Pricing</em>. <a href="https://arxiv.org/abs/2610.34459">https://arxiv.org/abs/2610.34459</a>.
 </div>
 <div id="ref-fisher2019all" class="csl-entry" role="listitem">
 Fisher, Aaron, Cynthia Rudin, 和 Francesca Dominici. 2019年. <span>《All Models are Wrong, but Many are Useful: Learning a Variable’s Importance by Studying an Entire Class of Prediction Models Simultaneously》</span>. <em>Journal of Machine Learning Research</em> 20 (177): 1～81.
@@ -5300,7 +5304,7 @@ Slack, Dylan, Sophie Hilgard, Emily Jia, Sameer Singh, 和 Himabindu Lakkaraju. 
 <span id="cb32-1639"><a href="#cb32-1639" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-1640"><a href="#cb32-1640" aria-hidden="true" tabindex="-1"></a>为回答这一问题,我们进行了一项简单的局部假设分析。从所选保单出发,逐一修改每个预测变量,同时保持其余特征不变。由此产生的预测纯保费变化,提供了该预测结果对该变量的局部敏感性度量。</span>
 <span id="cb32-1641"><a href="#cb32-1641" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-1642"><a href="#cb32-1642" aria-hidden="true" tabindex="-1"></a>这一分析与**反事实解释**的思路相关,后者寻找会产生显著不同预测结果的替代特征取值。但与正式的反事实方法不同,本分析并不试图寻找一种最优或最现实的变化组合。相反,它使用具有代表性的参照值,一次只改变一个变量,使结果易于解读,适合用于探索性分析。</span>
+<span id="cb32-1642"><a href="#cb32-1642" aria-hidden="true" tabindex="-1"></a>这一分析与**反事实解释**的思路相关,后者寻找会产生显著不同预测结果的替代特征取值。但与正式的反事实方法不同,本分析并不试图寻找一种最优或最现实的变化组合。相反,它使用具有代表性的参照值,一次只改变一个变量,使结果易于解读,适合用于探索性分析。在保险定价领域,@fernandesmachado2026actionable 形式化了一项有用的反事实解释应满足的条件:有效性(所建议的改变确实能降低保费)、可操作性(涉及投保人可控的特征)以及可靠性(即使在模型存在不确定性的情形下,该结果仍有望实现)。</span>
 <span id="cb32-1643"><a href="#cb32-1643" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-1644"><a href="#cb32-1644" aria-hidden="true" tabindex="-1"></a>对于连续变量,参照值取样本中位数;对于分类变量,则替换为其最常见的类别。由此产生的预测保费变化,为哪些特征对所选保单影响最大提供了一个简单的指示。</span>
 <span id="cb32-1645"><a href="#cb32-1645" aria-hidden="true" tabindex="-1"></a></span>
@@ -6029,6 +6033,7 @@ Slack, Dylan, Sophie Hilgard, Emily Jia, Sameer Singh, 和 Himabindu Lakkaraju. 
 <span id="cb32-2380"><a href="#cb32-2380" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@naic2025modelreview — 关于模型审查与文档记录的监管期望。</span>
 <span id="cb32-2381"><a href="#cb32-2381" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@ribeiro2016should — LIME,一种本讲座未涵盖的、作为 SHAP 替代方案的局部代理模型方法。</span>
 <span id="cb32-2382"><a href="#cb32-2382" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@fisher2019all — 在预测效果同样好的多个模型之间,同一个变量的重要性如何变化,这是本章稳定性检验的更广泛版本。</span>
+<span id="cb32-2383"><a href="#cb32-2383" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>@fernandesmachado2026actionable — 算法保险定价中反事实解释的有效性、可操作性与可靠性公理,附保角预测约束以筛除不可靠的建议。</span>
 </code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
