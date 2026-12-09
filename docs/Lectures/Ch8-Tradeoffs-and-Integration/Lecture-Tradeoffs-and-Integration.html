@@ -253,7 +253,7 @@ window.Quarto = {
   <li><a href="#connecting-back-to-the-six-ai-ethics-principles" id="toc-connecting-back-to-the-six-ai-ethics-principles" class="nav-link" data-scroll-target="#connecting-back-to-the-six-ai-ethics-principles">Connecting back to the six AI ethics principles</a></li>
   <li><a href="#revisiting-the-motivating-problem" id="toc-revisiting-the-motivating-problem" class="nav-link" data-scroll-target="#revisiting-the-motivating-problem">Revisiting the motivating problem</a></li>
   </ul></li>
-  <li><a href="#the-key-trade-offs" id="toc-the-key-trade-offs" class="nav-link" data-scroll-target="#the-key-trade-offs">The Key Trade-offs</a>
+  <li><a href="#the-trade-offs" id="toc-the-trade-offs" class="nav-link" data-scroll-target="#the-trade-offs">The Trade-offs</a>
   <ul class="collapse">
   <li><a href="#three-fundamental-tensions" id="toc-three-fundamental-tensions" class="nav-link" data-scroll-target="#three-fundamental-tensions">Three fundamental tensions</a></li>
   <li><a href="#the-fairnessaccuracy-trade-off" id="toc-the-fairnessaccuracy-trade-off" class="nav-link" data-scroll-target="#the-fairnessaccuracy-trade-off">The fairness–accuracy trade-off</a></li>
@@ -325,7 +325,7 @@ window.Quarto = {
 <p>By the end of this chapter, you are expected to be able to:</p>
 <ul>
 <li>Summarise and connect the quantitative methods covered across Chapters 2–7.</li>
-<li>Identify and analyse the key trade-offs among fairness, explainability, and privacy.</li>
+<li>Identify and analyse the trade-offs among fairness, explainability, and privacy.</li>
 <li>Apply the ethical AI lifecycle as an integrating framework for responsible AI projects.</li>
 <li>Design a governance and documentation workflow appropriate for any consequential AI system.</li>
 <li>Critically evaluate an AI-based decision system, in insurance or another high-stakes domain, against the six principles of AI ethics.</li>
@@ -488,7 +488,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Since the early 1990s, US car insurers have priced policies partly on credit-based insurance scores, statistical scores derived from a consumer’s credit history, on the grounds that the scores are genuinely predictive of who will file claims. This is actuarial fairness in its purest form. It charges people according to their true expected cost. Despite that predictive validity, the practice triggered unusually sustained regulatory pushback, investigations in at least 17 US states, five congressional hearings, and dozens of state laws restricting its use <span class="citation" data-cites="kiviat2019moral">(<a href="#ref-kiviat2019moral" role="doc-biblioref">Kiviat 2019</a>)</span>.</p>
+<p>Since the early 1990s, US car insurers have priced policies partly on credit-based insurance scores, statistical scores derived from a consumer’s credit history, on the grounds that the scores are genuinely predictive of who will file claims. This is actuarial fairness applied directly: it charges people according to their true expected cost. Despite that predictive validity, the practice triggered unusually sustained regulatory pushback, investigations in at least 17 US states, five congressional hearings, and dozens of state laws restricting its use <span class="citation" data-cites="kiviat2019moral">(<a href="#ref-kiviat2019moral" role="doc-biblioref">Kiviat 2019</a>)</span>.</p>
 <p>Regulators did not object that the scores failed to predict. Most agreed they did. Their objection was that prediction alone did not settle who deserved to pay more. They pushed insurers to explain <em>why</em> credit scores predicted claims, and used that reasoning to separate genuine irresponsibility (broadly accepted as fairly priced) from misfortune such as divorce, job loss, or a medical emergency (which most states now require insurers to disregard, via “extraordinary life circumstances” exemptions written into law). A 2007 FTC report added a distributional dimension. More than a quarter of African American consumers fell in the lowest score decile, versus 3 percent of white consumers. The scores still predicted claims within each group, satisfying actuarial fairness on its own terms.</p>
 <p>The regulatory outcome reflects this contested middle ground rather than a clean resolution. Four US states (Hawaii, California, Massachusetts, and Maryland) ban the use of credit-based insurance scores outright. Every other state instead imposes constraints, such as the extraordinary life circumstances exemptions above, mandatory disclosure to consumers, or restrictions on which credit factors may be used, while still permitting the underlying practice.</p>
 </div>
@@ -503,11 +503,10 @@ window.Quarto = {
 <li><strong>Chapter 6</strong>: If the model uses telematics (driving data collected from an in-car device or app) or third-party data, what re-identification risks arise? Is the data minimisation principle satisfied?</li>
 <li><strong>Chapter 7</strong>: Could differential privacy or synthetic data be used in the model development pipeline to reduce individual-level exposure?</li>
 </ul>
-<p>This is what an integrated responsible AI analysis looks like in practice.</p>
 </section>
 </section>
-<section id="the-key-trade-offs" class="level2">
-<h2 class="anchored" data-anchor-id="the-key-trade-offs">The Key Trade-offs</h2>
+<section id="the-trade-offs" class="level2">
+<h2 class="anchored" data-anchor-id="the-trade-offs">The Trade-offs</h2>
 <section id="three-fundamental-tensions" class="level3">
 <h3 class="anchored" data-anchor-id="three-fundamental-tensions">Three fundamental tensions</h3>
 <p>The three pillars of this course are not independent. Each creates obligations that can conflict with the others. Navigating these tensions is a core professional skill.</p>
@@ -517,7 +516,7 @@ window.Quarto = {
 </section>
 <section id="the-fairnessaccuracy-trade-off" class="level3">
 <h3 class="anchored" data-anchor-id="the-fairnessaccuracy-trade-off">The fairness–accuracy trade-off</h3>
-<p>The empirical evidence from <span class="citation" data-cites="xin2024antidiscrimination">Xin and Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024</a>)</span> on French motor insurance data provides a useful reference point. The same qualitative pattern (modest accuracy loss for substantial fairness gain) recurs in fair-ML studies in other domains.</p>
+<p>The empirical evidence from <span class="citation" data-cites="xin2024antidiscrimination">Xin and Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024</a>)</span> on French motor insurance data is a useful reference point. The same qualitative pattern (modest accuracy loss for substantial fairness gain) recurs in fair-ML studies in other domains.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -555,7 +554,7 @@ window.Quarto = {
 </tbody>
 </table>
 <p>RMSE (accuracy) measures how far predicted premiums deviate from actual claims cost, smaller is better. Mean gender premium ratio compares the average premium charged to women against men, closer to one means less disparity.</p>
-<p>Key finding. <strong>The cost of fairness is smaller than often assumed, but it is not zero.</strong> MCDP and MC achieve large reductions in gender disparity with only modest losses in predictive accuracy. MDP achieves demographic parity but at a meaningful accuracy cost.</p>
+<p><strong>The cost of fairness is smaller than often assumed, but it is not zero.</strong> MCDP and MC achieve large reductions in gender disparity with only modest losses in predictive accuracy. MDP achieves demographic parity but at a meaningful accuracy cost.</p>
 <p>This trade-off is not universal, however. When the unconstrained model’s errors are themselves unevenly distributed across groups, for example if it systematically under- or over-predicts for one group more than another, a fairness-aware model can reduce that error disparity while simultaneously <em>improving</em> overall accuracy, a genuine win-win rather than a trade-off. <span class="citation" data-cites="huang2024fairdecisions">Huang et al. (<a href="#ref-huang2024fairdecisions" role="doc-biblioref">2024</a>)</span> demonstrate this in annuity pricing: their fairness-regularised factor model reduced decision-error disparity across demographic groups while also improving predictive accuracy relative to the unconstrained benchmark, using Australian mortality data. Whether a given problem admits this kind of win-win, or forces a genuine trade-off, is an empirical question, not something to assume either way in advance.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="The trade-off is a policy decision">
 <div class="callout-header d-flex align-content-center">
@@ -653,7 +652,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="citation" data-cites="xin2025pdppitfalls">Xin et al. (<a href="#ref-xin2025pdppitfalls" role="doc-biblioref">2025</a>)</span> show the same vulnerability extends to PDP, the default sanity check for a protected or proxy variable in the regulatory checklist below. Their adversarial construction leaves a black-box model’s real-world predictions almost untouched, changing behaviour only in the sparse, rarely-observed region of the input space that PDP’s averaging step depends on, while the resulting plot for the manipulated variable is engineered to look flat and non-discriminatory. Validated on real insurance and COMPAS data, the finding targets exactly the regulatory evidence practice referenced below. A flat PD plot is not, by itself, proof of fairness.</p>
+<p><span class="citation" data-cites="xin2025pdppitfalls">Xin et al. (<a href="#ref-xin2025pdppitfalls" role="doc-biblioref">2025</a>)</span> show the same vulnerability extends to PDP, the default sanity check for a protected or proxy variable in the regulatory checklist below. Their adversarial construction leaves a black-box model’s real-world predictions almost untouched, changing behaviour only in the sparse, rarely-observed region of the input space that PDP’s averaging step depends on, while the resulting plot for the manipulated variable appears flat and non-discriminatory. Validated on real insurance and COMPAS data, the finding targets exactly the regulatory evidence practice referenced below. A flat PD plot is not, by itself, proof of fairness.</p>
 </div>
 </div>
 <p><strong>The right workflow</strong> uses explainability tools to:</p>
@@ -841,7 +840,7 @@ window.Quarto = {
 </section>
 <section id="regulations-criteria-and-models-a-unified-view" class="level3">
 <h3 class="anchored" data-anchor-id="regulations-criteria-and-models-a-unified-view">Regulations, criteria, and models: a unified view</h3>
-<p>The mapping between regulatory regimes, fairness criteria, and model designs, introduced in Chapter 2, provides a useful anchor for the integrated framework.</p>
+<p>The mapping between regulatory regimes, fairness criteria, and model designs, introduced in Chapter 2, is a useful anchor for the integrated framework.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="regulations_fairness_models.png" class="img-fluid figure-img" style="width:85.0%"></p>
@@ -1146,7 +1145,7 @@ window.Quarto = {
 </section>
 <section id="what-this-course-cannot-do" class="level3">
 <h3 class="anchored" data-anchor-id="what-this-course-cannot-do">What this course cannot do</h3>
-<p>No course can fully prepare you for the complexity of responsible AI in practice. Several important limitations deserve acknowledgement.</p>
+<p>No course can fully prepare you for the complexity of responsible AI in practice. Several limitations deserve acknowledgement.</p>
 <p><strong>Criteria are contested.</strong> Which fairness criterion is appropriate is ultimately a social and political decision. Different stakeholders will reasonably disagree.</p>
 <p><strong>Methods have assumptions.</strong> SHAP values are exact for tree models but approximate for others. ALE assumes sufficient data density. Differential privacy assumes bounded sensitivity. Know the assumptions of the tools you use.</p>
 <p><strong>Regulation is evolving.</strong> The EU AI Act, Colorado SB21-169, the NY DFS Circular Letter, and NYC Local Law 144 (automated employment decision tools) were all introduced or substantially revised in the last three years. Regulation will continue to change, in insurance and elsewhere.</p>

@@ -253,7 +253,7 @@ window.Quarto = {
   <li><a href="#回到人工智能伦理六项原则" id="toc-回到人工智能伦理六项原则" class="nav-link" data-scroll-target="#回到人工智能伦理六项原则">回到人工智能伦理六项原则</a></li>
   <li><a href="#重访最初的引导性问题" id="toc-重访最初的引导性问题" class="nav-link" data-scroll-target="#重访最初的引导性问题">重访最初的引导性问题</a></li>
   </ul></li>
-  <li><a href="#关键的权衡取舍" id="toc-关键的权衡取舍" class="nav-link" data-scroll-target="#关键的权衡取舍">关键的权衡取舍</a>
+  <li><a href="#权衡取舍" id="toc-权衡取舍" class="nav-link" data-scroll-target="#权衡取舍">权衡取舍</a>
   <ul class="collapse">
   <li><a href="#三种根本性张力" id="toc-三种根本性张力" class="nav-link" data-scroll-target="#三种根本性张力">三种根本性张力</a></li>
   <li><a href="#公平性准确性权衡取舍" id="toc-公平性准确性权衡取舍" class="nav-link" data-scroll-target="#公平性准确性权衡取舍">公平性—准确性权衡取舍</a></li>
@@ -325,7 +325,7 @@ window.Quarto = {
 <p>学完本章后,你应当能够:</p>
 <ul>
 <li>总结并串联第二至七章所涵盖的量化方法。</li>
-<li>识别并分析公平性、可解释性与隐私之间的关键权衡取舍。</li>
+<li>识别并分析公平性、可解释性与隐私之间的权衡取舍。</li>
 <li>将伦理人工智能生命周期作为负责任人工智能项目的整合性框架加以应用。</li>
 <li>为任何具有重大影响的人工智能系统,设计恰当的治理与文档记录工作流程。</li>
 <li>依据人工智能伦理的六项原则,批判性地评估一个基于人工智能的决策系统(无论是在保险业还是其他高风险领域)。</li>
@@ -484,7 +484,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>自20世纪90年代初以来,美国车险公司在定价时部分依据基于信用的保险评分,一种源自消费者信用记录的统计评分,理由是该评分确实能够预测谁将提出理赔。这正是精算公平性的典型体现。它按照个人真实的预期成本向其收费。尽管该评分具有真实的预测效力,这一做法仍引发了持续而强烈的监管反弹。至少17个州展开调查、举行了五场国会听证会,并出台了数十项限制其使用的州法律 <span class="citation" data-cites="kiviat2019moral">(<a href="#ref-kiviat2019moral" role="doc-biblioref">Kiviat 2019年</a>)</span>。</p>
+<p>自20世纪90年代初以来,美国车险公司在定价时部分依据基于信用的保险评分,一种源自消费者信用记录的统计评分,理由是该评分确实能够预测谁将提出理赔。这正是精算公平性的直接体现:它按照个人真实的预期成本向其收费。尽管该评分具有真实的预测效力,这一做法仍引发了持续而强烈的监管反弹。至少17个州展开调查、举行了五场国会听证会,并出台了数十项限制其使用的州法律 <span class="citation" data-cites="kiviat2019moral">(<a href="#ref-kiviat2019moral" role="doc-biblioref">Kiviat 2019年</a>)</span>。</p>
 <p>监管者的异议并非在于评分不具备预测能力。大多数人也承认它确实有效。他们的异议在于预测本身并不能决定谁”应得”支付更高的保费。他们要求保险公司解释信用评分<em>为何</em>能够预测理赔,并据此将真正的不负责任(普遍被认为可以据此合理定价)与离婚、失业或医疗急症等不幸遭遇(如今大多数州已通过法律规定的”特殊生活情形”豁免条款,要求保险公司对此不予计入)区分开来。2007年美国联邦贸易委员会(FTC)的一份报告进一步揭示了分配层面的问题。超过四分之一的非裔美国消费者评分处于最低十分位,而白人消费者的这一比例仅为3%。该评分在每个种族群体内部仍具有预测力,依据精算公平性自身的标准,这一做法仍被视为”公平”。</p>
 <p>最终的监管结果反映的是这种有争议的中间立场,而非一个彻底的解决方案。四个州(夏威夷、加利福尼亚、马萨诸塞和马里兰)全面禁止使用基于信用的车险评分。其余所有州则在允许这一做法继续存在的前提下施加各类限制,例如上文提到的特殊生活情形豁免条款、要求向消费者披露信息,或限制可使用哪些信用因素。</p>
 </div>
@@ -499,11 +499,10 @@ window.Quarto = {
 <li><strong>第六章</strong>:如果模型使用了远程信息处理数据(通过车载设备或应用程序收集的驾驶数据)或第三方数据,会产生哪些重新识别风险?数据最小化原则是否得到满足?</li>
 <li><strong>第七章</strong>:在模型开发流程中,能否使用差分隐私或合成数据来降低个体层面的暴露风险?</li>
 </ul>
-<p>这就是一次整合性的负责任人工智能分析在实践中的样子。</p>
 </section>
 </section>
-<section id="关键的权衡取舍" class="level2">
-<h2 class="anchored" data-anchor-id="关键的权衡取舍">关键的权衡取舍</h2>
+<section id="权衡取舍" class="level2">
+<h2 class="anchored" data-anchor-id="权衡取舍">权衡取舍</h2>
 <section id="三种根本性张力" class="level3">
 <h3 class="anchored" data-anchor-id="三种根本性张力">三种根本性张力</h3>
 <p>本课程的三大支柱并非彼此独立。每一项都会产生可能与其他支柱相冲突的义务。驾驭这些张力是一项核心的专业技能。</p>
@@ -513,7 +512,7 @@ window.Quarto = {
 </section>
 <section id="公平性准确性权衡取舍" class="level3">
 <h3 class="anchored" data-anchor-id="公平性准确性权衡取舍">公平性—准确性权衡取舍</h3>
-<p>来自 <span class="citation" data-cites="xin2024antidiscrimination">Xin 和 Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024年</a>)</span> 基于法国车险数据的实证证据,提供了一个有用的参照点。同样的定性模式(以适度的准确性损失换取显著的公平性提升)也反复出现在其他领域的公平机器学习研究中。</p>
+<p>来自 <span class="citation" data-cites="xin2024antidiscrimination">Xin 和 Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024年</a>)</span> 基于法国车险数据的实证证据,是一个有用的参照点。同样的定性模式(以适度的准确性损失换取显著的公平性提升)也反复出现在其他领域的公平机器学习研究中。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -551,7 +550,7 @@ window.Quarto = {
 </tbody>
 </table>
 <p>RMSE(准确性)衡量预测保费与实际理赔成本之间的偏差,数值越小越好。平均性别保费比率比较女性与男性被收取的平均保费,数值越接近1表示差异越小。</p>
-<p>关键发现:<strong>公平性的代价比通常设想的要小,但并非为零。</strong> MCDP 与 MC 在预测准确性仅有适度损失的情况下,大幅降低了性别差异。MDP 实现了人口统计学均等性,但付出了较为可观的准确性代价。</p>
+<p><strong>公平性的代价比通常设想的要小,但并非为零。</strong> MCDP 与 MC 在预测准确性仅有适度损失的情况下,大幅降低了性别差异。MDP 实现了人口统计学均等性,但付出了较为可观的准确性代价。</p>
 <p>然而,这种权衡取舍并非普遍存在。当无约束模型自身的误差在各群体间分布不均时,例如系统性地对某一群体预测偏高或偏低,一个引入公平性约束的模型有时能够在缩小群体间误差差异的同时,<em>同步提升</em>整体准确性,实现真正的双赢,而非此消彼长。<span class="citation" data-cites="huang2024fairdecisions">Huang 等 (<a href="#ref-huang2024fairdecisions" role="doc-biblioref">2024年</a>)</span> 在年金定价领域展示了这一点:他们提出的带公平性正则化的因子模型,在澳大利亚死亡率数据上,相较于无约束基准模型,既缩小了不同人口群体间的决策误差差异,又提升了预测准确性。某一具体问题究竟是能够实现这种双赢,还是必然面临真实的权衡取舍,是一个需要通过实证检验来回答的问题,而非可以事先假定的结论。</p>
 <div class="callout callout-style-default callout-note callout-titled" title="这一权衡取舍是政策决策">
 <div class="callout-header d-flex align-content-center">
@@ -649,7 +648,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="citation" data-cites="xin2025pdppitfalls">Xin 等 (<a href="#ref-xin2025pdppitfalls" role="doc-biblioref">2025年</a>)</span> 的研究表明,同样的漏洞也存在于 PDP 之中,也就是下文监管核对清单中针对受保护或代理变量的默认合理性检验手段。他们构造的对抗性方法,使黑箱模型在真实世界中的预测结果几乎保持不变,只在 PDP 取平均步骤所依赖的、稀疏且罕见出现的输入空间区域改变行为,而针对被操纵变量所生成的图,却被设计得看起来平坦、不具歧视性。这一发现已在真实保险数据和 COMPAS 数据上得到验证,其针对的正是下文所提及的监管证据实践本身。一张平坦的 PD 图,本身并不能证明模型公平。</p>
+<p><span class="citation" data-cites="xin2025pdppitfalls">Xin 等 (<a href="#ref-xin2025pdppitfalls" role="doc-biblioref">2025年</a>)</span> 的研究表明,同样的漏洞也存在于 PDP 之中,也就是下文监管核对清单中针对受保护或代理变量的默认合理性检验手段。他们构造的对抗性方法,使黑箱模型在真实世界中的预测结果几乎保持不变,只在 PDP 取平均步骤所依赖的、稀疏且罕见出现的输入空间区域改变行为,而针对被操纵变量所生成的图,看起来平坦、不具歧视性。这一发现已在真实保险数据和 COMPAS 数据上得到验证,其针对的正是下文所提及的监管证据实践本身。一张平坦的 PD 图,本身并不能证明模型公平。</p>
 </div>
 </div>
 <p><strong>正确的工作流程</strong> 应将可解释性工具用于:</p>
@@ -836,7 +835,7 @@ window.Quarto = {
 </section>
 <section id="监管准则与模型一个统一的视角" class="level3">
 <h3 class="anchored" data-anchor-id="监管准则与模型一个统一的视角">监管、准则与模型:一个统一的视角</h3>
-<p>第二章介绍的监管制度、公平性准则与模型设计之间的映射关系,为这一整合性框架提供了一个有用的锚点。</p>
+<p>第二章介绍的监管制度、公平性准则与模型设计之间的映射关系,是这一整合性框架的一个有用锚点。</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="regulations_fairness_models.png" class="img-fluid figure-img" style="width:85.0%"></p>
@@ -1132,7 +1131,7 @@ window.Quarto = {
 </section>
 <section id="本课程无法做到的事" class="level3">
 <h3 class="anchored" data-anchor-id="本课程无法做到的事">本课程无法做到的事</h3>
-<p>没有任何课程能够让你完全为负责任人工智能实践中的复杂性做好准备。有几项重要的局限性值得说明。</p>
+<p>没有任何课程能够让你完全为负责任人工智能实践中的复杂性做好准备。有几项局限性值得说明。</p>
 <p><strong>准则存在争议。</strong> 哪一项公平性准则是恰当的,归根结底是一个社会性和政治性的决策。不同的利益相关方会合理地持有不同意见。</p>
 <p><strong>方法都有其假设前提。</strong> SHAP 值对树模型而言是精确的,但对其他模型而言只是近似值。ALE 假设数据密度充分。差分隐私假设敏感度有界。要了解你所使用工具的假设前提。</p>
 <p><strong>监管在不断演变。</strong> 欧盟人工智能法案、科罗拉多州 SB21-169 法案、纽约州金融服务部通函,以及纽约市144号地方法(自动化就业决策工具),都在过去三年内被引入或做出实质性修订。监管格局,无论在保险业还是其他领域,都将持续变化。</p>
